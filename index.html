@@ -91,7 +91,7 @@ footer{text-align:center;padding:22px;color:#68718b;font-size:13px}
 <option>Cinematic</option>
 </select>
 <div class="actions">
-<button onclick="makePrompt('image')">Prompt तयार करा</button>
+<button onclick="makePrompt('image')"> प्रत्यक्ष इमेज तयार करा </button>
 <button class="secondary" onclick="clearBox('imagePrompt','imageResult')">Clear</button>
 </div>
 <div id="imageResult" class="result">तुमचा तयार Prompt येथे दिसेल.</div>
@@ -218,6 +218,7 @@ function makePrompt(type){
  }
 
  if(type==='video'){
+
  let p=document.getElementById('videoPrompt').value.trim();
  if(!p)return alert('व्हिडिओचे वर्णन लिहा.');
  output='Create a video. Type: '+document.getElementById('videoType').value+
