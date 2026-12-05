@@ -311,11 +311,17 @@ async function generateImage(){
 
   const link = document.createElement('a');
   link.href = img.src;
-  link.download = 'AI-Tichaki-Image.png';
-  document.body.appendChild(link);
+  link.target = '_blank';
+  link.rel = 'noopener';
   link.click();
-  link.remove();
 }
+  const img = document.querySelector('#imagePreview img');
+
+  if(!img){
+    alert('आधी इमेज तयार करा.');
+    return;
+  }
+
 function copyResult(id){
  let t=document.getElementById(id).textContent;
  if(!t || t.includes('येथे दिसेल') || t.includes('येथे दिसेल.'))return alert('आधी Prompt तयार करा.');
