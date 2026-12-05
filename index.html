@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -59,7 +60,7 @@ footer{text-align:center;padding:22px;color:#68718b;font-size:13px}
 <div class="card" onclick="show('image')"><div class="emoji">🎨</div><h3>AI Image Studio</h3><p>चित्रे, पोस्टर, बॅनर</p></div>
 <div class="card" onclick="show('video')"><div class="emoji">🎬</div><h3>AI Video Studio</h3><p>Text to Video, Image to Video</p></div>
 <div class="card" onclick="show('teacher')"><div class="emoji">📚</div><h3>AI Teacher Studio</h3><p>पाठयोजना व प्रश्नपत्रिका</p></div>
-<div class="card" onclick="show('writing')"><div class="emoji">✍️</div><h3>AI Writing Studio</h3><p>कविता, गीत, ब्लॉग</p></div>
+<div class="card" onclick="show('writing')"><div class="emoji">✍️</div><h3>AI Writing Studio</h3><p>कथा, निबंध, संवाद, भाषण</p></div>
 </div>
 
 <div class="welcome" style="margin-top:18px">
@@ -162,26 +163,33 @@ footer{text-align:center;padding:22px;color:#68718b;font-size:13px}
 </div>
 </div>
 
+<!-- TAB 4 : AI WRITING STUDIO -->
 <div id="writing" class="section">
 <button class="secondary back" onclick="show('home')">← मुख्य पान</button>
 <div class="panel">
 <h2>✍️ AI Writing Studio</h2>
-<label>लेखन प्रकार</label>
+
+<label>लेखन प्रकार निवडा</label>
 <select id="writingType">
-<option>मराठी कविता</option>
-<option>हिंदी गीत</option>
-<option>मराठी गीत</option>
-<option>शैक्षणिक ब्लॉग</option>
-<option>सोशल मीडिया पोस्ट</option>
-<option>कथा</option>
+<option>AI कथा लेखन</option>
+<option>AI निबंध लेखन</option>
+<option>AI संवाद लेखन</option>
+<option>AI भाषण लेखन</option>
 </select>
-<label>विषय</label>
+
+<label>लेखनाचा विषय</label>
 <textarea id="writingPrompt" placeholder="तुमच्या लेखनाचा विषय लिहा..."></textarea>
-<button style="margin-top:12px" onclick="makePrompt('writing')">Writing Prompt तयार करा</button>
-<div id="writingResult" class="result">तयार Prompt येथे दिसेल.</div>
+
+<button style="margin-top:12px" onclick="makePrompt('writing')">✍️ Writing Prompt तयार करा</button>
+
+<div id="writingResult" class="result">तुमचा तयार Writing Prompt येथे दिसेल.</div>
+
 <button style="margin-top:10px" onclick="copyResult('writingResult')">📋 Copy Prompt</button>
+
+<p class="small">कथा, निबंध, संवाद आणि भाषण लेखनासाठी AI Prompt तयार करा.</p>
 </div>
 </div>
+
 </main>
 
 <footer>
@@ -195,8 +203,10 @@ function show(id){
  document.getElementById(id).classList.add('active');
  window.scrollTo(0,0);
 }
+
 function makePrompt(type){
  let output='';
+
  if(type==='image'){
  let p=document.getElementById('imagePrompt').value.trim();
  if(!p)return alert('चित्राचे वर्णन लिहा.');
@@ -206,6 +216,7 @@ function makePrompt(type){
  '. Attractive composition, professional quality, no watermark.';
  document.getElementById('imageResult').textContent=output;
  }
+
  if(type==='video'){
  let p=document.getElementById('videoPrompt').value.trim();
  if(!p)return alert('व्हिडिओचे वर्णन लिहा.');
@@ -216,6 +227,7 @@ function makePrompt(type){
  '. Smooth motion, professional cinematic presentation.';
  document.getElementById('videoResult').textContent=output;
  }
+
  if(type==='teacher'){
  let p=document.getElementById('teacherPrompt').value.trim();
  if(!p)return alert('विषय लिहा.');
@@ -225,29 +237,49 @@ function makePrompt(type){
  '. स्पष्ट सूचना, योग्य उदाहरणे आणि विद्यार्थ्यांच्या वयानुसार मांडणी करा.';
  document.getElementById('teacherResult').textContent=output;
  }
+
  if(type==='writing'){
  let p=document.getElementById('writingPrompt').value.trim();
  if(!p)return alert('विषय लिहा.');
- output=document.getElementById('writingType').value+
- ' तयार करा. विषय: '+p+
- '. भाषा प्रभावी, शुद्ध, सर्जनशील आणि वाचकांना भावणारी असावी.';
+
+ let writingType=document.getElementById('writingType').value;
+
+ let instructions={
+ 'AI कथा लेखन':'या विषयावर आकर्षक मराठी कथा लिहा. कथेला योग्य शीर्षक, सुरुवात, मध्य, शेवट आणि बोध असावा. पात्रे व प्रसंग रंजक असावेत.',
+ 'AI निबंध लेखन':'या विषयावर शुद्ध, सोप्या आणि प्रभावी मराठी भाषेत निबंध लिहा. प्रस्तावना, मुख्य मुद्दे आणि समारोप यांचा समावेश करा.',
+ 'AI संवाद लेखन':'या विषयावर दोन किंवा अधिक व्यक्तींमधील नैसर्गिक आणि अर्थपूर्ण मराठी संवाद लिहा. प्रत्येक पात्राचे नाव आणि त्याचे बोलणे स्पष्ट दाखवा.',
+ 'AI भाषण लेखन':'या विषयावर प्रभावी मराठी भाषण लिहा. सुरुवातीला अभिवादन, विषयाची ओळख, महत्त्वाचे मुद्दे आणि शेवटी समर्पक समारोप असावा.'
+ };
+
+ output=writingType+'. विषय: '+p+'. '+instructions[writingType]+
+ ' भाषा शुद्ध, प्रभावी, व्याकरणदृष्ट्या योग्य आणि वाचकांना समजेल अशी असावी.';
+
  document.getElementById('writingResult').textContent=output;
  }
 }
+
 function copyResult(id){
  let t=document.getElementById(id).textContent;
- if(!t || t.includes('येथे दिसेल'))return alert('आधी Prompt तयार करा.');
+ if(!t || t.includes('येथे दिसेल') || t.includes('येथे दिसेल.'))return alert('आधी Prompt तयार करा.');
  if(navigator.clipboard && window.isSecureContext){
  navigator.clipboard.writeText(t).then(()=>alert('Prompt कॉपी झाला!')).catch(()=>fallbackCopy(t));
  }else fallbackCopy(t);
 }
+
 function fallbackCopy(t){
- let a=document.createElement('textarea');a.value=t;
- document.body.appendChild(a);a.select();
- try{document.execCommand('copy');alert('Prompt कॉपी झाला!');}
- catch(e){alert('कॉपी झाले नाही. मजकूर निवडून कॉपी करा.');}
+ let a=document.createElement('textarea');
+ a.value=t;
+ document.body.appendChild(a);
+ a.select();
+ try{
+ document.execCommand('copy');
+ alert('Prompt कॉपी झाला!');
+ }catch(e){
+ alert('कॉपी झाले नाही. मजकूर निवडून कॉपी करा.');
+ }
  a.remove();
 }
+
 function clearBox(input,result){
  document.getElementById(input).value='';
  document.getElementById(result).textContent='तुमचा तयार Prompt येथे दिसेल.';
