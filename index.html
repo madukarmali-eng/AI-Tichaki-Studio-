@@ -91,10 +91,11 @@ footer{text-align:center;padding:22px;color:#68718b;font-size:13px}
 <option>Cinematic</option>
 </select>
 <div class="actions">
-<button onclick="makePrompt('image')"> प्रत्यक्ष इमेज तयार करा </button>
+<button onclick="generateImage()"> प्रत्यक्ष इमेज तयार करा </button>
 <button class="secondary" onclick="clearBox('imagePrompt','imageResult')">Clear</button>
 </div>
 <div id="imageResult" class="result">तुमचा तयार Prompt येथे दिसेल.</div>
+ <div id="imagePreview" style="margin-top:15px;text-align:center;"></div>
 <button style="margin-top:10px" onclick="copyResult('imageResult')">📋 Copy Prompt</button>
 <p class="small">प्रत्यक्ष Image Generation साठी पुढील टप्प्यात AI API जोडणार आहोत.</p>
 </div>
@@ -258,7 +259,46 @@ function makePrompt(type){
  document.getElementById('writingResult').textContent=output;
  }
 }
+async function generateImage(){
+  const p = document.getElementById('imagePrompt').value.trim();
 
+  if(!p){
+    alert('चित्राचे वर्णन लिहा.');
+    return;
+  }
+
+  const result = document.getElementById('imageResult');
+  const preview = document.getElementById('imagePreview');
+
+  const prompt = 'Create a high-quality image. Description: ' + p +
+    '. Style: ' + document.getElementById('imageStyle').value +
+    '. Aspect ratio: ' + document.getElementById('imageSize').value +
+    '. Attractive composition, professional quality, no watermark.';
+
+  result.textContent = 'इमेज तयार होत आहे... कृपया प्रतीक्षा करा.';
+  preview.innerHTML = '';
+
+  try{
+    const response = await fetch('/api/generate-image',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({prompt:prompt})
+    });
+
+    const data = await response.json();
+
+    if(!response.ok || !data.imageUrl){
+      throw new Error(data.error || 'इमेज तयार झाली नाही.');
+    }
+
+    preview.innerHTML = '<img src="' + data.imageUrl +
+      '" alt="तयार इमेज" style="max-width:100%;border-radius:12px;">';
+
+    result.textContent = 'इमेज यशस्वीपणे तयार झाली!';
+  }catch(error){
+    result.textContent = 'त्रुटी: ' + error.message;
+  }
+}
 function copyResult(id){
  let t=document.getElementById(id).textContent;
  if(!t || t.includes('येथे दिसेल') || t.includes('येथे दिसेल.'))return alert('आधी Prompt तयार करा.');
