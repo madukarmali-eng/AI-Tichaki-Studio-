@@ -15,7 +15,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!prompt) {
       return Response.json(
-        { error: "कृपया इमेजसाठी Prompt लिहा." },
+        { error: "कृपया चित्राचे वर्णन लिहा." },
         { status: 400 }
       );
     }
@@ -27,7 +27,20 @@ export async function onRequestPost({ request, env }) {
       );
     }
 
-    // Agnes AI कडे इमेज निर्मितीची विनंती
+    // Prompt मधून चित्राचा आकार ओळखा
+    let ratio = "16:9";
+
+    if (prompt.includes("9:16")) {
+      ratio = "9:16";
+    } else if (prompt.includes("1:1")) {
+      ratio = "1:1";
+    } else if (prompt.includes("4:3")) {
+      ratio = "4:3";
+    } else if (prompt.includes("3:4")) {
+      ratio = "3:4";
+    }
+
+    // Agnes AI Image Generation API
     const response = await fetch(
       "https://apihub.agnes-ai.com/v1/images/generations",
       {
@@ -42,31 +55,32 @@ export async function onRequestPost({ request, env }) {
           size: "1K",
           n: 1,
           extra_body: {
+            ratio: ratio,
             response_format: "url"
           }
         })
       }
     );
 
+    // API प्रतिसाद वाचा
     const result = await response.json();
 
-    // API मधील त्रुटी तपासणी
     if (!response.ok) {
       return Response.json(
         {
-          error: "इमेज तयार होऊ शकली नाही.",
+          error: "इमेज तयार करता आली नाही.",
           details: result.error?.message || "Agnes AI API Error"
         },
         { status: response.status }
       );
     }
 
-    // तयार इमेजचा URL मिळवा
+    // तयार इमेजची URL मिळवा
     const imageUrl = result.data?.[0]?.url;
 
     if (!imageUrl) {
       return Response.json(
-        { error: "इमेज URL मिळाला नाही." },
+        { error: "तयार इमेजची URL मिळाली नाही." },
         { status: 502 }
       );
     }
