@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -36,6 +35,8 @@ textarea{min-height:105px;resize:vertical}
 .section.active{display:block}
 footer{text-align:center;padding:22px;color:#68718b;font-size:13px}
 .back{margin-bottom:15px}
+.notebook-link{display:block;text-align:center;background:#3949ab;color:white;padding:15px;border-radius:12px;text-decoration:none;font-size:16px;font-weight:bold;margin-top:16px}
+.notebook-note{background:#fff8e5;border:1px solid #f0dfad;padding:12px;border-radius:10px;margin-top:14px;font-size:13px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -51,11 +52,11 @@ footer{text-align:center;padding:22px;color:#68718b;font-size:13px}
 <div id="home" class="section active">
 <div class="welcome">
 <marquee behavior="scroll" direction="left" scrollamount="4"
-style="color:#003366; font-size:18px; font-weight:bold; padding:12px;">
+style="color:#003366;font-size:18px;font-weight:bold;padding:12px;">
 🌟 AI टिचकी Studio – मोफत AI सुविधांचे डिजिटल व्यासपीठ!
 </marquee>
 <marquee behavior="scroll" direction="left" scrollamount="4"
-style="color:red; font-size:16px; font-weight:bold; padding:12px;">
+style="color:red;font-size:16px;font-weight:bold;padding:12px;">
 🚀 एक पाऊल प्रगतीकडे....एक टिचकी, ज्ञानाची नवी दिशा! 🌟
 </marquee>
 <p>शिक्षक, विद्यार्थी आणि पालकांसाठी एक डिजिटल व्यासपीठ.</p>
@@ -177,30 +178,7 @@ style="color:red; font-size:16px; font-weight:bold; padding:12px;">
 </div>
 
 <div id="videoResult" class="result">तुमचा Video Prompt येथे दिसेल.</div>
-
 <button style="margin-top:10px" onclick="copyResult('videoResult')">📋 Copy Prompt</button>
-
-<div style="display:grid; gap:12px; margin-top:20px;">
-
-<a href="https://notebooklm.link.google/ZjIH4WDST9Jz"
-target="_blank"
-style="display:block; text-align:center; background:#3949ab; color:white; padding:15px; border-radius:12px; text-decoration:none; font-size:18px; font-weight:bold;">
-🔍 विषय विश्लेषण व्हिडिओ
-</a>
-
-<a href="https://notebooklm.link.google/ZjIH4WDST9Jz"
-target="_blank"
-style="display:block; text-align:center; background:#3949ab; color:white; padding:15px; border-radius:12px; text-decoration:none; font-size:18px; font-weight:bold;">
-🎬 व्हिडिओ निर्मिती
-</a>
-
-<a href="https://notebooklm.link.google/ZjIH4WDST9Jz"
-target="_blank"
-style="display:block; text-align:center; background:#3949ab; color:white; padding:15px; border-radius:12px; text-decoration:none; font-size:18px; font-weight:bold;">
-🎙️ ऑडिओ निर्मिती
-</a>
-
-</div>
 </div>
 </div>
 
@@ -209,6 +187,7 @@ style="display:block; text-align:center; background:#3949ab; color:white; paddin
 <button class="secondary back" onclick="show('home')">← मुख्य पान</button>
 <div class="panel">
 <h2>📚 AI Teacher Studio</h2>
+<p>शैक्षणिक साहित्य तयार करण्यासाठी Prompt बनवा.</p>
 
 <label>शैक्षणिक साहित्य निवडा</label>
 <select id="teacherType">
@@ -229,11 +208,24 @@ style="display:block; text-align:center; background:#3949ab; color:white; paddin
 <label>विषय आणि घटक</label>
 <textarea id="teacherPrompt" placeholder="उदा. मराठी - नाम आणि सर्वनाम"></textarea>
 
-<button style="margin-top:12px" onclick="makePrompt('teacher')">Prompt तयार करा</button>
+<button style="margin-top:12px" onclick="makePrompt('teacher')">📚 Teacher Prompt तयार करा</button>
 
 <div id="teacherResult" class="result">तयार Prompt येथे दिसेल.</div>
 
 <button style="margin-top:10px" onclick="copyResult('teacherResult')">📋 Copy Prompt</button>
+
+<div class="notebook-note">
+<strong>काम करण्याची पद्धत:</strong><br>
+1. तयार झालेला Prompt कॉपी करा.<br>
+2. खालील Notebook उघडा आणि Sources मध्ये हा Prompt Add करा.<br>
+3. Notebook च्या Chat मध्ये आवश्यक सूचना लिहा. उदाहरणार्थ: "उपलब्ध Sources च्या आधारे या विषयाचे विश्लेषण मराठीत तयार करा."
+</div>
+
+<a class="notebook-link"
+href="https://notebooklm.link.google/ZjIH4WDST9Jz"
+target="_blank" rel="noopener">
+📘 AI Teacher Notebook उघडा
+</a>
 </div>
 </div>
 
@@ -242,6 +234,7 @@ style="display:block; text-align:center; background:#3949ab; color:white; paddin
 <button class="secondary back" onclick="show('home')">← मुख्य पान</button>
 <div class="panel">
 <h2>✍️ AI Writing Studio</h2>
+<p>विविध लेखन प्रकारांसाठी Prompt तयार करा.</p>
 
 <label>लेखन प्रकार निवडा</label>
 <select id="writingType">
@@ -259,6 +252,19 @@ style="display:block; text-align:center; background:#3949ab; color:white; paddin
 <div id="writingResult" class="result">तुमचा तयार Writing Prompt येथे दिसेल.</div>
 
 <button style="margin-top:10px" onclick="copyResult('writingResult')">📋 Copy Prompt</button>
+
+<div class="notebook-note">
+<strong>काम करण्याची पद्धत:</strong><br>
+1. तयार झालेला Prompt कॉपी करा.<br>
+2. खालील Notebook उघडा आणि Sources मध्ये हा Prompt Add करा.<br>
+3. Notebook च्या Chat मध्ये आवश्यक सूचना लिहा. उदाहरणार्थ: "उपलब्ध Sources मधील सूचनांनुसार मराठीत लेखन तयार करा."
+</div>
+
+<a class="notebook-link"
+href="https://notebooklm.link.google/ZjIH4WDST9Jz"
+target="_blank" rel="noopener">
+📗 AI Writing Notebook उघडा
+</a>
 
 <p class="small">बोधकथा, निबंध, संवाद आणि भाषण लेखनासाठी AI Prompt तयार करा.</p>
 </div>
@@ -302,10 +308,12 @@ function makePrompt(type){
  let p=document.getElementById('teacherPrompt').value.trim();
  if(!p)return alert('विषय लिहा.');
 
- output='मराठी भाषेत इयत्ता '+document.getElementById('className').value+
- ' साठी '+document.getElementById('teacherType').value+
- ' तयार करा. विषय: '+p+
- '. स्पष्ट सूचना, योग्य उदाहरणे आणि विद्यार्थ्यांच्या वयानुसार मांडणी करा.';
+ let selectedType=document.getElementById('teacherType').value;
+ let selectedClass=document.getElementById('className').value;
+
+ output='तुम्ही अनुभवी प्राथमिक शिक्षक, विषयतज्ज्ञ आणि शैक्षणिक अभ्यासक आहात. मराठी भाषेत इयत्ता '+selectedClass+
+ ' साठी '+selectedType+' तयार करण्यासाठी खालील सूचनांचे पालन करा. विषय व घटक: '+p+
+ '. योग्य शीर्षक द्या. विद्यार्थ्यांच्या वयानुसार सोपी, स्पष्ट आणि शुद्ध मराठी भाषा वापरा. आवश्यकतेनुसार उद्दिष्टे, पूर्वज्ञान, अध्यापन पद्धती, कृती, उदाहरणे, प्रश्न, अपेक्षित उत्तरे आणि मूल्यमापन यांचा समावेश करा. माहिती क्रमवार, मुद्देसूद आणि प्रत्यक्ष वर्गात वापरता येईल अशी तयार करा. दिलेल्या विषयाबाहेरील माहिती अनावश्यकपणे जोडू नका.';
 
  document.getElementById('teacherResult').textContent=output;
  }
@@ -324,7 +332,7 @@ function makePrompt(type){
  };
 
  output=writingType+'. विषय: '+p+'. '+instructions[writingType]+
- ' भाषा शुद्ध, प्रभावी, व्याकरणदृष्ट्या योग्य आणि वाचकांना समजेल अशी असावी.';
+ ' भाषा शुद्ध, प्रभावी, व्याकरणदृष्ट्या योग्य आणि वाचकांना समजेल अशी असावी. लेखन क्रमवार, आकर्षक आणि विषयाला अनुरूप असावे.';
 
  document.getElementById('writingResult').textContent=output;
  }
@@ -379,7 +387,6 @@ visually attractive, smooth motion,
 no watermark, no unwanted text.`;
 
  document.getElementById('videoResult').textContent=output;
-
 }
 
 // IMAGE GENERATOR
@@ -495,7 +502,6 @@ function clearBox(input,result){
    document.getElementById('imagePreview').innerHTML='';
    document.getElementById('downloadBtn').style.display='none';
  }
-
 }
 
 </script>
