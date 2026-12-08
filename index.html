@@ -24,12 +24,12 @@ h2{font-size:20px;color:#293b91;margin-top:0}
 .card p{font-size:12px;color:#68718b;margin:0}
 button{border:0;border-radius:10px;padding:12px 16px;background:#354bc0;color:white;font-size:14px;font-weight:bold;cursor:pointer}
 button.secondary{background:#e9edff;color:#293b91}
-button:disabled{opacity:.5}
+button:disabled{opacity:.5;cursor:not-allowed}
 label{display:block;font-weight:bold;margin:13px 0 7px}
 input,textarea,select{width:100%;padding:12px;border:1px solid #cdd5ed;border-radius:10px;font-size:15px;background:#fff;color:#222}
 textarea{min-height:105px;resize:vertical}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.result{background:#f2f5ff;border:1px dashed #aab6e9;border-radius:12px;padding:14px;margin-top:14px;min-height:65px;white-space:pre-wrap}
+.result{background:#f2f5ff;border:1px dashed #aab6e9;border-radius:12px;padding:14px;margin-top:14px;min-height:65px;white-space:pre-wrap;overflow-wrap:anywhere}
 .small{font-size:12px;color:#6c7591}
 .section{display:none}
 .section.active{display:block}
@@ -37,6 +37,10 @@ footer{text-align:center;padding:22px;color:#68718b;font-size:13px}
 .back{margin-bottom:15px}
 .notebook-link{display:block;text-align:center;background:#3949ab;color:white;padding:15px;border-radius:12px;text-decoration:none;font-size:16px;font-weight:bold;margin-top:16px}
 .notebook-note{background:#fff8e5;border:1px solid #f0dfad;padding:12px;border-radius:10px;margin-top:14px;font-size:13px;line-height:1.6}
+.video-status{background:#eef3ff;padding:12px;border-radius:10px;margin-top:12px;font-size:14px;line-height:1.6}
+.video-frame{width:100%;max-height:420px;background:#111;border-radius:12px;margin-top:12px}
+.download-link{display:inline-block;margin-top:12px;background:#16834a;color:white;padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:bold}
+@media(max-width:480px){main{padding:12px}.panel,.welcome{padding:14px}.grid{gap:9px}.card{padding:14px 7px}}
 </style>
 </head>
 <body>
@@ -51,13 +55,10 @@ footer{text-align:center;padding:22px;color:#68718b;font-size:13px}
 <main>
 <div id="home" class="section active">
 <div class="welcome">
-
-<div style="text-align:center; color:#003366; font-size:14px; font-weight:bold; padding:10px;">
+<div style="text-align:center;color:#003366;font-size:14px;font-weight:bold;padding:10px;">
 🌟 AI टिचकी Studio – मोफत AI सुविधांचे डिजिटल व्यासपीठ
 </div>
-
-<marquee behavior="scroll" direction="left" scrollamount="4"
-style="color:red;font-size:16px;font-weight:bold;padding:12px;">
+<marquee behavior="scroll" direction="left" scrollamount="4" style="color:red;font-size:16px;font-weight:bold;padding:12px;">
 🚀 एक पाऊल प्रगतीकडे....एक टिचकी, ज्ञानाची नवी दिशा! 🌟
 </marquee>
 <p>शिक्षक, विद्यार्थी आणि पालकांसाठी एक डिजिटल व्यासपीठ.</p>
@@ -71,19 +72,16 @@ style="color:red;font-size:16px;font-weight:bold;padding:12px;">
 <h3>AI Image Studio</h3>
 <p>चित्रे, पोस्टर, बॅनर</p>
 </div>
-
 <div class="card" onclick="show('video')">
 <div class="emoji">🎬</div>
 <h3>AI Video Studio</h3>
-<p>Text to Video – AI Prompt निर्मिती</p>
+<p>Text to Video • Image to Video</p>
 </div>
-
 <div class="card" onclick="show('teacher')">
 <div class="emoji">📚</div>
 <h3>AI Teacher Studio</h3>
 <p>पाठटाचण • स्वाध्याय • प्रश्नपत्रिका • पाठ विश्लेषण • मूल्यमापन</p>
 </div>
-
 <div class="card" onclick="show('writing')">
 <div class="emoji">✍️</div>
 <h3>AI Writing Studio</h3>
@@ -103,17 +101,14 @@ style="color:red;font-size:16px;font-weight:bold;padding:12px;">
 <div class="panel">
 <h2>🎨 AI Image Studio</h2>
 <p>तुमच्या कल्पनेचे चित्र तयार करण्यासाठी वर्णन लिहा.</p>
-
 <label>चित्राचे वर्णन</label>
 <textarea id="imagePrompt" placeholder="उदा. भारतीय ग्रामीण शाळेत आनंदाने शिकणारी मुले, सुंदर रंगीत चित्र..."></textarea>
-
 <label>चित्राचा आकार</label>
 <select id="imageSize">
 <option>16:9 Landscape</option>
 <option>9:16 Portrait</option>
 <option>1:1 Square</option>
 </select>
-
 <label>चित्राची शैली</label>
 <select id="imageStyle">
 <option>Realistic</option>
@@ -122,15 +117,12 @@ style="color:red;font-size:16px;font-weight:bold;padding:12px;">
 <option>Educational Illustration</option>
 <option>Cinematic</option>
 </select>
-
 <div class="actions">
 <button onclick="generateImage()">प्रत्यक्ष इमेज तयार करा</button>
 <button class="secondary" onclick="clearBox('imagePrompt','imageResult')">Clear</button>
 </div>
-
 <div id="imageResult" class="result">तुमचा तयार Prompt येथे दिसेल.</div>
 <div id="imagePreview" style="margin-top:15px;text-align:center;"></div>
-
 <button id="downloadBtn" style="margin-top:12px;display:none;" onclick="downloadImage()">⬇️ Download Image</button>
 <button style="margin-top:10px" onclick="copyResult('imageResult')">📋 Copy Prompt</button>
 </div>
@@ -139,15 +131,14 @@ style="color:red;font-size:16px;font-weight:bold;padding:12px;">
 <!-- TAB 2 : AI VIDEO STUDIO -->
 <div id="video" class="section">
 <button class="secondary back" onclick="show('home')">← मुख्य पान</button>
-
 <div class="panel">
-<h2>🎬 Ai Tichaki Video Studio</h2>
-<p>तुमच्या कल्पनेवर आधारित शैक्षणिक AI Video Prompt तयार करा.</p>
+<h2>🎬 AI Tichaki Video Studio</h2>
+<p>तुमच्या कल्पनेवर आधारित प्रत्यक्ष AI व्हिडिओ तयार करा.</p>
 
 <label>Video प्रकार</label>
 <select id="videoType">
-<option value="Text to Video">Text to Video</option>
- <option value="Image to Video">Image to Video</option>
+<option value="text">Text to Video</option>
+<option value="img2video">Image to Video</option>
 </select>
 
 <label>व्हिडिओचे वर्णन</label>
@@ -155,16 +146,17 @@ style="color:red;font-size:16px;font-weight:bold;padding:12px;">
 
 <label>Video Quality</label>
 <select id="videoQuality">
-<option>720p HD</option>
-<option>1080p Full HD</option>
-<option>4K</option>
+<option value="720P">720p HD – मोफत Flash मॉडेल</option>
 </select>
+<p class="small">सध्या वापरलेले Agnes Flash मॉडेल 720p गुणवत्तेसाठी आहे.</p>
 
 <label>Aspect Ratio</label>
 <select id="videoRatio">
-<option>16:9 Landscape</option>
-<option>9:16 Portrait</option>
-<option>1:1 Square</option>
+<option value="16:9">16:9 Landscape</option>
+<option value="9:16">9:16 Portrait</option>
+<option value="1:1">1:1 Square</option>
+<option value="4:3">4:3 Standard</option>
+<option value="3:4">3:4 Portrait</option>
 </select>
 
 <label>प्रत्येक व्हिडिओ क्लिपचा कालावधी</label>
@@ -173,18 +165,35 @@ style="color:red;font-size:16px;font-weight:bold;padding:12px;">
 <option value="10">10 सेकंद</option>
 <option value="12">12 सेकंद</option>
 </select>
-<div id="imageUploadBox" style="display:none; margin-top:15px;">
-  <label>व्हिडिओ तयार करण्यासाठी फोटो अपलोड करा</label>
-  <input type="file" id="videoImage" accept="image/png, image/jpeg, image/jpg">
-  <img id="videoImagePreview" style="display:none; width:100%; max-height:250px; object-fit:contain; margin-top:10px; border-radius:10px;">
-</div>
-<div class="actions">
-<button onclick="generateVideo()">🎬 Video Prompt तयार करा</button>
-<button class="secondary" onclick="clearBox('videoPrompt','videoResult')">Clear</button>
+
+<div id="imageUploadBox" style="display:none;margin-top:15px;">
+<label>व्हिडिओ तयार करण्यासाठी फोटो अपलोड करा</label>
+<input type="file" id="videoImage" accept="image/png,image/jpeg">
+<img id="videoImagePreview" alt="अपलोड केलेला फोटो" style="display:none;width:100%;max-height:250px;object-fit:contain;margin-top:10px;border-radius:10px;">
+<p class="small">JPG किंवा PNG फोटो वापरा. फोटोचा आकार 8 MB पेक्षा कमी असावा.</p>
 </div>
 
-<div id="videoResult" class="result">तुमचा Video Prompt येथे दिसेल.</div>
-<button style="margin-top:10px" onclick="copyResult('videoResult')">📋 Copy Prompt</button>
+<div class="actions">
+<button id="generateVideoBtn" onclick="generateVideo()">🎬 प्रत्यक्ष व्हिडिओ तयार करा</button>
+<button class="secondary" onclick="clearVideo()">Clear</button>
+</div>
+
+<div id="videoResult" class="result">तुमचा Video Prompt आणि निर्मितीची स्थिती येथे दिसेल.</div>
+<div id="videoStatus" class="video-status" style="display:none;"></div>
+<video id="videoPreview" class="video-frame" controls playsinline style="display:none;"></video>
+<a id="videoDownload" class="download-link" href="#" target="_blank" rel="noopener" style="display:none;">⬇️ व्हिडिओ Download करा</a>
+
+<div class="actions">
+<button class="secondary" onclick="copyResult('videoResult')">📋 Copy Prompt</button>
+</div>
+
+<div class="notebook-note">
+<strong>सूचना:</strong><br>
+• व्हिडिओ निर्मितीसाठी इंटरनेट आवश्यक आहे.<br>
+• व्हिडिओ तयार होण्यासाठी काही मिनिटे लागू शकतात.<br>
+• मोफत सेवेची उपलब्धता, रांगेची स्थिती आणि वापर मर्यादा Agnes कडून नियंत्रित केली जाते.<br>
+• मोफत सेवा उपलब्ध नसल्यास API कडून त्रुटी संदेश दिसू शकतो.
+</div>
 </div>
 </div>
 
@@ -213,79 +222,33 @@ style="color:red;font-size:16px;font-weight:bold;padding:12px;">
 
 <label>विषय आणि घटक</label>
 <textarea id="teacherPrompt" placeholder="उदा. मराठी - नाम आणि सर्वनाम"></textarea>
-
 <button style="margin-top:12px" onclick="makePrompt('teacher')">📚 Teacher Prompt तयार करा</button>
-
 <div id="teacherResult" class="result">तयार Prompt येथे दिसेल.</div>
-
 <button style="margin-top:10px" onclick="copyResult('teacherResult')">📋 Copy Prompt</button>
 
-<!-- NOTEBOOK मधील 8 सुविधा -->
-
 <div style="background:#f0f4ff;padding:15px;border-radius:13px;margin-top:16px;">
-
-<h3 style="color:#293b91;margin-top:0;">
-📚 Notebook मधील 8 AI सुविधा
-</h3>
-
+<h3 style="color:#293b91;margin-top:0;">📚 Notebook मधील 8 AI सुविधा</h3>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-
-<div style="background:white;padding:12px;border-radius:10px;">
-🎧 <strong>Audio Overview</strong>
-<p class="small">ऑडिओ स्वरूपातील आढावा</p>
-</div>
-
-<div style="background:white;padding:12px;border-radius:10px;">
-🎬 <strong>Video Overview</strong>
-<p class="small">व्हिडिओ स्वरूपातील आढावा</p>
-</div>
-
-<div style="background:white;padding:12px;border-radius:10px;">
-🧠 <strong>Mind Map</strong>
-<p class="small">संकल्पना नकाशा</p>
-</div>
-
-<div style="background:white;padding:12px;border-radius:10px;">
-📊 <strong>Slide Deck</strong>
-<p class="small">PPT सादरीकरण</p>
-</div>
-
-<div style="background:white;padding:12px;border-radius:10px;">
-🗂️ <strong>Flashcards</strong>
-<p class="small">प्रश्न-उत्तर कार्ड्स</p>
-</div>
-
-<div style="background:white;padding:12px;border-radius:10px;">
-❓ <strong>Quiz</strong>
-<p class="small">प्रश्नमंजुषा</p>
-</div>
-
-<div style="background:white;padding:12px;border-radius:10px;">
-📈 <strong>Infographic</strong>
-<p class="small">चित्रमय माहिती</p>
-</div>
-
-<div style="background:white;padding:12px;border-radius:10px;">
-📑 <strong>Reports</strong>
-<p class="small">सविस्तर अहवाल</p>
-</div>
-
+<div style="background:white;padding:12px;border-radius:10px;">🎧 <strong>Audio Overview</strong><p class="small">ऑडिओ स्वरूपातील आढावा</p></div>
+<div style="background:white;padding:12px;border-radius:10px;">🎬 <strong>Video Overview</strong><p class="small">व्हिडिओ स्वरूपातील आढावा</p></div>
+<div style="background:white;padding:12px;border-radius:10px;">🧠 <strong>Mind Map</strong><p class="small">संकल्पना नकाशा</p></div>
+<div style="background:white;padding:12px;border-radius:10px;">📊 <strong>Slide Deck</strong><p class="small">PPT सादरीकरण</p></div>
+<div style="background:white;padding:12px;border-radius:10px;">🗂️ <strong>Flashcards</strong><p class="small">प्रश्न-उत्तर कार्ड्स</p></div>
+<div style="background:white;padding:12px;border-radius:10px;">❓ <strong>Quiz</strong><p class="small">प्रश्नमंजुषा</p></div>
+<div style="background:white;padding:12px;border-radius:10px;">📈 <strong>Infographic</strong><p class="small">चित्रमय माहिती</p></div>
+<div style="background:white;padding:12px;border-radius:10px;">📑 <strong>Reports</strong><p class="small">सविस्तर अहवाल</p></div>
 </div>
 </div>
 
 <div class="notebook-note">
 <strong>काम करण्याची पद्धत:</strong><br>
- 0. Notebook उघडल्यानंतर आपल्या Gmail खात्याने Login करा.<br>
+0. Notebook उघडल्यानंतर आपल्या Gmail खात्याने Login करा.<br>
 1. तयार झालेला Prompt कॉपी करा.<br>
 2. खालील Notebook उघडा आणि Sources मध्ये हा Prompt Add करा.<br>
 3. Notebook च्या Chat मध्ये आवश्यक सूचना लिहा. उदाहरणार्थ: "उपलब्ध Sources च्या आधारे या विषयाचे विश्लेषण मराठीत तयार करा."
 </div>
 
-<a class="notebook-link"
-href="https://notebooklm.link.google/ZjIH4WDST9Jz"
-target="_blank" rel="noopener">
-📘 AI Teacher Notebook उघडा
-</a>
+<a class="notebook-link" href="https://notebooklm.link.google/ZjIH4WDST9Jz" target="_blank" rel="noopener">📘 AI Teacher Notebook उघडा</a>
 </div>
 </div>
 
@@ -306,27 +269,19 @@ target="_blank" rel="noopener">
 
 <label>लेखनाचा विषय</label>
 <textarea id="writingPrompt" placeholder="तुमच्या लेखनाचा विषय लिहा..."></textarea>
-
 <button style="margin-top:12px" onclick="makePrompt('writing')">✍️ Writing Prompt तयार करा</button>
-
 <div id="writingResult" class="result">तुमचा तयार Writing Prompt येथे दिसेल.</div>
-
 <button style="margin-top:10px" onclick="copyResult('writingResult')">📋 Copy Prompt</button>
 
 <div class="notebook-note">
 <strong>काम करण्याची पद्धत:</strong><br>
- 0. Notebook उघडल्यानंतर आपल्या Gmail खात्याने Login करा.<br>
+0. Notebook उघडल्यानंतर आपल्या Gmail खात्याने Login करा.<br>
 1. तयार झालेला Prompt कॉपी करा.<br>
 2. खालील Notebook उघडा आणि Sources मध्ये हा Prompt Add करा.<br>
 3. Notebook च्या Chat मध्ये आवश्यक सूचना लिहा. उदाहरणार्थ: "उपलब्ध Sources मधील सूचनांनुसार मराठीत लेखन तयार करा."
 </div>
 
-<a class="notebook-link"
-href="https://notebooklm.link.google/ZjIH4WDST9Jz"
-target="_blank" rel="noopener">
-📗 AI Writing Notebook उघडा
-</a>
-
+<a class="notebook-link" href="https://notebooklm.link.google/ZjIH4WDST9Jz" target="_blank" rel="noopener">📗 AI Writing Notebook उघडा</a>
 <p class="small">बोधकथा, निबंध, संवाद आणि भाषण लेखन करा.</p>
 </div>
 </div>
@@ -339,7 +294,6 @@ target="_blank" rel="noopener">
 </footer>
 
 <script>
-
 function show(id){
  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
  document.getElementById(id).classList.add('active');
@@ -350,88 +304,126 @@ function makePrompt(type){
  let output='';
 
  if(type==='image'){
- let p=document.getElementById('imagePrompt').value.trim();
- if(!p)return alert('चित्राचे वर्णन लिहा.');
-
- output='Create a high-quality image. Description: '+p+
- '. Style: '+document.getElementById('imageStyle').value+
- '. Aspect ratio: '+document.getElementById('imageSize').value+
- '. Attractive composition, professional quality, no watermark.';
-
- document.getElementById('imageResult').textContent=output;
+  let p=document.getElementById('imagePrompt').value.trim();
+  if(!p)return alert('चित्राचे वर्णन लिहा.');
+  output='Create a high-quality image. Description: '+p+
+   '. Style: '+document.getElementById('imageStyle').value+
+   '. Aspect ratio: '+document.getElementById('imageSize').value+
+   '. Attractive composition, professional quality, no watermark.';
+  document.getElementById('imageResult').textContent=output;
  }
 
  if(type==='video'){
- generateVideo();
+  generateVideo();
  }
 
  if(type==='teacher'){
- let p=document.getElementById('teacherPrompt').value.trim();
- if(!p)return alert('विषय लिहा.');
-
- let selectedType=document.getElementById('teacherType').value;
- let selectedClass=document.getElementById('className').value;
-
- output='तुम्ही अनुभवी प्राथमिक शिक्षक, विषयतज्ज्ञ आणि शैक्षणिक अभ्यासक आहात. मराठी भाषेत इयत्ता '+selectedClass+
- ' साठी '+selectedType+' तयार करण्यासाठी खालील सूचनांचे पालन करा. विषय व घटक: '+p+
- '. योग्य शीर्षक द्या. विद्यार्थ्यांच्या वयानुसार सोपी, स्पष्ट आणि शुद्ध मराठी भाषा वापरा. आवश्यकतेनुसार उद्दिष्टे, पूर्वज्ञान, अध्यापन पद्धती, कृती, उदाहरणे, प्रश्न, अपेक्षित उत्तरे आणि मूल्यमापन यांचा समावेश करा. माहिती क्रमवार, मुद्देसूद आणि प्रत्यक्ष वर्गात वापरता येईल अशी तयार करा. दिलेल्या विषयाबाहेरील माहिती अनावश्यकपणे जोडू नका.';
-
- document.getElementById('teacherResult').textContent=output;
+  let p=document.getElementById('teacherPrompt').value.trim();
+  if(!p)return alert('विषय लिहा.');
+  let selectedType=document.getElementById('teacherType').value;
+  let selectedClass=document.getElementById('className').value;
+  output='तुम्ही अनुभवी प्राथमिक शिक्षक, विषयतज्ज्ञ आणि शैक्षणिक अभ्यासक आहात. मराठी भाषेत इयत्ता '+selectedClass+
+   ' साठी '+selectedType+' तयार करण्यासाठी खालील सूचनांचे पालन करा. विषय व घटक: '+p+
+   '. योग्य शीर्षक द्या. विद्यार्थ्यांच्या वयानुसार सोपी, स्पष्ट आणि शुद्ध मराठी भाषा वापरा. आवश्यकतेनुसार उद्दिष्टे, पूर्वज्ञान, अध्यापन पद्धती, कृती, उदाहरणे, प्रश्न, अपेक्षित उत्तरे आणि मूल्यमापन यांचा समावेश करा. माहिती क्रमवार, मुद्देसूद आणि प्रत्यक्ष वर्गात वापरता येईल अशी तयार करा. दिलेल्या विषयाबाहेरील माहिती अनावश्यकपणे जोडू नका.';
+  document.getElementById('teacherResult').textContent=output;
  }
 
  if(type==='writing'){
- let p=document.getElementById('writingPrompt').value.trim();
- if(!p)return alert('विषय लिहा.');
-
- let writingType=document.getElementById('writingType').value;
-
- let instructions={
- 'AI बोधकथा लेखन':'या विषयावर आकर्षक मराठी कथा लिहा. कथेला योग्य शीर्षक, सुरुवात, मध्य, शेवट आणि बोध असावा. पात्रे व प्रसंग रंजक असावेत.',
- 'AI निबंध लेखन':'या विषयावर शुद्ध, सोप्या आणि प्रभावी मराठी भाषेत निबंध लिहा. प्रस्तावना, मुख्य मुद्दे आणि समारोप यांचा समावेश करा.',
- 'AI संवाद लेखन':'या विषयावर दोन किंवा अधिक व्यक्तींमधील नैसर्गिक आणि अर्थपूर्ण मराठी संवाद लिहा. प्रत्येक पात्राचे नाव आणि त्याचे बोलणे स्पष्ट दाखवा.',
- 'AI भाषण लेखन':'या विषयावर प्रभावी मराठी भाषण लिहा. सुरुवातीला अभिवादन, विषयाची ओळख, महत्त्वाचे मुद्दे आणि शेवटी समर्पक समारोप असावा.'
- };
-
- output=writingType+'. विषय: '+p+'. '+instructions[writingType]+
- ' भाषा शुद्ध, प्रभावी, व्याकरणदृष्ट्या योग्य आणि वाचकांना समजेल अशी असावी. लेखन क्रमवार, आकर्षक आणि विषयाला अनुरूप असावे.';
-
- document.getElementById('writingResult').textContent=output;
+  let p=document.getElementById('writingPrompt').value.trim();
+  if(!p)return alert('विषय लिहा.');
+  let writingType=document.getElementById('writingType').value;
+  let instructions={
+   'AI बोधकथा लेखन':'या विषयावर आकर्षक मराठी कथा लिहा. कथेला योग्य शीर्षक, सुरुवात, मध्य, शेवट आणि बोध असावा. पात्रे व प्रसंग रंजक असावेत.',
+   'AI निबंध लेखन':'या विषयावर शुद्ध, सोप्या आणि प्रभावी मराठी भाषेत निबंध लिहा. प्रस्तावना, मुख्य मुद्दे आणि समारोप यांचा समावेश करा.',
+   'AI संवाद लेखन':'या विषयावर दोन किंवा अधिक व्यक्तींमधील नैसर्गिक आणि अर्थपूर्ण मराठी संवाद लिहा. प्रत्येक पात्राचे नाव आणि त्याचे बोलणे स्पष्ट दाखवा.',
+   'AI भाषण लेखन':'या विषयावर प्रभावी मराठी भाषण लिहा. सुरुवातीला अभिवादन, विषयाची ओळख, महत्त्वाचे मुद्दे आणि शेवटी समर्पक समारोप असावा.'
+  };
+  output=writingType+'. विषय: '+p+'. '+instructions[writingType]+
+   ' भाषा शुद्ध, प्रभावी, व्याकरणदृष्ट्या योग्य आणि वाचकांना समजेल अशी असावी. लेखन क्रमवार, आकर्षक आणि विषयाला अनुरूप असावे.';
+  document.getElementById('writingResult').textContent=output;
  }
 }
 
-// TAB 2 : VIDEO PROMPT GENERATOR
+// TAB 2 : ACTUAL VIDEO GENERATION
+let selectedVideoImage = null;
+let videoPolling = false;
 
-function generateVideo(){
+const videoType = document.getElementById('videoType');
+const imageUploadBox = document.getElementById('imageUploadBox');
+const videoImage = document.getElementById('videoImage');
+const videoImagePreview = document.getElementById('videoImagePreview');
 
- let p=document.getElementById('videoPrompt').value.trim();
+videoType.addEventListener('change',function(){
+ if(this.value==='img2video'){
+  imageUploadBox.style.display='block';
+ }else{
+  imageUploadBox.style.display='none';
+  videoImage.value='';
+  selectedVideoImage=null;
+  videoImagePreview.removeAttribute('src');
+  videoImagePreview.style.display='none';
+ }
+});
 
- if(!p){
-   alert('व्हिडिओचे वर्णन लिहा.');
-   return;
+videoImage.addEventListener('change',function(){
+ const file=this.files && this.files[0];
+ selectedVideoImage=null;
+
+ if(!file){
+  videoImagePreview.style.display='none';
+  return;
  }
 
- let quality=document.getElementById('videoQuality').value;
- let ratio=document.getElementById('videoRatio').value;
- let duration=document.getElementById('videoDuration').value;
+ if(!['image/jpeg','image/png'].includes(file.type)){
+  alert('कृपया JPG किंवा PNG फोटो निवडा.');
+  this.value='';
+  videoImagePreview.style.display='none';
+  return;
+ }
 
- let output=`Create a professional cinematic AI video.
+ if(file.size>8*1024*1024){
+  alert('फोटोचा आकार 8 MB पेक्षा कमी असावा.');
+  this.value='';
+  videoImagePreview.style.display='none';
+  return;
+ }
 
-VIDEO TYPE: Text to Video.
+ const reader=new FileReader();
+ reader.onload=function(e){
+  selectedVideoImage=e.target.result;
+  videoImagePreview.src=selectedVideoImage;
+  videoImagePreview.style.display='block';
+ };
+ reader.onerror=function(){
+  alert('फोटो वाचता आला नाही. पुन्हा प्रयत्न करा.');
+ };
+ reader.readAsDataURL(file);
+});
+
+function buildVideoPrompt(){
+ const description=document.getElementById('videoPrompt').value.trim();
+ const type=document.getElementById('videoType').value;
+ const ratio=document.getElementById('videoRatio').value;
+ const duration=document.getElementById('videoDuration').value;
+
+ return `Create a professional cinematic AI video.
 
 SCENE DESCRIPTION:
-${p}
+${description}
 
-VIDEO QUALITY: ${quality}.
-ASPECT RATIO: ${ratio}.
+VIDEO TYPE: ${type==='img2video'?'Image to Video':'Text to Video'}.
+Use the uploaded image as the first frame and preserve its main subject and visual identity.
+
 DURATION: ${duration} seconds.
+ASPECT RATIO: ${ratio}.
+QUALITY: 720P HD.
 
 VISUAL STYLE:
-Ultra realistic visuals, professional cinematography,
-natural lighting, beautiful composition,
-realistic characters and environments.
+Professional cinematic visuals, natural lighting,
+beautiful composition, realistic characters and environments.
 
 CAMERA MOVEMENT:
-Smooth cinematic camera movements,
+Smooth cinematic camera movement,
 professional camera angles and stable motion.
 
 ANIMATION:
@@ -439,73 +431,247 @@ Natural body movements, realistic expressions,
 smooth transitions and consistent scene details.
 
 AUDIO:
-Suitable background music and natural ambient sound
-where appropriate.
+Suitable background music and natural ambient sound where supported.
 
 FINAL OUTPUT:
-High-quality professional video,
-visually attractive, smooth motion,
-no watermark, no unwanted text.`;
+High-quality professional video, smooth motion,
+no watermark and no unwanted text.`;
+}
 
- document.getElementById('videoResult').textContent=output;
+async function generateVideo(){
+ if(videoPolling){
+  alert('एक व्हिडिओ आधीच तयार होत आहे. कृपया थांबा.');
+  return;
+ }
+
+ const description=document.getElementById('videoPrompt').value.trim();
+ const type=document.getElementById('videoType').value;
+ const duration=document.getElementById('videoDuration').value;
+ const ratio=document.getElementById('videoRatio').value;
+ const result=document.getElementById('videoResult');
+ const status=document.getElementById('videoStatus');
+ const preview=document.getElementById('videoPreview');
+ const download=document.getElementById('videoDownload');
+ const button=document.getElementById('generateVideoBtn');
+
+ if(!description){
+  alert('व्हिडिओचे वर्णन लिहा.');
+  return;
+ }
+
+ if(type==='img2video' && !selectedVideoImage){
+  alert('Image to Video साठी आधी फोटो अपलोड करा.');
+  return;
+ }
+
+ const prompt=buildVideoPrompt();
+ result.textContent=prompt;
+ status.style.display='block';
+ status.textContent='⏳ व्हिडिओ निर्मितीची विनंती पाठवत आहोत...';
+ preview.pause();
+ preview.removeAttribute('src');
+ preview.load();
+ preview.style.display='none';
+ download.style.display='none';
+
+ videoPolling=true;
+ button.disabled=true;
+ button.textContent='⏳ व्हिडिओ तयार होत आहे...';
+
+ try{
+  const requestBody={
+   prompt:prompt,
+   mode:type,
+   seconds:duration,
+   aspect_ratio:ratio
+  };
+
+  if(type==='img2video'){
+   requestBody.first_frame=selectedVideoImage;
+  }
+
+  const response=await fetch('/api/generate-video',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(requestBody)
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(getApiError(data));
+  }
+
+  const videoId=data.video_id || data.id || data.task_id;
+
+  if(!videoId){
+   throw new Error('API कडून Video ID मिळाली नाही. प्रतिसाद: '+JSON.stringify(data));
+  }
+
+  status.textContent='✅ विनंती स्वीकारली! व्हिडिओ तयार होत आहे. कृपया थांबा...';
+  await pollVideoStatus(videoId);
+
+ }catch(error){
+  status.textContent='❌ '+error.message;
+ }finally{
+  videoPolling=false;
+  button.disabled=false;
+  button.textContent='🎬 प्रत्यक्ष व्हिडिओ तयार करा';
+ }
+}
+
+function getApiError(data){
+ if(!data)return 'API कडून प्रतिसाद मिळाला नाही.';
+ if(typeof data.error==='string')return data.error;
+ if(data.error && data.error.message)return data.error.message;
+ if(data.message)return data.message;
+ return 'व्हिडिओ तयार करता आला नाही. कृपया पुन्हा प्रयत्न करा.';
+}
+
+async function pollVideoStatus(videoId){
+ const status=document.getElementById('videoStatus');
+ const preview=document.getElementById('videoPreview');
+ const download=document.getElementById('videoDownload');
+
+ const maxAttempts=72;
+
+ for(let attempt=0;attempt<maxAttempts;attempt++){
+  if(attempt>0){
+   await new Promise(resolve=>setTimeout(resolve,5000));
+  }
+
+  const response=await fetch('/api/generate-video?video_id='+encodeURIComponent(videoId),{
+   method:'GET',
+   cache:'no-store'
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(getApiError(data));
+  }
+
+  const info=data.data || data;
+  const state=String(info.status || data.status || '').toLowerCase();
+  const progress=info.progress ?? data.progress;
+  const videoUrl=
+   info.url ||
+   info.video_url ||
+   info.videoUrl ||
+   info.metadata?.url ||
+   data.url ||
+   data.video_url ||
+   data.videoUrl ||
+   data.metadata?.url;
+
+  if(state==='completed' || videoUrl){
+   if(!videoUrl){
+    throw new Error('व्हिडिओ तयार झाला; परंतु Download URL मिळाली नाही.');
+   }
+
+   preview.src=videoUrl;
+   preview.style.display='block';
+   preview.load();
+
+   download.href=videoUrl;
+   download.style.display='inline-block';
+   download.setAttribute('download','AI-Tichaki-Video.mp4');
+
+   status.textContent='🎉 व्हिडिओ यशस्वीपणे तयार झाला! खाली Preview पाहा आणि Download करा.';
+   return;
+  }
+
+  if(state==='failed'){
+   throw new Error(info.error || data.error || info.message || 'व्हिडिओ निर्मिती अयशस्वी झाली.');
+  }
+
+  if(state==='queued' || state==='in_progress' || state==='processing' || state===''){
+   const percent=progress!==undefined ? ' ('+progress+'%)' : '';
+   status.textContent='⏳ व्हिडिओ तयार होत आहे'+percent+'. कृपया पेज बंद करू नका.';
+   continue;
+  }
+
+  status.textContent='⏳ व्हिडिओची स्थिती तपासत आहोत...';
+ }
+
+ throw new Error('व्हिडिओ तयार होण्यासाठी जास्त वेळ लागला. काही वेळाने पुन्हा स्थिती तपासा किंवा नव्याने प्रयत्न करा.');
+}
+
+function clearVideo(){
+ if(videoPolling){
+  alert('व्हिडिओ तयार होत असताना Clear करता येणार नाही.');
+  return;
+ }
+ document.getElementById('videoPrompt').value='';
+ document.getElementById('videoResult').textContent='तुमचा Video Prompt आणि निर्मितीची स्थिती येथे दिसेल.';
+ document.getElementById('videoStatus').style.display='none';
+ document.getElementById('videoStatus').textContent='';
+ document.getElementById('videoPreview').pause();
+ document.getElementById('videoPreview').removeAttribute('src');
+ document.getElementById('videoPreview').load();
+ document.getElementById('videoPreview').style.display='none';
+ document.getElementById('videoDownload').style.display='none';
+ videoImage.value='';
+ selectedVideoImage=null;
+ videoImagePreview.removeAttribute('src');
+ videoImagePreview.style.display='none';
 }
 
 // IMAGE GENERATOR
-
 async function generateImage(){
-
  const p=document.getElementById('imagePrompt').value.trim();
-
  if(!p){
-   alert('चित्राचे वर्णन लिहा.');
-   return;
+  alert('चित्राचे वर्णन लिहा.');
+  return;
  }
 
  const result=document.getElementById('imageResult');
  const preview=document.getElementById('imagePreview');
+ const downloadBtn=document.getElementById('downloadBtn');
 
  const prompt='Create a high-quality image. Description: '+p+
- '. Style: '+document.getElementById('imageStyle').value+
- '. Aspect ratio: '+document.getElementById('imageSize').value+
- '. Attractive composition, professional quality, no watermark.';
+  '. Style: '+document.getElementById('imageStyle').value+
+  '. Aspect ratio: '+document.getElementById('imageSize').value+
+  '. Attractive composition, professional quality, no watermark.';
 
  result.textContent=prompt;
  preview.innerHTML='';
+ downloadBtn.style.display='none';
 
  try{
-   const response=await fetch('/api/generate-image',{
-     method:'POST',
-     headers:{'Content-Type':'application/json'},
-     body:JSON.stringify({prompt:prompt})
-   });
+  const response=await fetch('/api/generate-image',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({prompt:prompt})
+  });
 
-   const data=await response.json();
+  const data=await response.json();
 
-   if(!response.ok || !data.imageUrl){
-     throw new Error(data.error || 'इमेज तयार झाली नाही.');
-   }
+  if(!response.ok || !data.imageUrl){
+   throw new Error(data.error || 'इमेज तयार झाली नाही.');
+  }
 
-   preview.innerHTML='<img src="'+data.imageUrl+
-   '" alt="तयार इमेज" style="max-width:100%;border-radius:12px;">';
+  const img=document.createElement('img');
+  img.src=data.imageUrl;
+  img.alt='तयार इमेज';
+  img.style.maxWidth='100%';
+  img.style.borderRadius='12px';
+  preview.appendChild(img);
 
-   document.getElementById('downloadBtn').style.display='inline-block';
-
-   result.textContent='इमेज यशस्वीपणे तयार झाली!';
+  downloadBtn.style.display='inline-block';
+  result.textContent='इमेज यशस्वीपणे तयार झाली!';
 
  }catch(error){
-   result.textContent='त्रुटी: '+error.message;
+  result.textContent='त्रुटी: '+error.message;
  }
 }
 
 function downloadImage(){
-
  const img=document.querySelector('#imagePreview img');
-
  if(!img){
-   alert('आधी इमेज तयार करा.');
-   return;
+  alert('आधी इमेज तयार करा.');
+  return;
  }
-
  const link=document.createElement('a');
  link.href=img.src;
  link.target='_blank';
@@ -514,95 +680,48 @@ function downloadImage(){
 }
 
 // COPY PROMPT
-
 function copyResult(id){
-
- let t=document.getElementById(id).textContent;
+ const element=document.getElementById(id);
+ const t=element ? element.textContent : '';
 
  if(!t || t.includes('येथे दिसेल') || t.includes('येथे दिसेल.')){
-   return alert('आधी Prompt तयार करा.');
+  return alert('आधी Prompt तयार करा.');
  }
 
  if(navigator.clipboard && window.isSecureContext){
-
-   navigator.clipboard.writeText(t)
+  navigator.clipboard.writeText(t)
    .then(()=>alert('Prompt कॉपी झाला!'))
    .catch(()=>fallbackCopy(t));
-
  }else{
-   fallbackCopy(t);
+  fallbackCopy(t);
  }
 }
 
 function fallbackCopy(t){
-
- let a=document.createElement('textarea');
+ const a=document.createElement('textarea');
  a.value=t;
-
  document.body.appendChild(a);
  a.select();
 
  try{
-   document.execCommand('copy');
-   alert('Prompt कॉपी झाला!');
+  document.execCommand('copy');
+  alert('Prompt कॉपी झाला!');
  }catch(e){
-   alert('कॉपी झाले नाही. मजकूर निवडून कॉपी करा.');
+  alert('कॉपी झाले नाही. मजकूर निवडून कॉपी करा.');
  }
-
  a.remove();
 }
 
 // CLEAR
-
 function clearBox(input,result){
-
  document.getElementById(input).value='';
  document.getElementById(result).textContent='तुमचा तयार Prompt येथे दिसेल.';
 
  if(input==='imagePrompt'){
-   document.getElementById('imagePreview').innerHTML='';
-   document.getElementById('downloadBtn').style.display='none';
+  document.getElementById('imagePreview').innerHTML='';
+  document.getElementById('downloadBtn').style.display='none';
  }
 }
-// IMAGE TO VIDEO - PHOTO UPLOAD
-const videoType = document.getElementById('videoType');
-const imageUploadBox = document.getElementById('imageUploadBox');
-const videoImage = document.getElementById('videoImage');
-const videoImagePreview = document.getElementById('videoImagePreview');
-
-// Video प्रकार बदलल्यावर
-videoType.addEventListener('change', function() {
-    if (this.value === 'Image to Video') {
-        imageUploadBox.style.display = 'block';
-    } else {
-        imageUploadBox.style.display = 'none';
-        videoImage.value = '';
-        videoImagePreview.src = '';
-        videoImagePreview.style.display = 'none';
-    }
-});
-
-// फोटो निवडल्यानंतर Preview
-videoImage.addEventListener('change', function() {
-    const file = this.files[0];
-
-    if (file) {
-        if (!file.type.startsWith('image/')) {
-            alert('कृपया योग्य फोटो निवडा.');
-            this.value = '';
-            return;
-        }
-
-        const reader = new FileReader();
-
-        reader.onload = function(e) {
-            videoImagePreview.src = e.target.result;
-            videoImagePreview.style.display = 'block';
-        };
-
-        reader.readAsDataURL(file);
-    }
-});
 </script>
 </body>
 </html>
