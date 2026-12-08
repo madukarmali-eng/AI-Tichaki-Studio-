@@ -141,12 +141,13 @@ style="color:red;font-size:16px;font-weight:bold;padding:12px;">
 <button class="secondary back" onclick="show('home')">← मुख्य पान</button>
 
 <div class="panel">
-<h2>🎬 Gemini Video & Audio Studio</h2>
-<p>तुमच्या कल्पनेवर आधारित व्यावसायिक AI Video Prompt तयार करा.</p>
+<h2>🎬 Ai Tichaki Video Studio</h2>
+<p>तुमच्या कल्पनेवर आधारित शैक्षणिक AI Video Prompt तयार करा.</p>
 
 <label>Video प्रकार</label>
 <select id="videoType">
 <option value="Text to Video">Text to Video</option>
+ <option value="Image to Video">Image to Video</option>
 </select>
 
 <label>व्हिडिओचे वर्णन</label>
@@ -172,7 +173,11 @@ style="color:red;font-size:16px;font-weight:bold;padding:12px;">
 <option value="10">10 सेकंद</option>
 <option value="12">12 सेकंद</option>
 </select>
-
+<div id="imageUploadBox" style="display:none; margin-top:15px;">
+  <label>व्हिडिओ तयार करण्यासाठी फोटो अपलोड करा</label>
+  <input type="file" id="videoImage" accept="image/png, image/jpeg, image/jpg">
+  <img id="videoImagePreview" style="display:none; width:100%; max-height:250px; object-fit:contain; margin-top:10px; border-radius:10px;">
+</div>
 <div class="actions">
 <button onclick="generateVideo()">🎬 Video Prompt तयार करा</button>
 <button class="secondary" onclick="clearBox('videoPrompt','videoResult')">Clear</button>
@@ -559,7 +564,45 @@ function clearBox(input,result){
    document.getElementById('downloadBtn').style.display='none';
  }
 }
+// IMAGE TO VIDEO - PHOTO UPLOAD
+const videoType = document.getElementById('videoType');
+const imageUploadBox = document.getElementById('imageUploadBox');
+const videoImage = document.getElementById('videoImage');
+const videoImagePreview = document.getElementById('videoImagePreview');
 
+// Video प्रकार बदलल्यावर
+videoType.addEventListener('change', function() {
+    if (this.value === 'Image to Video') {
+        imageUploadBox.style.display = 'block';
+    } else {
+        imageUploadBox.style.display = 'none';
+        videoImage.value = '';
+        videoImagePreview.src = '';
+        videoImagePreview.style.display = 'none';
+    }
+});
+
+// फोटो निवडल्यानंतर Preview
+videoImage.addEventListener('change', function() {
+    const file = this.files[0];
+
+    if (file) {
+        if (!file.type.startsWith('image/')) {
+            alert('कृपया योग्य फोटो निवडा.');
+            this.value = '';
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            videoImagePreview.src = e.target.result;
+            videoImagePreview.style.display = 'block';
+        };
+
+        reader.readAsDataURL(file);
+    }
+});
 </script>
 </body>
 </html>
