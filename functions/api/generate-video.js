@@ -1,19 +1,22 @@
 
-
 export async function onRequestPost(context) {
   try {
     const apiKey = context.env.AGNES_API_KEY;
 
     if (!apiKey) {
       return Response.json(
-        { error: "Cloudflare मध्ये AGNES_API_KEY Secret उपलब्ध नाही." },
+        { error: "Cloudflare मध्ये AGNES_API_KEY उपलब्ध नाही." },
         { status: 500 }
       );
     }
 
     const body = await context.request.json();
+
     const prompt = String(body.prompt || "").trim();
-    const mode = body.mode === "img2video" ? "img2video" : "text";
+    const mode = body.mode === "keyframe" || body.mode === "img2video"
+      ? "keyframe"
+      : "text";
+
     const seconds = String(body.seconds || "5");
     const aspectRatio = String(body.aspect_ratio || "16:9");
 
@@ -24,14 +27,19 @@ export async function onRequestPost(context) {
       );
     }
 
-    if (!["4", "5", "6", "7", "8", "9", "10", "11", "12"].includes(seconds)) {
+    if (!["4","5","6","7","8","9","10","11","12"].includes(seconds)) {
       return Response.json(
         { error: "कालावधी 4 ते 12 सेकंद असावा." },
         { status: 400 }
       );
     }
 
-    if (!["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"].includes(aspectRatio)) {
+    const allowedRatios = [
+      "16:9", "9:16", "1:1",
+      "4:3", "3:4", "21:9"
+    ];
+
+    if (!allowedRatios.includes(aspectRatio)) {
       return Response.json(
         { error: "Aspect Ratio योग्य नाही." },
         { status: 400 }
@@ -48,27 +56,21 @@ export async function onRequestPost(context) {
       n: 1
     };
 
-    if (mode === "img2video") {
+    // Image to Video
+    if (mode === "keyframe") {
       const firstFrame = String(body.first_frame || "");
 
-      if (!firstFrame.startsWith("data:image/")) {
+      if (!/^data:image\/(jpeg|jpg|png|webp);base64,/i.test(firstFrame)) {
         return Response.json(
-          { error: "Image to Video साठी योग्य फोटो अपलोड करा." },
+          { error: "Image to Video साठी योग्य JPG, PNG किंवा WEBP फोटो अपलोड करा." },
           { status: 400 }
         );
       }
 
       if (firstFrame.length > 12 * 1024 * 1024) {
         return Response.json(
-          { error: "फोटोचा आकार खूप मोठा आहे. 8 MB पेक्षा लहान फोटो वापरा." },
+          { error: "फोटोचा आकार खूप मोठा आहे. कृपया लहान फोटो वापरा." },
           { status: 413 }
-        );
-      }
-
-      if (!/^data:image\/(jpeg|jpg|png);base64,/i.test(firstFrame)) {
-        return Response.json(
-          { error: "फक्त JPG किंवा PNG फोटो वापरा." },
-          { status: 400 }
         );
       }
 
@@ -87,7 +89,23 @@ export async function onRequestPost(context) {
       }
     );
 
-    const data = await response.json();
+    // JSON किंवा साधा मजकूर दोन्ही हाताळणे
+    const rawText = await response.text();
+
+    let data;
+
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      return Response.json(
+        {
+          error: "Agnes API कडून JSON ऐवजी मजकूर प्रतिसाद आला.",
+          status: response.status,
+          details: rawText.slice(0, 1500)
+        },
+        { status: 502 }
+      );
+    }
 
     if (!response.ok) {
       return Response.json(
@@ -96,7 +114,7 @@ export async function onRequestPost(context) {
             data.error?.message ||
             data.message ||
             data.error ||
-            "Agnes API कडून व्हिडिओ तयार करण्याची विनंती स्वीकारली गेली नाही.",
+            "Agnes API मध्ये व्हिडिओ तयार करताना त्रुटी आली.",
           details: data
         },
         { status: response.status }
@@ -107,28 +125,46 @@ export async function onRequestPost(context) {
 
   } catch (error) {
     return Response.json(
-      { error: error.message || "व्हिडिओ तयार करताना त्रुटी आली." },
+      {
+        error: error.message || "व्हिडिओ तयार करताना अनपेक्षित त्रुटी आली."
+      },
       { status: 500 }
     );
   }
 }
 
+
+// VIDEO STATUS CHECK
 export async function onRequestGet(context) {
   try {
     const apiKey = context.env.AGNES_API_KEY;
-    const url = new URL(context.request.url);
-    const videoId = url.searchParams.get("video_id");
 
-    if (!apiKey || !videoId) {
+    const requestUrl = new URL(context.request.url);
+    const videoId = requestUrl.searchParams.get("video_id");
+
+    if (!apiKey) {
       return Response.json(
-        { error: "API Key किंवा Video ID उपलब्ध नाही." },
+        { error: "Cloudflare मध्ये AGNES_API_KEY उपलब्ध नाही." },
+        { status: 500 }
+      );
+    }
+
+    if (!videoId) {
+      return Response.json(
+        { error: "Video ID उपलब्ध नाही." },
         { status: 400 }
       );
     }
 
-    const pollUrl = new URL("https://apihub.agnes-ai.com/agnesapi");
+    const pollUrl = new URL(
+      "https://apihub.agnes-ai.com/agnesapi"
+    );
+
     pollUrl.searchParams.set("video_id", videoId);
-    pollUrl.searchParams.set("model_name", "agnes-video-2.5-flash");
+    pollUrl.searchParams.set(
+      "model_name",
+      "agnes-video-2.5-flash"
+    );
 
     const response = await fetch(pollUrl.toString(), {
       method: "GET",
@@ -137,13 +173,44 @@ export async function onRequestGet(context) {
       }
     });
 
-    const data = await response.json();
+    const rawText = await response.text();
 
-    return Response.json(data, { status: response.status });
+    let data;
+
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      return Response.json(
+        {
+          error: "व्हिडिओ स्थितीचा प्रतिसाद JSON स्वरूपात नाही.",
+          status: response.status,
+          details: rawText.slice(0, 1500)
+        },
+        { status: 502 }
+      );
+    }
+
+    if (!response.ok) {
+      return Response.json(
+        {
+          error:
+            data.error?.message ||
+            data.message ||
+            data.error ||
+            "व्हिडिओची स्थिती तपासता आली नाही.",
+          details: data
+        },
+        { status: response.status }
+      );
+    }
+
+    return Response.json(data, { status: 200 });
 
   } catch (error) {
     return Response.json(
-      { error: error.message || "व्हिडिओची स्थिती तपासता आली नाही." },
+      {
+        error: error.message || "व्हिडिओ स्थिती तपासताना त्रुटी आली."
+      },
       { status: 500 }
     );
   }
