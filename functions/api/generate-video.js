@@ -98,13 +98,11 @@ export async function onRequestPost(context) {
       data = JSON.parse(rawText);
     } catch {
       return Response.json(
-        {
-          error: "Agnes API कडून JSON ऐवजी मजकूर प्रतिसाद आला.",
-          status: response.status,
-          details: rawText.slice(0, 1500)
-        },
-        { status: 502 }
-      );
+  {
+    error: `Agnes API Error | HTTP ${response.status} | Content-Type: ${response.headers.get("content-type")} | Response: ${rawText.slice(0, 1000)}`
+  },
+  { status: 502 }
+);
     }
 
     if (!response.ok) {
