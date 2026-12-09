@@ -10,12 +10,23 @@ export async function onRequestPost(context) {
       );
     }
 
-    const body = await context.request.json();
+    let body;
+
+    try {
+      body = await context.request.json();
+    } catch {
+      return Response.json(
+        { error: "Request JSON स्वरूपात योग्य नाही." },
+        { status: 400 }
+      );
+    }
 
     const prompt = String(body.prompt || "").trim();
-    const mode = body.mode === "keyframe" || body.mode === "img2video"
-      ? "keyframe"
-      : "text";
+
+    const mode =
+      body.mode === "keyframe" || body.mode === "img2video"
+        ? "keyframe"
+        : "text";
 
     const seconds = String(body.seconds || "5");
     const aspectRatio = String(body.aspect_ratio || "16:9");
@@ -27,19 +38,25 @@ export async function onRequestPost(context) {
       );
     }
 
-    if (!["4","5","6","7","8","9","10","11","12"].includes(seconds)) {
+    if (
+      !["4", "5", "6", "7", "8", "9", "10", "11", "12"].includes(seconds)
+    ) {
       return Response.json(
-        { error: "कालावधी 4 ते 12 सेकंद असावा." },
+        { error: "व्हिडिओचा कालावधी 4 ते 12 सेकंद असावा." },
         { status: 400 }
       );
     }
 
     const allowedRatios = [
-      "16:9", "9:16", "1:1",
-      "4:3", "3:4", "21:9"
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "21:9"
     ];
 
-    if (!allowedRatios.includes(aspectRatio)) {
+    if (mode === "text" && !allowedRatios.includes(aspectRatio)) {
       return Response.json(
         { error: "Aspect Ratio योग्य नाही." },
         { status: 400 }
@@ -52,28 +69,43 @@ export async function onRequestPost(context) {
       mode,
       seconds,
       size: "720P",
-      aspect_ratio: aspectRatio,
       n: 1
     };
 
-    // Image to Video
+    // Text to Video
+    // या मोडमध्ये Aspect Ratio पाठवायचा आहे.
+    if (mode === "text") {
+      payload.aspect_ratio = aspectRatio;
+    }
+
+    // Image to Video / Keyframe
     if (mode === "keyframe") {
       const firstFrame = String(body.first_frame || "");
 
-      if (!/^data:image\/(jpeg|jpg|png|webp);base64,/i.test(firstFrame)) {
+      if (
+        !/^data:image\/(jpeg|jpg|png|webp);base64,/i.test(firstFrame)
+      ) {
         return Response.json(
-          { error: "Image to Video साठी योग्य JPG, PNG किंवा WEBP फोटो अपलोड करा." },
+          {
+            error:
+              "Image to Video साठी योग्य JPG, PNG किंवा WEBP फोटो अपलोड करा."
+          },
           { status: 400 }
         );
       }
 
       if (firstFrame.length > 12 * 1024 * 1024) {
         return Response.json(
-          { error: "फोटोचा आकार खूप मोठा आहे. कृपया लहान फोटो वापरा." },
+          {
+            error:
+              "फोटोचा आकार खूप मोठा आहे. कृपया लहान फोटो वापरा."
+          },
           { status: 413 }
         );
       }
 
+      // Keyframe मध्ये Aspect Ratio पाठवत नाही.
+      // व्हिडिओचे प्रमाण मूळ फोटोवरून ठरेल.
       payload.first_frame = firstFrame;
     }
 
@@ -82,14 +114,13 @@ export async function onRequestPost(context) {
       {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${apiKey}`,
+          Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/json"
         },
         body: JSON.stringify(payload)
       }
     );
 
-    // JSON किंवा साधा मजकूर दोन्ही हाताळणे
     const rawText = await response.text();
 
     let data;
@@ -98,21 +129,28 @@ export async function onRequestPost(context) {
       data = JSON.parse(rawText);
     } catch {
       return Response.json(
-  {
-    error: `Agnes API Error | HTTP ${response.status} | Content-Type: ${response.headers.get("content-type")} | Response: ${rawText.slice(0, 1000)}`
-  },
-  { status: 502 }
-);
+        {
+          error:
+            `Agnes API कडून JSON प्रतिसाद मिळाला नाही. HTTP ${response.status}.`,
+          details: rawText.slice(0, 1500)
+        },
+        { status: 502 }
+      );
     }
 
     if (!response.ok) {
+      const apiError =
+        data?.error?.message ||
+        data?.message ||
+        data?.error ||
+        "Agnes API मध्ये व्हिडिओ तयार करताना त्रुटी आली.";
+
       return Response.json(
         {
           error:
-            data.error?.message ||
-            data.message ||
-            data.error ||
-            "Agnes API मध्ये व्हिडिओ तयार करताना त्रुटी आली.",
+            typeof apiError === "string"
+              ? apiError
+              : JSON.stringify(apiError),
           details: data
         },
         { status: response.status }
@@ -124,7 +162,9 @@ export async function onRequestPost(context) {
   } catch (error) {
     return Response.json(
       {
-        error: error.message || "व्हिडिओ तयार करताना अनपेक्षित त्रुटी आली."
+        error:
+          error.message ||
+          "व्हिडिओ तयार करताना अनपेक्षित त्रुटी आली."
       },
       { status: 500 }
     );
@@ -132,13 +172,13 @@ export async function onRequestPost(context) {
 }
 
 
+// ==================================
 // VIDEO STATUS CHECK
+// ==================================
+
 export async function onRequestGet(context) {
   try {
     const apiKey = context.env.AGNES_API_KEY;
-
-    const requestUrl = new URL(context.request.url);
-    const videoId = requestUrl.searchParams.get("video_id");
 
     if (!apiKey) {
       return Response.json(
@@ -146,6 +186,9 @@ export async function onRequestGet(context) {
         { status: 500 }
       );
     }
+
+    const requestUrl = new URL(context.request.url);
+    const videoId = requestUrl.searchParams.get("video_id");
 
     if (!videoId) {
       return Response.json(
@@ -167,7 +210,7 @@ export async function onRequestGet(context) {
     const response = await fetch(pollUrl.toString(), {
       method: "GET",
       headers: {
-        "Authorization": `Bearer ${apiKey}`
+        Authorization: `Bearer ${apiKey}`
       }
     });
 
@@ -180,7 +223,8 @@ export async function onRequestGet(context) {
     } catch {
       return Response.json(
         {
-          error: "व्हिडिओ स्थितीचा प्रतिसाद JSON स्वरूपात नाही.",
+          error:
+            "व्हिडिओ स्थितीचा प्रतिसाद JSON स्वरूपात नाही.",
           status: response.status,
           details: rawText.slice(0, 1500)
         },
@@ -189,13 +233,18 @@ export async function onRequestGet(context) {
     }
 
     if (!response.ok) {
+      const apiError =
+        data?.error?.message ||
+        data?.message ||
+        data?.error ||
+        "व्हिडिओची स्थिती तपासता आली नाही.";
+
       return Response.json(
         {
           error:
-            data.error?.message ||
-            data.message ||
-            data.error ||
-            "व्हिडिओची स्थिती तपासता आली नाही.",
+            typeof apiError === "string"
+              ? apiError
+              : JSON.stringify(apiError),
           details: data
         },
         { status: response.status }
@@ -207,7 +256,9 @@ export async function onRequestGet(context) {
   } catch (error) {
     return Response.json(
       {
-        error: error.message || "व्हिडिओ स्थिती तपासताना त्रुटी आली."
+        error:
+          error.message ||
+          "व्हिडिओ स्थिती तपासताना त्रुटी आली."
       },
       { status: 500 }
     );
