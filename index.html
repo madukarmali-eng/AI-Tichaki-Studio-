@@ -1,25 +1,175 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI टिचकी Studio – Digital School</title>
 <style>
-.profile-photo {
-    width: 75px;
-    height: 75px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 3px solid white;
-    flex-shrink: 0;
-}
-
-.profile-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
+*{box-sizing:border-box}
+:root{--navy:#14245f;--purple:#6945d8;--cyan:#13a5c7;--ink:#20264b}
+body{margin:0;background:#f1f5ff;color:var(--ink);font-family:Arial,sans-serif}
+header{background:linear-gradient(130deg,#14245f,#6945d8,#139fc4);color:white;padding:20px 16px 24px;border-radius:0 0 26px 26px;box-shadow:0 8px 24px #14245f30}
+.headrow{max-width:900px;margin:auto;display:flex;align-items:center;gap:14px}
+.brand{flex:1;text-align:left}.brand h1{font-size:clamp(21px,5vw,29px);margin:3px 0 7px}.brand p{margin:4px 0;font-size:13px}.tag{color:#ffe58a;font-weight:bold;letter-spacing:1px}
+.logo{font-size:28px}.profile-photo{width:82px;height:82px;flex:0 0 82px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 3px 14px #07133c66;background:#fff}
+.profile-photo img{width:100%;height:100%;object-fit:cover;display:block}
+main{max-width:900px;margin:auto;padding:16px}
+.welcome,.panel{background:white;padding:18px;border-radius:18px;margin-bottom:17px;box-shadow:0 5px 18px #182b7512;border:1px solid #e7ebfa}
+.welcome{text-align:center}.welcome .intro{color:#174078;font-weight:bold;padding:8px}
+h2{font-size:20px;color:#293b91;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:linear-gradient(145deg,#fff,#f6f7ff);border:1px solid #dfe5fa;border-radius:17px;padding:18px 10px;text-align:center;cursor:pointer;box-shadow:0 4px 12px #182b7510;transition:.15s}
+.card:active{transform:scale(.97)}.card .emoji{font-size:35px}.card h3{font-size:15px;margin:8px 0;color:#26377f}.card p{font-size:12px;color:#68718b;margin:0;line-height:1.5}
+button{border:0;border-radius:11px;padding:12px 16px;background:linear-gradient(110deg,#354bc0,#7048d9);color:white;font-size:14px;font-weight:bold;cursor:pointer}
+button.secondary{background:#e9edff;color:#293b91}button:disabled{opacity:.5;cursor:not-allowed}
+label{display:block;font-weight:bold;margin:13px 0 7px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cdd5ed;border-radius:10px;font-size:15px;background:#fff;color:#222}
+textarea{min-height:105px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.result{background:#f2f5ff;border:1px dashed #aab6e9;border-radius:12px;padding:14px;margin-top:14px;min-height:65px;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{font-size:12px;color:#6c7591}.section{display:none}.section.active{display:block}
+footer{text-align:center;padding:22px;color:#68718b;font-size:13px}
+.back{margin-bottom:15px}.notebook-link{display:block;text-align:center;background:#3949ab;color:white;padding:15px;border-radius:12px;text-decoration:none;font-size:16px;font-weight:bold;margin-top:16px}
+.notebook-note{background:#fff8e5;border:1px solid #f0dfad;padding:12px;border-radius:10px;margin-top:14px;font-size:13px;line-height:1.6}
+.video-status{background:#eef3ff;padding:12px;border-radius:10px;margin-top:12px;font-size:14px;line-height:1.6}
+.video-frame{width:100%;max-height:420px;background:#111;border-radius:12px;margin-top:12px}
+.download-link{display:inline-block;margin-top:12px;background:#16834a;color:white;padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:bold}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feature-grid>div{background:white;padding:12px;border-radius:10px}
+.goal{margin-top:18px}
+@media(max-width:480px){main{padding:12px}.panel,.welcome{padding:14px}.grid{gap:9px}.card{padding:14px 7px}.profile-photo{width:70px;height:70px;flex-basis:70px}.headrow{gap:10px}}
 </style>
-<div class="profile-photo">
-    <img src="madhukar_mali_circular.png"
-         alt="मधुकर नाना माळी">
+</head>
+<body>
+<header>
+ <div class="headrow">
+  <div class="brand">
+   <div class="logo">🎓✨</div>
+   <h1>AI टिचकी STUDIO</h1>
+   <p class="tag">DIGITAL SCHOOL</p>
+   <p>एक टिचकी, ज्ञानाची नवी दिशा!</p>
+  </div>
+  <div class="profile-photo"><img src="data:image/jpeg;base64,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MQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAmMQuMAupqAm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" alt="कवी काव्यकुंज – मधुकर नाना माळी"></div>
+ </div>
+</header>
+<main>
+<div id="home" class="section active">
+ <div class="welcome">
+  <div class="intro">🌟 AI टिचकी Studio – मोफत AI सुविधांचे डिजिटल व्यासपीठ</div>
+  <marquee behavior="scroll" direction="left" scrollamount="4" style="color:#df3030;font-size:16px;font-weight:bold;padding:10px">🚀 एक पाऊल प्रगतीकडे....एक टिचकी, ज्ञानाची नवी दिशा! 🌟</marquee>
+  <p>शिक्षक, विद्यार्थी आणि पालकांसाठी एक डिजिटल व्यासपीठ.</p>
+  <strong>नमस्कार शिक्षक मित्रांनो! आजच आपली डिजिटल निर्मिती सुरू करा!</strong>
+ </div>
+ <h2>🌟 AI टिचकी Studio</h2>
+ <div class="grid">
+  <div class="card" onclick="show('image')"><div class="emoji">🎨</div><h3>AI Image Studio</h3><p>चित्रे, पोस्टर, बॅनर</p></div>
+  <div class="card" onclick="show('video')"><div class="emoji">🎬</div><h3>AI Video Studio</h3><p>Text to Video • Image to Video</p></div>
+  <div class="card" onclick="show('teacher')"><div class="emoji">📚</div><h3>AI Teacher Studio</h3><p>पाठटाचण • स्वाध्याय • प्रश्नपत्रिका • पाठ विश्लेषण • मूल्यमापन</p></div>
+  <div class="card" onclick="show('writing')"><div class="emoji">✍️</div><h3>AI Writing Studio</h3><p>बोधकथा, निबंध, संवाद, भाषण</p></div>
+ </div>
+ <div class="welcome goal"><h2>💡 आमचे ध्येय</h2><p>शिक्षणात तंत्रज्ञानाचा वापर करून शिक्षक आणि विद्यार्थ्यांना नवनिर्मितीसाठी सक्षम करणे.</p></div>
 </div>
-<div class="profile-photo">
-  <img src="./madhukar_mali_circular.png"
-       alt="मधुकर नाना माळी">
+
+<div id="image" class="section">
+ <button class="secondary back" onclick="show('home')">← मुख्य पान</button>
+ <div class="panel"><h2>🎨 AI Image Studio</h2><p>तुमच्या कल्पनेचे चित्र तयार करण्यासाठी वर्णन लिहा.</p>
+ <label>चित्राचे वर्णन</label><textarea id="imagePrompt" placeholder="उदा. भारतीय ग्रामीण शाळेत आनंदाने शिकणारी मुले, सुंदर रंगीत चित्र..."></textarea>
+ <label>चित्राचा आकार</label><select id="imageSize"><option>16:9 Landscape</option><option>9:16 Portrait</option><option>1:1 Square</option></select>
+ <label>चित्राची शैली</label><select id="imageStyle"><option>Realistic</option><option>3D Cartoon</option><option>Watercolor</option><option>Educational Illustration</option><option>Cinematic</option></select>
+ <div class="actions"><button onclick="generateImage()">प्रत्यक्ष इमेज तयार करा</button><button class="secondary" onclick="clearBox('imagePrompt','imageResult')">Clear</button></div>
+ <div id="imageResult" class="result">तुमचा तयार Prompt येथे दिसेल.</div><div id="imagePreview" style="margin-top:15px;text-align:center"></div>
+ <button id="downloadBtn" style="margin-top:12px;display:none" onclick="downloadImage()">⬇️ Download Image</button>
+ <button class="secondary" style="margin-top:10px" onclick="copyResult('imageResult')">📋 Copy Prompt</button></div>
 </div>
+
+<div id="video" class="section">
+ <button class="secondary back" onclick="show('home')">← मुख्य पान</button>
+ <div class="panel"><h2>🎬 AI Tichaki Video Studio</h2><p>तुमच्या कल्पनेवर आधारित प्रत्यक्ष AI व्हिडिओ तयार करा.</p>
+ <label>Video प्रकार</label><select id="videoType"><option value="text">Text to Video</option><option value="img2video">Image to Video</option></select>
+ <label>व्हिडिओचे वर्णन</label><textarea id="videoPrompt" placeholder="उदा. ग्रामीण शाळेत मुले प्रार्थना म्हणत आहेत, सुंदर सिनेमॅटिक दृश्य..."></textarea>
+ <label>Video Quality</label><select id="videoQuality"><option value="720P">720P HD – मोफत Flash मॉडेल</option></select><p class="small">सध्या वापरलेले Agnes Flash मॉडेल 720p गुणवत्तेसाठी आहे.</p>
+ <label>Aspect Ratio</label><select id="videoRatio"><option value="16:9">16:9 Landscape</option><option value="9:16">9:16 Portrait</option><option value="1:1">1:1 Square</option><option value="4:3">4:3 Standard</option><option value="3:4">3:4 Portrait</option></select>
+ <label>प्रत्येक व्हिडिओ क्लिपचा कालावधी</label><select id="videoDuration"><option value="4">4 सेकंद</option><option value="5" selected>5 सेकंद</option><option value="6">6 सेकंद</option><option value="7">7 सेकंद</option><option value="8">8 सेकंद</option><option value="9">9 सेकंद</option><option value="10">10 सेकंद</option><option value="11">11 सेकंद</option><option value="12">12 सेकंद</option></select>
+ <div id="imageUploadBox" style="display:none;margin-top:15px"><label>व्हिडिओ तयार करण्यासाठी फोटो अपलोड करा</label><input type="file" id="videoImage" accept="image/png,image/jpeg"><img id="videoImagePreview" alt="अपलोड केलेला फोटो" style="display:none;width:100%;max-height:250px;object-fit:contain;margin-top:10px;border-radius:10px"><p class="small">JPG किंवा PNG फोटो वापरा. फोटोचा आकार 8 MB पेक्षा कमी असावा.</p></div>
+ <div class="actions"><button id="generateVideoBtn" onclick="generateVideo()">🎬 प्रत्यक्ष व्हिडिओ तयार करा</button><button class="secondary" onclick="clearVideo()">Clear</button></div>
+ <div id="videoResult" class="result">तुमचा Video Prompt आणि निर्मितीची स्थिती येथे दिसेल.</div><div id="videoStatus" class="video-status" style="display:none"></div>
+ <video id="videoPreview" class="video-frame" controls playsinline style="display:none"></video><a id="videoDownload" class="download-link" href="#" target="_blank" rel="noopener" style="display:none">⬇️ व्हिडिओ Download करा</a>
+ <div class="actions"><button class="secondary" onclick="copyResult('videoResult')">📋 Copy Prompt</button></div>
+ <div class="notebook-note"><strong>सूचना:</strong><br>• व्हिडिओ निर्मितीसाठी इंटरनेट आवश्यक आहे.<br>• व्हिडिओ तयार होण्यासाठी काही मिनिटे लागू शकतात.<br>• मोफत सेवेची उपलब्धता, रांगेची स्थिती आणि वापर मर्यादा Agnes कडून नियंत्रित केली जाते.<br>• मोफत सेवा उपलब्ध नसल्यास API कडून त्रुटी संदेश दिसू शकतो.</div></div>
+</div>
+
+<div id="teacher" class="section">
+ <button class="secondary back" onclick="show('home')">← मुख्य पान</button>
+ <div class="panel"><h2>📚 AI Teacher Studio</h2><p>शैक्षणिक साहित्य तयार करण्यासाठी Prompt बनवा.</p>
+ <label>शैक्षणिक साहित्य निवडा</label><select id="teacherType"><option>पाठटाचण</option><option>स्वाध्याय</option><option>प्रश्नपत्रिका</option><option>पाठ विश्लेषण</option><option>मूल्यमापन</option></select>
+ <label>इयत्ता</label><select id="className"><option>पहिली</option><option>दुसरी</option><option>तिसरी</option><option>चौथी</option><option>पाचवी</option><option>सहावी</option><option>सातवी</option><option>आठवी</option></select>
+ <label>विषय आणि घटक</label><textarea id="teacherPrompt" placeholder="उदा. मराठी - नाम आणि सर्वनाम"></textarea>
+ <button style="margin-top:12px" onclick="makePrompt('teacher')">📚 Teacher Prompt तयार करा</button><div id="teacherResult" class="result">तयार Prompt येथे दिसेल.</div><button class="secondary" style="margin-top:10px" onclick="copyResult('teacherResult')">📋 Copy Prompt</button>
+ <div style="background:#f0f4ff;padding:15px;border-radius:13px;margin-top:16px"><h3 style="color:#293b91;margin-top:0">📚 Notebook मधील 8 AI सुविधा</h3>
+ <div class="feature-grid">
+ <div>🎧 <strong>Audio Overview</strong><p class="small">ऑडिओ स्वरूपातील आढावा</p></div><div>🎬 <strong>Video Overview</strong><p class="small">व्हिडिओ स्वरूपातील आढावा</p></div>
+ <div>🧠 <strong>Mind Map</strong><p class="small">संकल्पना नकाशा</p></div><div>📊 <strong>Slide Deck</strong><p class="small">PPT सादरीकरण</p></div>
+ <div>🗂️ <strong>Flashcards</strong><p class="small">प्रश्न-उत्तर कार्ड्स</p></div><div>❓ <strong>Quiz</strong><p class="small">प्रश्नमंजुषा</p></div>
+ <div>📈 <strong>Infographic</strong><p class="small">चित्रमय माहिती</p></div><div>📑 <strong>Reports</strong><p class="small">सविस्तर अहवाल</p></div></div></div>
+ <div class="notebook-note"><strong>काम करण्याची पद्धत:</strong><br>0. Notebook उघडल्यानंतर आपल्या Gmail खात्याने Login करा.<br>1. तयार झालेला Prompt कॉपी करा.<br>2. खालील Notebook उघडा आणि Sources मध्ये हा Prompt Add करा.<br>3. Notebook च्या Chat मध्ये आवश्यक सूचना लिहा. उदाहरणार्थ: "उपलब्ध Sources च्या आधारे या विषयाचे विश्लेषण मराठीत तयार करा."</div>
+ <a class="notebook-link" href="https://notebooklm.link.google/ZjIH4WDST9Jz" target="_blank" rel="noopener">📘 AI Teacher Notebook उघडा</a></div>
+</div>
+
+<div id="writing" class="section">
+ <button class="secondary back" onclick="show('home')">← मुख्य पान</button>
+ <div class="panel"><h2>✍️ AI Writing Studio</h2><p>विविध लेखन प्रकारांसाठी Prompt तयार करा.</p>
+ <label>लेखन प्रकार निवडा</label><select id="writingType"><option>AI बोधकथा लेखन</option><option>AI निबंध लेखन</option><option>AI संवाद लेखन</option><option>AI भाषण लेखन</option></select>
+ <label>लेखनाचा विषय</label><textarea id="writingPrompt" placeholder="तुमच्या लेखनाचा विषय लिहा..."></textarea>
+ <button style="margin-top:12px" onclick="makePrompt('writing')">✍️ Writing Prompt तयार करा</button><div id="writingResult" class="result">तुमचा तयार Writing Prompt येथे दिसेल.</div><button class="secondary" style="margin-top:10px" onclick="copyResult('writingResult')">📋 Copy Prompt</button>
+ <div class="notebook-note"><strong>काम करण्याची पद्धत:</strong><br>0. Notebook उघडल्यानंतर आपल्या Gmail खात्याने Login करा.<br>1. तयार झालेला Prompt कॉपी करा.<br>2. खालील Notebook उघडा आणि Sources मध्ये हा Prompt Add करा.<br>3. Notebook च्या Chat मध्ये आवश्यक सूचना लिहा. उदाहरणार्थ: "उपलब्ध Sources मधील सूचनांनुसार मराठीत लेखन तयार करा."</div>
+ <a class="notebook-link" href="https://notebooklm.link.google/ZjIH4WDST9Jz" target="_blank" rel="noopener">📗 AI Writing Notebook उघडा</a><p class="small">बोधकथा, निबंध, संवाद आणि भाषण लेखन करा.</p></div>
+</div>
+</main>
+<footer><strong>AI टिचकी STUDIO – DIGITAL SCHOOL</strong><p>Created with ❤️ by कवी – काव्यकुंज (मधुकर नाना माळी), सोलापूर</p><p><strong>शिका • निर्माण करा • प्रगती करा!</strong></p>© AI Tichaki Studio</footer>
+
+<script>
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function makePrompt(type){
+ let output='';
+ if(type==='teacher'){
+  const p=document.getElementById('teacherPrompt').value.trim();if(!p)return alert('विषय लिहा.');
+  const t=document.getElementById('teacherType').value,c=document.getElementById('className').value;
+  output='तुम्ही अनुभवी प्राथमिक शिक्षक, विषयतज्ज्ञ आणि शैक्षणिक अभ्यासक आहात. मराठी भाषेत इयत्ता '+c+' साठी '+t+' तयार करण्यासाठी खालील सूचनांचे पालन करा. विषय व घटक: '+p+'. योग्य शीर्षक द्या. विद्यार्थ्यांच्या वयानुसार सोपी, स्पष्ट आणि शुद्ध मराठी भाषा वापरा. आवश्यकतेनुसार उद्दिष्टे, पूर्वज्ञान, अध्यापन पद्धती, कृती, उदाहरणे, प्रश्न, अपेक्षित उत्तरे आणि मूल्यमापन यांचा समावेश करा. माहिती क्रमवार, मुद्देसूद आणि प्रत्यक्ष वर्गात वापरता येईल अशी तयार करा. दिलेल्या विषयाबाहेरील माहिती अनावश्यकपणे जोडू नका.';
+  document.getElementById('teacherResult').textContent=output;
+ }
+ if(type==='writing'){
+  const p=document.getElementById('writingPrompt').value.trim();if(!p)return alert('विषय लिहा.');
+  const t=document.getElementById('writingType').value;
+  const instructions={'AI बोधकथा लेखन':'या विषयावर आकर्षक मराठी कथा लिहा. कथेला योग्य शीर्षक, सुरुवात, मध्य, शेवट आणि बोध असावा. पात्रे व प्रसंग रंजक असावेत.','AI निबंध लेखन':'या विषयावर शुद्ध, सोप्या आणि प्रभावी मराठी भाषेत निबंध लिहा. प्रस्तावना, मुख्य मुद्दे आणि समारोप यांचा समावेश करा.','AI संवाद लेखन':'या विषयावर दोन किंवा अधिक व्यक्तींमधील नैसर्गिक आणि अर्थपूर्ण मराठी संवाद लिहा. प्रत्येक पात्राचे नाव आणि त्याचे बोलणे स्पष्ट दाखवा.','AI भाषण लेखन':'या विषयावर प्रभावी मराठी भाषण लिहा. सुरुवातीला अभिवादन, विषयाची ओळख, महत्त्वाचे मुद्दे आणि शेवटी समर्पक समारोप असावा.'};
+  output=t+'. विषय: '+p+'. '+instructions[t]+' भाषा शुद्ध, प्रभावी, व्याकरणदृष्ट्या योग्य आणि वाचकांना समजेल अशी असावी. लेखन क्रमवार, आकर्षक आणि विषयाला अनुरूप असावे.';
+  document.getElementById('writingResult').textContent=output;
+ }
+}
+let selectedVideoImage=null,videoPolling=false;
+const videoType=document.getElementById('videoType'),imageUploadBox=document.getElementById('imageUploadBox'),videoImage=document.getElementById('videoImage'),videoImagePreview=document.getElementById('videoImagePreview');
+videoType.addEventListener('change',function(){if(this.value==='img2video'){imageUploadBox.style.display='block'}else{imageUploadBox.style.display='none';videoImage.value='';selectedVideoImage=null;videoImagePreview.removeAttribute('src');videoImagePreview.style.display='none'}});
+videoImage.addEventListener('change',function(){const file=this.files&&this.files[0];selectedVideoImage=null;if(!file){videoImagePreview.style.display='none';return}if(!['image/jpeg','image/png'].includes(file.type)){alert('कृपया JPG किंवा PNG फोटो निवडा.');this.value='';videoImagePreview.style.display='none';return}if(file.size>8*1024*1024){alert('फोटोचा आकार 8 MB पेक्षा कमी असावा.');this.value='';videoImagePreview.style.display='none';return}const reader=new FileReader();reader.onload=e=>{selectedVideoImage=e.target.result;videoImagePreview.src=selectedVideoImage;videoImagePreview.style.display='block'};reader.onerror=()=>alert('फोटो वाचता आला नाही. पुन्हा प्रयत्न करा.');reader.readAsDataURL(file)});
+function buildVideoPrompt(){const d=document.getElementById('videoPrompt').value.trim(),t=document.getElementById('videoType').value,r=document.getElementById('videoRatio').value,s=document.getElementById('videoDuration').value;return `Create a professional cinematic AI video.\n\nSCENE DESCRIPTION:\n${d}\n\nVIDEO TYPE: ${t==='img2video'?'Image to Video':'Text to Video'}.\nUse the uploaded image as the first frame and preserve its main subject and visual identity.\nDURATION: ${s} seconds.\nASPECT RATIO: ${r}.\nQUALITY: 720P HD.\nVISUAL STYLE: Professional cinematic visuals, natural lighting, beautiful composition, realistic characters and environments.\nCAMERA MOVEMENT: Smooth cinematic camera movement, professional camera angles and stable motion.\nANIMATION: Natural body movements, realistic expressions, smooth transitions and consistent scene details.\nAUDIO: Suitable background music and natural ambient sound where supported.\nFINAL OUTPUT: High-quality professional video, smooth motion, no watermark and no unwanted text.`}
+function getApiError(d){if(!d)return 'API कडून प्रतिसाद मिळाला नाही.';if(typeof d.error==='string')return d.error;if(d.error&&d.error.message)return d.error.message;if(d.message)return d.message;return 'व्हिडिओ तयार करता आला नाही. कृपया पुन्हा प्रयत्न करा.'}
+async function generateVideo(){
+ if(videoPolling)return alert('एक व्हिडिओ आधीच तयार होत आहे. कृपया थांबा.');
+ const desc=document.getElementById('videoPrompt').value.trim(),type=document.getElementById('videoType').value,result=document.getElementById('videoResult'),status=document.getElementById('videoStatus'),preview=document.getElementById('videoPreview'),download=document.getElementById('videoDownload'),button=document.getElementById('generateVideoBtn');
+ if(!desc)return alert('व्हिडिओचे वर्णन लिहा.');if(type==='img2video'&&!selectedVideoImage)return alert('Image to Video साठी आधी फोटो अपलोड करा.');
+ const prompt=buildVideoPrompt();result.textContent=prompt;status.style.display='block';status.textContent='⏳ व्हिडिओ निर्मितीची विनंती पाठवत आहोत...';preview.pause();preview.removeAttribute('src');preview.load();preview.style.display='none';download.style.display='none';videoPolling=true;button.disabled=true;button.textContent='⏳ व्हिडिओ तयार होत आहे...';
+ try{const body={prompt,mode:type,seconds:document.getElementById('videoDuration').value,aspect_ratio:document.getElementById('videoRatio').value};if(type==='img2video')body.first_frame=selectedVideoImage;
+ const response=await fetch('/api/generate-video',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw new Error(getApiError(data));const id=data.video_id||data.id||data.task_id;if(!id)throw new Error('API कडून Video ID मिळाली नाही. प्रतिसाद: '+JSON.stringify(data));status.textContent='✅ विनंती स्वीकारली! व्हिडिओ तयार होत आहे. कृपया थांबा...';await pollVideoStatus(id)
+ }catch(e){status.textContent='❌ '+e.message}finally{videoPolling=false;button.disabled=false;button.textContent='🎬 प्रत्यक्ष व्हिडिओ तयार करा'}
+}
+async function pollVideoStatus(id){const status=document.getElementById('videoStatus'),preview=document.getElementById('videoPreview'),download=document.getElementById('videoDownload');
+ for(let i=0;i<72;i++){if(i)await new Promise(r=>setTimeout(r,5000));const response=await fetch('/api/generate-video?video_id='+encodeURIComponent(id),{method:'GET',cache:'no-store'}),data=await response.json();if(!response.ok)throw new Error(getApiError(data));const info=data.data||data,state=String(info.status||data.status||'').toLowerCase(),progress=info.progress??data.progress,url=info.url||info.video_url||info.videoUrl||info.metadata?.url||data.url||data.video_url||data.videoUrl||data.metadata?.url;
+ if(state==='completed'||url){if(!url)throw new Error('व्हिडिओ तयार झाला; परंतु Download URL मिळाली नाही.');preview.src=url;preview.style.display='block';preview.load();download.href=url;download.style.display='inline-block';download.setAttribute('download','AI-Tichaki-Video.mp4');status.textContent='🎉 व्हिडिओ यशस्वीपणे तयार झाला! खाली Preview पाहा आणि Download करा.';return}
+ if(state==='failed')throw new Error(info.error||data.error||info.message||'व्हिडिओ निर्मिती अयशस्वी झाली.');const pct=progress!==undefined?' ('+progress+'%)':'';status.textContent='⏳ व्हिडिओ तयार होत आहे'+pct+'. कृपया पेज बंद करू नका.'}
+ throw new Error('व्हिडिओ तयार होण्यासाठी जास्त वेळ लागला. काही वेळाने पुन्हा प्रयत्न करा.')}
+function clearVideo(){if(videoPolling)return alert('व्हिडिओ तयार होत असताना Clear करता येणार नाही.');document.getElementById('videoPrompt').value='';document.getElementById('videoResult').textContent='तुमचा Video Prompt आणि निर्मितीची स्थिती येथे दिसेल.';const s=document.getElementById('videoStatus');s.style.display='none';s.textContent='';const v=document.getElementById('videoPreview');v.pause();v.removeAttribute('src');v.load();v.style.display='none';document.getElementById('videoDownload').style.display='none';videoImage.value='';selectedVideoImage=null;videoImagePreview.removeAttribute('src');videoImagePreview.style.display='none'}
+async function generateImage(){const p=document.getElementById('imagePrompt').value.trim();if(!p)return alert('चित्राचे वर्णन लिहा.');const result=document.getElementById('imageResult'),preview=document.getElementById('imagePreview'),btn=document.getElementById('downloadBtn'),prompt='Create a high-quality image. Description: '+p+'. Style: '+document.getElementById('imageStyle').value+'. Aspect ratio: '+document.getElementById('imageSize').value+'. Attractive composition, professional quality, no watermark.';result.textContent=prompt;preview.innerHTML='';btn.style.display='none';try{const response=await fetch('/api/generate-image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})}),data=await response.json();if(!response.ok||!data.imageUrl)throw new Error(data.error||'इमेज तयार झाली नाही.');const img=document.createElement('img');img.src=data.imageUrl;img.alt='तयार इमेज';img.style.maxWidth='100%';img.style.borderRadius='12px';preview.appendChild(img);btn.style.display='inline-block';result.textContent='इमेज यशस्वीपणे तयार झाली!'}catch(e){result.textContent='त्रुटी: '+e.message}}
+function downloadImage(){const img=document.querySelector('#imagePreview img');if(!img)return alert('आधी इमेज तयार करा.');const a=document.createElement('a');a.href=img.src;a.target='_blank';a.rel='noopener';a.click()}
+function copyResult(id){const el=document.getElementById(id),t=el?el.textContent:'';if(!t||t.includes('येथे दिसेल'))return alert('आधी Prompt तयार करा.');if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>alert('Prompt कॉपी झाला!')).catch(()=>fallbackCopy(t));else fallbackCopy(t)}
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');alert('Prompt कॉपी झाला!')}catch(e){alert('कॉपी झाले नाही. मजकूर निवडून कॉपी करा.')}a.remove()}
+function clearBox(input,result){document.getElementById(input).value='';document.getElementById(result).textContent='तुमचा तयार Prompt येथे दिसेल.';if(input==='imagePrompt'){document.getElementById('imagePreview').innerHTML='';document.getElementById('downloadBtn').style.display='none'}}
+</script>
+</body>
+</html>
