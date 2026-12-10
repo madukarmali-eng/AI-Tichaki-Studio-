@@ -2,174 +2,208 @@
 <html lang="mr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI टिचकी Studio – Digital School</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>AI Tichaki Studio</title>
 <style>
-*{box-sizing:border-box}
-:root{--navy:#14245f;--purple:#6945d8;--cyan:#13a5c7;--ink:#20264b}
-body{margin:0;background:#f1f5ff;color:var(--ink);font-family:Arial,sans-serif}
-header{background:linear-gradient(130deg,#14245f,#6945d8,#139fc4);color:white;padding:20px 16px 24px;border-radius:0 0 26px 26px;box-shadow:0 8px 24px #14245f30}
-.headrow{max-width:900px;margin:auto;display:flex;align-items:center;gap:14px}
-.brand{flex:1;text-align:left}.brand h1{font-size:clamp(21px,5vw,29px);margin:3px 0 7px}.brand p{margin:4px 0;font-size:13px}.tag{color:#ffe58a;font-weight:bold;letter-spacing:1px}
-.logo{font-size:28px}.profile-photo{width:82px;height:82px;min-width:82px;flex:0 0 82px;position:relative;z-index:2;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 3px 14px #07133c66;background:#fff}
-.profile-photo img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;border-radius:50%;}.profile-photo{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:22px;}
-main{max-width:900px;margin:auto;padding:16px}
-.welcome,.panel{background:white;padding:18px;border-radius:18px;margin-bottom:17px;box-shadow:0 5px 18px #182b7512;border:1px solid #e7ebfa}
-.welcome{text-align:center}.welcome .intro{color:#174078;font-weight:bold;padding:8px}
-h2{font-size:20px;color:#293b91;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:linear-gradient(145deg,#fff,#f6f7ff);border:1px solid #dfe5fa;border-radius:17px;padding:18px 10px;text-align:center;cursor:pointer;box-shadow:0 4px 12px #182b7510;transition:.15s}
-.card:active{transform:scale(.97)}.card .emoji{font-size:35px}.card h3{font-size:15px;margin:8px 0;color:#26377f}.card p{font-size:12px;color:#68718b;margin:0;line-height:1.5}
-button{border:0;border-radius:11px;padding:12px 16px;background:linear-gradient(110deg,#354bc0,#7048d9);color:white;font-size:14px;font-weight:bold;cursor:pointer}
-button.secondary{background:#e9edff;color:#293b91}button:disabled{opacity:.5;cursor:not-allowed}
-label{display:block;font-weight:bold;margin:13px 0 7px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #cdd5ed;border-radius:10px;font-size:15px;background:#fff;color:#222}
-textarea{min-height:105px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.result{background:#f2f5ff;border:1px dashed #aab6e9;border-radius:12px;padding:14px;margin-top:14px;min-height:65px;white-space:pre-wrap;overflow-wrap:anywhere}
-.small{font-size:12px;color:#6c7591}.section{display:none}.section.active{display:block}
-footer{text-align:center;padding:22px;color:#68718b;font-size:13px}
-.back{margin-bottom:15px}.notebook-link{display:block;text-align:center;background:#3949ab;color:white;padding:15px;border-radius:12px;text-decoration:none;font-size:16px;font-weight:bold;margin-top:16px}
-.notebook-note{background:#fff8e5;border:1px solid #f0dfad;padding:12px;border-radius:10px;margin-top:14px;font-size:13px;line-height:1.6}
-.video-status{background:#eef3ff;padding:12px;border-radius:10px;margin-top:12px;font-size:14px;line-height:1.6}
-.video-frame{width:100%;max-height:420px;background:#111;border-radius:12px;margin-top:12px}
-.download-link{display:inline-block;margin-top:12px;background:#16834a;color:white;padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:bold}
-.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.feature-grid>div{background:white;padding:12px;border-radius:10px}
-.goal{margin-top:18px}
-@media(max-width:480px){main{padding:12px}.panel,.welcome{padding:14px}.grid{gap:9px}.card{padding:14px 7px}.profile-photo{width:70px;height:70px;flex-basis:70px}.headrow{gap:10px}}
+:root{--navy:#172554;--blue:#2563eb;--purple:#7c3aed;--pink:#db2777;--green:#059669;--orange:#ea580c;--bg:#f3f6ff;--ink:#172033}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Devanagari",sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#172554,#4c1d95,#1d4ed8);color:white;padding:18px 14px 22px;text-align:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.brand img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid white}
+h1{font-size:25px;margin:0}.sub{font-size:13px;margin-top:7px;color:#e0e7ff}
+.wrap{max-width:1000px;margin:auto;padding:14px}
+.tabbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+.tab{border:0;border-radius:12px;padding:12px 8px;background:white;color:#25345b;font-weight:700;box-shadow:0 2px 9px #17255416;cursor:pointer;font-size:13px}
+.tab.active{background:linear-gradient(120deg,#2563eb,#7c3aed);color:white}
+.panel{display:none;background:white;border-radius:18px;padding:17px;box-shadow:0 5px 20px #17255412;margin-bottom:18px}
+.panel.active{display:block}.panel h2{font-size:21px;color:#1e3a8a;margin:0 0 7px}.desc{color:#64748b;font-size:14px;margin:0 0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{background:#f8faff;border:1px solid #e2e8f0;border-radius:14px;padding:13px}
+.tile b{display:block;margin-bottom:6px;color:#1e3a8a}.tile small{color:#64748b;line-height:1.5}
+label{display:block;font-weight:700;margin:12px 0 6px;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white}
+textarea{min-height:105px;resize:vertical}
+button.action{border:0;border-radius:10px;padding:12px 16px;background:#2563eb;color:white;font-weight:700;margin:10px 6px 0 0;cursor:pointer}
+button.secondary{background:#475569}button.green{background:#059669}
+.output{white-space:pre-wrap;background:#f8fafc;border:1px dashed #94a3b8;padding:13px;border-radius:10px;min-height:54px;margin-top:12px}
+.note{font-size:12px;color:#64748b;margin-top:10px;line-height:1.5}
+footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
+@media(min-width:650px){.tabbar{grid-template-columns:repeat(5,minmax(0,1fr))}.wrap{padding:20px}}
 </style>
 </head>
 <body>
-<header>
- <div class="headrow">
-  <div class="brand">
-   <div class="logo">🎓✨</div>
-   <h1>AI टिचकी STUDIO</h1>
-   <p class="tag">DIGITAL SCHOOL</p>
-   <p>एक टिचकी, ज्ञानाची नवी दिशा!</p>
-  </div>
-  <div class="profile-photo"><img src="./madhukar-photo.jpg" alt="कवी काव्यकुंज – मधुकर नाना माळी" onerror="this.style.display='none';this.parentElement.textContent='MM';"></div>
- </div>
-</header>
-<main>
-<div id="home" class="section active">
- <div class="welcome">
-  <div class="intro">🌟 AI टिचकी Studio – मोफत AI सुविधांचे डिजिटल व्यासपीठ</div>
-  <marquee behavior="scroll" direction="left" scrollamount="4" style="color:#df3030;font-size:16px;font-weight:bold;padding:10px">🚀 एक पाऊल प्रगतीकडे....एक टिचकी, ज्ञानाची नवी दिशा! 🌟</marquee>
-  <p>शिक्षक, विद्यार्थी आणि पालकांसाठी एक डिजिटल व्यासपीठ.</p>
-  <strong>नमस्कार शिक्षक मित्रांनो! आजच आपली डिजिटल निर्मिती सुरू करा!</strong>
- </div>
- <h2>🌟 AI टिचकी Studio</h2>
- <div class="grid">
-  <div class="card" onclick="show('image')"><div class="emoji">🎨</div><h3>AI Image Studio</h3><p>चित्रे, पोस्टर, बॅनर</p></div>
-  <div class="card" onclick="show('video')"><div class="emoji">🎬</div><h3>AI Video Studio</h3><p>Text to Video • Image to Video</p></div>
-  <div class="card" onclick="show('teacher')"><div class="emoji">📚</div><h3>AI Teacher Studio</h3><p>पाठटाचण • स्वाध्याय • प्रश्नपत्रिका • पाठ विश्लेषण • मूल्यमापन</p></div>
-  <div class="card" onclick="show('writing')"><div class="emoji">✍️</div><h3>AI Writing Studio</h3><p>बोधकथा, निबंध, संवाद, भाषण</p></div>
- </div>
- <div class="welcome goal"><h2>💡 आमचे ध्येय</h2><p>शिक्षणात तंत्रज्ञानाचा वापर करून शिक्षक आणि विद्यार्थ्यांना नवनिर्मितीसाठी सक्षम करणे.</p></div>
-</div>
+<header><div class="brand">
+<img src="./madhukar-photo.jpg" alt="कवी काव्यकुंज" onerror="this.style.display='none'">
+<div><h1>AI टिचकी STUDIO</h1><div class="sub">एक टिचकी, ज्ञानाची नवी दिशा!</div></div>
+</div></header>
+<main class="wrap">
+<nav class="tabbar" id="tabbar">
+<button class="tab active" data-tab="image">🖼️ 1. AI Image Studio</button>
+<button class="tab" data-tab="chat">💬 2. AI Chat Studio</button>
+<button class="tab" data-tab="mind">🧠 3. AI Mind Studio</button>
+<button class="tab" data-tab="voice">🎙️ 4. AI Voice Studio</button>
+<button class="tab" data-tab="quiz">📝 5. AI Quiz Maker</button>
+<button class="tab" data-tab="teacherwriting">✍️ 6. Teacher & Writing</button>
+<button class="tab" data-tab="student">🎓 7. Student Learning</button>
+<button class="tab" data-tab="teachermode">👨‍🏫 8. Teacher Mode</button>
+<button class="tab" data-tab="special">🌟 9. विशेष सुविधा</button>
+<button class="tab" data-tab="library">📚 10. Digital Library</button>
+</nav>
 
-<div id="image" class="section">
- <button class="secondary back" onclick="show('home')">← मुख्य पान</button>
- <div class="panel"><h2>🎨 AI Image Studio</h2><p>तुमच्या कल्पनेचे चित्र तयार करण्यासाठी वर्णन लिहा.</p>
- <label>चित्राचे वर्णन</label><textarea id="imagePrompt" placeholder="उदा. भारतीय ग्रामीण शाळेत आनंदाने शिकणारी मुले, सुंदर रंगीत चित्र..."></textarea>
- <label>चित्राचा आकार</label><select id="imageSize"><option>16:9 Landscape</option><option>9:16 Portrait</option><option>1:1 Square</option></select>
- <label>चित्राची शैली</label><select id="imageStyle"><option>Realistic</option><option>3D Cartoon</option><option>Watercolor</option><option>Educational Illustration</option><option>Cinematic</option></select>
- <div class="actions"><button onclick="generateImage()">प्रत्यक्ष इमेज तयार करा</button><button class="secondary" onclick="clearBox('imagePrompt','imageResult')">Clear</button></div>
- <div id="imageResult" class="result">तुमचा तयार Prompt येथे दिसेल.</div><div id="imagePreview" style="margin-top:15px;text-align:center"></div>
- <button id="downloadBtn" style="margin-top:12px;display:none" onclick="downloadImage()">⬇️ Download Image</button>
- <button class="secondary" style="margin-top:10px" onclick="copyResult('imageResult')">📋 Copy Prompt</button></div>
+<section class="panel active" id="panel-image">
+<h2>AI Image Studio</h2><p class="desc">कल्पनेतून आकर्षक चित्रे, पोस्टर्स आणि शैक्षणिक बॅनर तयार करा.</p>
+<div class="section" id="image">
+<button class="secondary back" onclick="show('home')">← मुख्य पान</button>
+<div class="panel"><h2>🎨 AI Image Studio</h2><p>तुमच्या कल्पनेचे चित्र तयार करण्यासाठी वर्णन लिहा.</p>
+<label>चित्राचे वर्णन</label><textarea id="imagePrompt" placeholder="उदा. भारतीय ग्रामीण शाळेत आनंदाने शिकणारी मुले, सुंदर रंगीत चित्र..."></textarea>
+<label>चित्राचा आकार</label><select id="imageSize"><option>16:9 Landscape</option><option>9:16 Portrait</option><option>1:1 Square</option></select>
+<label>चित्राची शैली</label><select id="imageStyle"><option>Realistic</option><option>3D Cartoon</option><option>Watercolor</option><option>Educational Illustration</option><option>Cinematic</option></select>
+<div class="actions"><button onclick="generateImage()">प्रत्यक्ष इमेज तयार करा</button><button class="secondary" onclick="clearBox('imagePrompt','imageResult')">Clear</button></div>
+<div class="result" id="imageResult">तुमचा तयार Prompt येथे दिसेल.</div><div id="imagePreview" style="margin-top:15px;text-align:center"></div>
+<button id="downloadBtn" onclick="downloadImage()" style="margin-top:12px;display:none">⬇️ Download Image</button>
+<button class="secondary" onclick="copyResult('imageResult')" style="margin-top:10px">📋 Copy Prompt</button></div>
 </div>
+</section>
 
-<div id="video" class="section">
- <button class="secondary back" onclick="show('home')">← मुख्य पान</button>
- <div class="panel"><h2>🎬 AI Tichaki Video Studio</h2><p>तुमच्या कल्पनेवर आधारित प्रत्यक्ष AI व्हिडिओ तयार करा.</p>
- <label>Video प्रकार</label><select id="videoType"><option value="text">Text to Video</option><option value="img2video">Image to Video</option></select>
- <label>व्हिडिओचे वर्णन</label><textarea id="videoPrompt" placeholder="उदा. ग्रामीण शाळेत मुले प्रार्थना म्हणत आहेत, सुंदर सिनेमॅटिक दृश्य..."></textarea>
- <label>Video Quality</label><select id="videoQuality"><option value="720P">720P HD – मोफत Flash मॉडेल</option></select><p class="small">सध्या वापरलेले Agnes Flash मॉडेल 720p गुणवत्तेसाठी आहे.</p>
- <label>Aspect Ratio</label><select id="videoRatio"><option value="16:9">16:9 Landscape</option><option value="9:16">9:16 Portrait</option><option value="1:1">1:1 Square</option><option value="4:3">4:3 Standard</option><option value="3:4">3:4 Portrait</option></select>
- <label>प्रत्येक व्हिडिओ क्लिपचा कालावधी</label><select id="videoDuration"><option value="4">4 सेकंद</option><option value="5" selected>5 सेकंद</option><option value="6">6 सेकंद</option><option value="7">7 सेकंद</option><option value="8">8 सेकंद</option><option value="9">9 सेकंद</option><option value="10">10 सेकंद</option><option value="11">11 सेकंद</option><option value="12">12 सेकंद</option></select>
- <div id="imageUploadBox" style="display:none;margin-top:15px"><label>व्हिडिओ तयार करण्यासाठी फोटो अपलोड करा</label><input type="file" id="videoImage" accept="image/png,image/jpeg"><img id="videoImagePreview" alt="अपलोड केलेला फोटो" style="display:none;width:100%;max-height:250px;object-fit:contain;margin-top:10px;border-radius:10px"><p class="small">JPG किंवा PNG फोटो वापरा. फोटोचा आकार 8 MB पेक्षा कमी असावा.</p></div>
- <div class="actions"><button id="generateVideoBtn" onclick="generateVideo()">🎬 प्रत्यक्ष व्हिडिओ तयार करा</button><button class="secondary" onclick="clearVideo()">Clear</button></div>
- <div id="videoResult" class="result">तुमचा Video Prompt आणि निर्मितीची स्थिती येथे दिसेल.</div><div id="videoStatus" class="video-status" style="display:none"></div>
- <video id="videoPreview" class="video-frame" controls playsinline style="display:none"></video><a id="videoDownload" class="download-link" href="#" target="_blank" rel="noopener" style="display:none">⬇️ व्हिडिओ Download करा</a>
- <div class="actions"><button class="secondary" onclick="copyResult('videoResult')">📋 Copy Prompt</button></div>
- <div class="notebook-note"><strong>सूचना:</strong><br>• व्हिडिओ निर्मितीसाठी इंटरनेट आवश्यक आहे.<br>• व्हिडिओ तयार होण्यासाठी काही मिनिटे लागू शकतात.<br>• मोफत सेवेची उपलब्धता, रांगेची स्थिती आणि वापर मर्यादा Agnes कडून नियंत्रित केली जाते.<br>• मोफत सेवा उपलब्ध नसल्यास API कडून त्रुटी संदेश दिसू शकतो.</div></div>
-</div>
+<section class="panel" id="panel-chat">
+<h2>AI Chat Studio</h2><p class="desc">विद्यार्थ्यांनी कोणत्याही विषयावर प्रश्न विचारावेत आणि सोप्या भाषेत उत्तरे मिळवावीत.</p>
+<label>इयत्ता</label><select id="chatClass"><option>इयत्ता निवडा</option><option>पहिली</option><option>दुसरी</option><option>तिसरी</option><option>चौथी</option><option>पाचवी</option><option>सहावी</option><option>सातवी</option><option>आठवी</option><option>इतर</option></select>
+<label>विषय</label><select id="chatSubject"><option>सर्व विषय</option><option>गणित</option><option>विज्ञान</option><option>मराठी</option><option>हिंदी</option><option>इंग्रजी</option><option>इतिहास</option><option>भूगोल</option><option>परिसर अभ्यास</option><option>सामान्य ज्ञान</option></select>
+<label>तुमचा प्रश्न</label><textarea id="chatQuestion" placeholder="तुमचा प्रश्न येथे लिहा..."></textarea>
+<button class="action" onclick="makePrompt('chat')">उत्तरासाठी AI Prompt तयार करा</button><div class="output" id="chatOutput">येथे तयार केलेला prompt दिसेल.</div>
+<p class="note">टीप: प्रत्यक्ष AI उत्तरांसाठी सुरक्षित सर्व्हर/API जोडणे आवश्यक आहे. सध्या हा विभाग prompt तयार करतो.</p>
+</section>
 
-<div id="teacher" class="section">
- <button class="secondary back" onclick="show('home')">← मुख्य पान</button>
- <div class="panel"><h2>📚 AI Teacher Studio</h2><p>शैक्षणिक साहित्य तयार करण्यासाठी Prompt बनवा.</p>
- <label>शैक्षणिक साहित्य निवडा</label><select id="teacherType"><option>पाठटाचण</option><option>स्वाध्याय</option><option>प्रश्नपत्रिका</option><option>पाठ विश्लेषण</option><option>मूल्यमापन</option></select>
- <label>इयत्ता</label><select id="className"><option>पहिली</option><option>दुसरी</option><option>तिसरी</option><option>चौथी</option><option>पाचवी</option><option>सहावी</option><option>सातवी</option><option>आठवी</option></select>
- <label>विषय आणि घटक</label><textarea id="teacherPrompt" placeholder="उदा. मराठी - नाम आणि सर्वनाम"></textarea>
- <button style="margin-top:12px" onclick="makePrompt('teacher')">📚 Teacher Prompt तयार करा</button><div id="teacherResult" class="result">तयार Prompt येथे दिसेल.</div><button class="secondary" style="margin-top:10px" onclick="copyResult('teacherResult')">📋 Copy Prompt</button>
- <div style="background:#f0f4ff;padding:15px;border-radius:13px;margin-top:16px"><h3 style="color:#293b91;margin-top:0">📚 Notebook मधील 8 AI सुविधा</h3>
- <div class="feature-grid">
- <div>🎧 <strong>Audio Overview</strong><p class="small">ऑडिओ स्वरूपातील आढावा</p></div><div>🎬 <strong>Video Overview</strong><p class="small">व्हिडिओ स्वरूपातील आढावा</p></div>
- <div>🧠 <strong>Mind Map</strong><p class="small">संकल्पना नकाशा</p></div><div>📊 <strong>Slide Deck</strong><p class="small">PPT सादरीकरण</p></div>
- <div>🗂️ <strong>Flashcards</strong><p class="small">प्रश्न-उत्तर कार्ड्स</p></div><div>❓ <strong>Quiz</strong><p class="small">प्रश्नमंजुषा</p></div>
- <div>📈 <strong>Infographic</strong><p class="small">चित्रमय माहिती</p></div><div>📑 <strong>Reports</strong><p class="small">सविस्तर अहवाल</p></div></div></div>
- <div class="notebook-note"><strong>काम करण्याची पद्धत:</strong><br>0. Notebook उघडल्यानंतर आपल्या Gmail खात्याने Login करा.<br>1. तयार झालेला Prompt कॉपी करा.<br>2. खालील Notebook उघडा आणि Sources मध्ये हा Prompt Add करा.<br>3. Notebook च्या Chat मध्ये आवश्यक सूचना लिहा. उदाहरणार्थ: "उपलब्ध Sources च्या आधारे या विषयाचे विश्लेषण मराठीत तयार करा."</div>
- <a class="notebook-link" href="https://notebooklm.link.google/ZjIH4WDST9Jz" target="_blank" rel="noopener">📘 AI Teacher Notebook उघडा</a></div>
-</div>
+<section class="panel" id="panel-mind">
+<h2>AI Mind Studio</h2><p class="desc">Mind Map, सारांश, Concept Map आणि Study Planner तयार करा.</p>
+<label>सुविधा निवडा</label><select id="mindType"><option>Mind Map</option><option>सारांश निर्मिती</option><option>Concept Map</option><option>Study Planner</option></select>
+<label>विषय / धडा / माहिती</label><textarea id="mindText" placeholder="विषय किंवा धड्याची माहिती लिहा..."></textarea>
+<button class="action" onclick="makePrompt('mind')">तयार करा</button><div class="output" id="mindOutput"></div>
+</section>
 
-<div id="writing" class="section">
- <button class="secondary back" onclick="show('home')">← मुख्य पान</button>
- <div class="panel"><h2>✍️ AI Writing Studio</h2><p>विविध लेखन प्रकारांसाठी Prompt तयार करा.</p>
- <label>लेखन प्रकार निवडा</label><select id="writingType"><option>AI बोधकथा लेखन</option><option>AI निबंध लेखन</option><option>AI संवाद लेखन</option><option>AI भाषण लेखन</option></select>
- <label>लेखनाचा विषय</label><textarea id="writingPrompt" placeholder="तुमच्या लेखनाचा विषय लिहा..."></textarea>
- <button style="margin-top:12px" onclick="makePrompt('writing')">✍️ Writing Prompt तयार करा</button><div id="writingResult" class="result">तुमचा तयार Writing Prompt येथे दिसेल.</div><button class="secondary" style="margin-top:10px" onclick="copyResult('writingResult')">📋 Copy Prompt</button>
- <div class="notebook-note"><strong>काम करण्याची पद्धत:</strong><br>0. Notebook उघडल्यानंतर आपल्या Gmail खात्याने Login करा.<br>1. तयार झालेला Prompt कॉपी करा.<br>2. खालील Notebook उघडा आणि Sources मध्ये हा Prompt Add करा.<br>3. Notebook च्या Chat मध्ये आवश्यक सूचना लिहा. उदाहरणार्थ: "उपलब्ध Sources मधील सूचनांनुसार मराठीत लेखन तयार करा."</div>
- <a class="notebook-link" href="https://notebooklm.link.google/ZjIH4WDST9Jz" target="_blank" rel="noopener">📗 AI Writing Notebook उघडा</a><p class="small">बोधकथा, निबंध, संवाद आणि भाषण लेखन करा.</p></div>
+<section class="panel" id="panel-voice">
+<h2>AI Voice Studio</h2><p class="desc">मजकूर, कविता किंवा शैक्षणिक माहिती आवाजात ऐका.</p>
+<label>आवाजासाठी मजकूर</label><textarea id="voiceText" placeholder="येथे मराठी / हिंदी / इंग्रजी मजकूर लिहा..."></textarea>
+<label>भाषा</label><select id="voiceLang"><option>मराठी</option><option>हिंदी</option><option>English</option></select>
+<button class="action" onclick="speakText()">🔊 मजकूर ऐका</button><button class="action secondary" onclick="speechStop()">थांबवा</button>
+<p class="note">ही सुविधा ब्राउझरच्या उपलब्ध Text-to-Speech आवाजावर चालते. अधिक नैसर्गिक AI आवाजासाठी स्वतंत्र Voice API जोडावी लागेल.</p>
+</section>
+
+<section class="panel" id="panel-quiz">
+<h2>AI Quiz Maker</h2><p class="desc">MCQ, प्रश्नपत्रिका, उत्तरसूची आणि सराव चाचणी तयार करा.</p>
+<label>इयत्ता</label><select id="quizClass"><option>इयत्ता चौथी</option><option>इयत्ता पहिली</option><option>इयत्ता दुसरी</option><option>इयत्ता तिसरी</option><option>इयत्ता पाचवी</option><option>इयत्ता सहावी</option><option>इयत्ता सातवी</option><option>इयत्ता आठवी</option></select>
+<label>विषय</label><input id="quizSubject" placeholder="उदा. गणित, मराठी, परिसर अभ्यास">
+<label>प्रश्नांची संख्या</label><select id="quizCount"><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option></select>
+<label>कठीणता स्तर</label><select id="quizLevel"><option>सोपे</option><option>मध्यम</option><option>अवघड</option><option>मिश्र</option></select>
+<label>घटक / धडा</label><textarea id="quizTopic" placeholder="धड्याचे नाव किंवा घटक लिहा..."></textarea>
+<button class="action" onclick="makePrompt('quiz')">प्रश्नपत्रिकेसाठी Prompt तयार करा</button><div class="output" id="quizOutput"></div>
+</section>
+
+<section class="panel" id="panel-teacherwriting">
+<h2>AI Teacher & Writing Studio</h2><p class="desc">शिक्षकांसाठी अध्यापन साहित्य आणि कविता, गाणी, कथा, ब्लॉग यांसाठी लेखन सहाय्य.</p>
+<label>लेखन प्रकार / शैक्षणिक साहित्य</label><select id="twType"><option>पाठटाचण</option><option>स्वाध्याय</option><option>प्रश्नोत्तरे</option><option>शैक्षणिक उपक्रम</option><option>भाषण</option><option>निबंध</option><option>मराठी कविता</option><option>हिंदी कविता</option><option>गीतलेखन</option><option>कथा</option><option>ब्लॉग लेखन</option><option>शुभेच्छा संदेश</option></select>
+<label>इयत्ता / विषय (लागू असल्यास)</label><input id="twClass" placeholder="उदा. इयत्ता चौथी – मराठी">
+<label>विषय / कल्पना / सूचना</label><textarea id="twText" placeholder="तुमचा विषय किंवा लेखनाची कल्पना लिहा..."></textarea>
+<button class="action" onclick="makePrompt('tw')">लेखन Prompt तयार करा</button><div class="output" id="twOutput"></div>
+</section>
+
+<section class="panel" id="panel-student">
+<h2>Student Learning Mode</h2><p class="desc">विद्यार्थ्यांना स्वतःच्या गतीने शिकण्यासाठी वैयक्तिक अध्ययन सहाय्य.</p>
+<label>इयत्ता</label><select id="studentClass"><option>पहिली</option><option>दुसरी</option><option>तिसरी</option><option>चौथी</option><option>पाचवी</option><option>सहावी</option><option>सातवी</option><option>आठवी</option></select>
+<label>अभ्यासाची सुविधा</label><select id="studentType"><option>माझा अभ्यास</option><option>शंका निरसन</option><option>दैनिक अभ्यास व गृहपाठ</option><option>वाचन सराव</option><option>गणित सराव</option><option>प्रगती तपासणी</option></select>
+<label>विषय / प्रश्न</label><textarea id="studentText" placeholder="काय शिकायचे आहे ते लिहा..."></textarea>
+<button class="action" onclick="makePrompt('student')">अध्ययन Prompt तयार करा</button><div class="output" id="studentOutput"></div>
+</section>
+
+<section class="panel" id="panel-teachermode">
+<h2>Teacher Mode</h2><p class="desc">शिक्षकांचे नियोजन, अध्यापन, मूल्यमापन आणि शालेय कामकाज सोपे करा.</p>
+<label>शिक्षक सुविधा</label><select id="teacherModeType"><option>दैनिक अध्यापन नियोजन</option><option>पाठ नियोजन</option><option>अध्यापन साहित्य</option><option>विद्यार्थी मूल्यमापन</option><option>वर्ग व्यवस्थापन</option><option>शैक्षणिक अहवाल</option><option>नवीन शैक्षणिक उपक्रम</option></select>
+<label>इयत्ता / विषय</label><input id="teacherModeClass" placeholder="उदा. इयत्ता चौथी – गणित">
+<label>आवश्यक माहिती</label><textarea id="teacherModeText" placeholder="तपशील लिहा..."></textarea>
+<button class="action" onclick="makePrompt('teacherMode')">शिक्षक Prompt तयार करा</button><div class="output" id="teacherModeOutput"></div>
+</section>
+
+<section class="panel" id="panel-special">
+<h2>विशेष शैक्षणिक सुविधा</h2><p class="desc">समावेशित आणि बहुभाषिक शिक्षणासाठी सहाय्यक साधने.</p>
+<label>सुविधा निवडा</label><select id="specialType"><option>दिव्यांग विद्यार्थ्यांसाठी अध्ययन साहित्य</option><option>मजकूर आवाजात ऐकणे</option><option>चित्रे व आकृत्यांद्वारे समजावणे</option><option>बहुभाषिक भाषांतर</option><option>सोप्या भाषेत स्पष्टीकरण</option><option>समावेशित शिक्षण उपक्रम</option></select>
+<label>मजकूर / विषय</label><textarea id="specialText" placeholder="विषय किंवा मजकूर लिहा..."></textarea>
+<button class="action" onclick="makePrompt('special')">सहाय्यक Prompt तयार करा</button><div class="output" id="specialOutput"></div>
+</section>
+
+<section class="panel" id="panel-library">
+<h2>AI Digital Library</h2><p class="desc">विद्यार्थी आणि शिक्षकांसाठी डिजिटल शैक्षणिक साहित्याचा विभाग.</p>
+<div class="grid">
+<div class="tile"><b>📖 ई-पुस्तके</b><small>ई-पुस्तकांचे दुवे येथे जोडता येतील.</small></div>
+<div class="tile"><b>📄 पाठ्यपुस्तके व PDF</b><small>अधिकृत PDF साहित्याचे दुवे जतन करा.</small></div>
+<div class="tile"><b>🎬 शैक्षणिक व्हिडिओ</b><small>विषयानुसार व्हिडिओ दुवे जोडा.</small></div>
+<div class="tile"><b>📝 कविता व बालसाहित्य</b><small>कविता, गोष्टी आणि बालसाहित्य.</small></div>
+<div class="tile"><b>📋 प्रश्नपत्रिका</b><small>सराव संच आणि प्रश्नपत्रिका.</small></div>
+<div class="tile"><b>👨‍🏫 शिक्षक संदर्भ</b><small>शिक्षकांसाठी मार्गदर्शक साहित्य.</small></div>
 </div>
+<label>साहित्याचा दुवा (URL)</label><input id="libraryUrl" type="url" placeholder="https://...">
+<button class="action" onclick="openLibraryLink()">दुवा उघडा</button>
+<p class="note">या विभागात साहित्य अपलोड/व्यवस्थापन करण्यासाठी पुढील टप्प्यात सुरक्षित संग्रह किंवा डेटाबेस जोडावा लागेल.</p>
+</section>
 </main>
-<footer><strong>AI टिचकी STUDIO – DIGITAL SCHOOL</strong><p>Created with ❤️ by कवी – काव्यकुंज (मधुकर नाना माळी), सोलापूर</p><p><strong>शिका • निर्माण करा • प्रगती करा!</strong></p>© AI Tichaki Studio</footer>
+<footer>Created by कवी काव्यकुंज (मधुकर नाना माळी), सोलापूर</footer>
 
 <script>
-function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-function makePrompt(type){
- let output='';
- if(type==='teacher'){
-  const p=document.getElementById('teacherPrompt').value.trim();if(!p)return alert('विषय लिहा.');
-  const t=document.getElementById('teacherType').value,c=document.getElementById('className').value;
-  output='तुम्ही अनुभवी प्राथमिक शिक्षक, विषयतज्ज्ञ आणि शैक्षणिक अभ्यासक आहात. मराठी भाषेत इयत्ता '+c+' साठी '+t+' तयार करण्यासाठी खालील सूचनांचे पालन करा. विषय व घटक: '+p+'. योग्य शीर्षक द्या. विद्यार्थ्यांच्या वयानुसार सोपी, स्पष्ट आणि शुद्ध मराठी भाषा वापरा. आवश्यकतेनुसार उद्दिष्टे, पूर्वज्ञान, अध्यापन पद्धती, कृती, उदाहरणे, प्रश्न, अपेक्षित उत्तरे आणि मूल्यमापन यांचा समावेश करा. माहिती क्रमवार, मुद्देसूद आणि प्रत्यक्ष वर्गात वापरता येईल अशी तयार करा. दिलेल्या विषयाबाहेरील माहिती अनावश्यकपणे जोडू नका.';
-  document.getElementById('teacherResult').textContent=output;
- }
- if(type==='writing'){
-  const p=document.getElementById('writingPrompt').value.trim();if(!p)return alert('विषय लिहा.');
-  const t=document.getElementById('writingType').value;
-  const instructions={'AI बोधकथा लेखन':'या विषयावर आकर्षक मराठी कथा लिहा. कथेला योग्य शीर्षक, सुरुवात, मध्य, शेवट आणि बोध असावा. पात्रे व प्रसंग रंजक असावेत.','AI निबंध लेखन':'या विषयावर शुद्ध, सोप्या आणि प्रभावी मराठी भाषेत निबंध लिहा. प्रस्तावना, मुख्य मुद्दे आणि समारोप यांचा समावेश करा.','AI संवाद लेखन':'या विषयावर दोन किंवा अधिक व्यक्तींमधील नैसर्गिक आणि अर्थपूर्ण मराठी संवाद लिहा. प्रत्येक पात्राचे नाव आणि त्याचे बोलणे स्पष्ट दाखवा.','AI भाषण लेखन':'या विषयावर प्रभावी मराठी भाषण लिहा. सुरुवातीला अभिवादन, विषयाची ओळख, महत्त्वाचे मुद्दे आणि शेवटी समर्पक समारोप असावा.'};
-  output=t+'. विषय: '+p+'. '+instructions[t]+' भाषा शुद्ध, प्रभावी, व्याकरणदृष्ट्या योग्य आणि वाचकांना समजेल अशी असावी. लेखन क्रमवार, आकर्षक आणि विषयाला अनुरूप असावे.';
-  document.getElementById('writingResult').textContent=output;
+const tabs = document.querySelectorAll(".tab");
+tabs.forEach(btn => btn.addEventListener("click", () => {
+  tabs.forEach(t => t.classList.toggle("active", t === btn));
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}));
+
+function makePrompt(kind){
+ let prompt="";
+ if(kind==="chat"){
+  prompt=`तू इयत्ता ${val("chatClass")} साठी विद्यार्थ्यांचा मैत्रीपूर्ण AI शिक्षक आहेस. विषय: ${val("chatSubject")}. विद्यार्थ्याच्या प्रश्नाचे अचूक, सोपे, वयोगटाला समजेल असे उत्तर मराठीत दे. गरज असल्यास उदाहरणे आणि टप्प्याटप्प्याने स्पष्टीकरण दे. प्रश्न: ${val("chatQuestion")}`;
+  showOutput("chatOutput",prompt);
+ }else if(kind==="mind"){
+  prompt=`खालील माहितीवर ${val("mindType")} तयार कर. भाषा सोपी व स्पष्ट ठेव. आवश्यक असल्यास शीर्षके, मुद्दे, बाण/क्रम आणि उदाहरणे वापर. माहिती: ${val("mindText")}`;
+  showOutput("mindOutput",prompt);
+ }else if(kind==="quiz"){
+  prompt=`${val("quizClass")} साठी विषय ${val("quizSubject")}, घटक ${val("quizTopic")} यावर ${val("quizCount")} प्रश्नांची ${val("quizLevel")} स्तराची प्रश्नपत्रिका तयार कर. बहुपर्यायी प्रश्न, चार पर्याय, योग्य उत्तरसूची आणि गुणांकन द्या.`;
+  showOutput("quizOutput",prompt);
+ }else if(kind==="tw"){
+  prompt=`${val("twType")} तयार करा. इयत्ता/विषय: ${val("twClass")}. सूचना/विषय: ${val("twText")}. दर्जेदार, शुद्ध आणि वापरण्यास तयार मराठी मजकूर द्या.`;
+  showOutput("twOutput",prompt);
+ }else if(kind==="student"){
+  prompt=`तू इयत्ता ${val("studentClass")} चा वैयक्तिक AI शिक्षक आहेस. सुविधा: ${val("studentType")}. विद्यार्थ्याला सोप्या भाषेत, उदाहरणांसह आणि प्रोत्साहन देत मदत कर. विषय/प्रश्न: ${val("studentText")}`;
+  showOutput("studentOutput",prompt);
+ }else if(kind==="teacherMode"){
+  prompt=`शिक्षकांसाठी ${val("teacherModeType")} तयार करा. इयत्ता/विषय: ${val("teacherModeClass")}. तपशील: ${val("teacherModeText")}. मुद्देसूद, अंमलात आणता येईल असे नियोजन द्या.`;
+  showOutput("teacherModeOutput",prompt);
+ }else if(kind==="special"){
+  prompt=`विशेष शैक्षणिक सुविधा: ${val("specialType")}. खालील विषय/मजकूर सर्व विद्यार्थ्यांना समजेल अशा समावेशक आणि सोप्या पद्धतीने तयार करा: ${val("specialText")}`;
+  showOutput("specialOutput",prompt);
  }
 }
-let selectedVideoImage=null,videoPolling=false;
-const videoType=document.getElementById('videoType'),imageUploadBox=document.getElementById('imageUploadBox'),videoImage=document.getElementById('videoImage'),videoImagePreview=document.getElementById('videoImagePreview');
-videoType.addEventListener('change',function(){if(this.value==='img2video'){imageUploadBox.style.display='block'}else{imageUploadBox.style.display='none';videoImage.value='';selectedVideoImage=null;videoImagePreview.removeAttribute('src');videoImagePreview.style.display='none'}});
-videoImage.addEventListener('change',function(){const file=this.files&&this.files[0];selectedVideoImage=null;if(!file){videoImagePreview.style.display='none';return}if(!['image/jpeg','image/png'].includes(file.type)){alert('कृपया JPG किंवा PNG फोटो निवडा.');this.value='';videoImagePreview.style.display='none';return}if(file.size>8*1024*1024){alert('फोटोचा आकार 8 MB पेक्षा कमी असावा.');this.value='';videoImagePreview.style.display='none';return}const reader=new FileReader();reader.onload=e=>{selectedVideoImage=e.target.result;videoImagePreview.src=selectedVideoImage;videoImagePreview.style.display='block'};reader.onerror=()=>alert('फोटो वाचता आला नाही. पुन्हा प्रयत्न करा.');reader.readAsDataURL(file)});
-function buildVideoPrompt(){const d=document.getElementById('videoPrompt').value.trim(),t=document.getElementById('videoType').value,r=document.getElementById('videoRatio').value,s=document.getElementById('videoDuration').value;return `Create a professional cinematic AI video.\n\nSCENE DESCRIPTION:\n${d}\n\nVIDEO TYPE: ${t==='img2video'?'Image to Video':'Text to Video'}.\nUse the uploaded image as the first frame and preserve its main subject and visual identity.\nDURATION: ${s} seconds.\nASPECT RATIO: ${r}.\nQUALITY: 720P HD.\nVISUAL STYLE: Professional cinematic visuals, natural lighting, beautiful composition, realistic characters and environments.\nCAMERA MOVEMENT: Smooth cinematic camera movement, professional camera angles and stable motion.\nANIMATION: Natural body movements, realistic expressions, smooth transitions and consistent scene details.\nAUDIO: Suitable background music and natural ambient sound where supported.\nFINAL OUTPUT: High-quality professional video, smooth motion, no watermark and no unwanted text.`}
-function getApiError(d){if(!d)return 'API कडून प्रतिसाद मिळाला नाही.';if(typeof d.error==='string')return d.error;if(d.error&&d.error.message)return d.error.message;if(d.message)return d.message;return 'व्हिडिओ तयार करता आला नाही. कृपया पुन्हा प्रयत्न करा.'}
-async function generateVideo(){
- if(videoPolling)return alert('एक व्हिडिओ आधीच तयार होत आहे. कृपया थांबा.');
- const desc=document.getElementById('videoPrompt').value.trim(),type=document.getElementById('videoType').value,result=document.getElementById('videoResult'),status=document.getElementById('videoStatus'),preview=document.getElementById('videoPreview'),download=document.getElementById('videoDownload'),button=document.getElementById('generateVideoBtn');
- if(!desc)return alert('व्हिडिओचे वर्णन लिहा.');if(type==='img2video'&&!selectedVideoImage)return alert('Image to Video साठी आधी फोटो अपलोड करा.');
- const prompt=buildVideoPrompt();result.textContent=prompt;status.style.display='block';status.textContent='⏳ व्हिडिओ निर्मितीची विनंती पाठवत आहोत...';preview.pause();preview.removeAttribute('src');preview.load();preview.style.display='none';download.style.display='none';videoPolling=true;button.disabled=true;button.textContent='⏳ व्हिडिओ तयार होत आहे...';
- try{const body={prompt,mode:type,seconds:document.getElementById('videoDuration').value,aspect_ratio:document.getElementById('videoRatio').value};if(type==='img2video')body.first_frame=selectedVideoImage;
- const response=await fetch('/api/generate-video',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw new Error(getApiError(data));const id=data.video_id||data.id||data.task_id;if(!id)throw new Error('API कडून Video ID मिळाली नाही. प्रतिसाद: '+JSON.stringify(data));status.textContent='✅ विनंती स्वीकारली! व्हिडिओ तयार होत आहे. कृपया थांबा...';await pollVideoStatus(id)
- }catch(e){status.textContent='❌ '+e.message}finally{videoPolling=false;button.disabled=false;button.textContent='🎬 प्रत्यक्ष व्हिडिओ तयार करा'}
+function val(id){return document.getElementById(id)?.value?.trim() || "माहिती दिलेली नाही";}
+function showOutput(id,text){document.getElementById(id).textContent=text;}
+function copyText(text){if(navigator.clipboard) navigator.clipboard.writeText(text).then(()=>alert("कॉपी झाले!")).catch(()=>alert("कॉपी करता आले नाही."));}
+document.addEventListener("click",e=>{
+ if(e.target.classList.contains("output") && e.target.textContent.trim()) copyText(e.target.textContent);
+});
+function speakText(){
+ const text=document.getElementById("voiceText").value.trim();
+ if(!text){alert("कृपया मजकूर लिहा.");return;}
+ if(!("speechSynthesis" in window)){alert("या ब्राउझरमध्ये आवाज सुविधा उपलब्ध नाही.");return;}
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ const lang=document.getElementById("voiceLang").value;
+ u.lang=lang==="मराठी"?"mr-IN":lang==="हिंदी"?"hi-IN":"en-US";
+ speechSynthesis.speak(u);
 }
-async function pollVideoStatus(id){const status=document.getElementById('videoStatus'),preview=document.getElementById('videoPreview'),download=document.getElementById('videoDownload');
- for(let i=0;i<72;i++){if(i)await new Promise(r=>setTimeout(r,5000));const response=await fetch('/api/generate-video?video_id='+encodeURIComponent(id),{method:'GET',cache:'no-store'}),data=await response.json();if(!response.ok)throw new Error(getApiError(data));const info=data.data||data,state=String(info.status||data.status||'').toLowerCase(),progress=info.progress??data.progress,url=info.url||info.video_url||info.videoUrl||info.metadata?.url||data.url||data.video_url||data.videoUrl||data.metadata?.url;
- if(state==='completed'||url){if(!url)throw new Error('व्हिडिओ तयार झाला; परंतु Download URL मिळाली नाही.');preview.src=url;preview.style.display='block';preview.load();download.href=url;download.style.display='inline-block';download.setAttribute('download','AI-Tichaki-Video.mp4');status.textContent='🎉 व्हिडिओ यशस्वीपणे तयार झाला! खाली Preview पाहा आणि Download करा.';return}
- if(state==='failed')throw new Error(info.error||data.error||info.message||'व्हिडिओ निर्मिती अयशस्वी झाली.');const pct=progress!==undefined?' ('+progress+'%)':'';status.textContent='⏳ व्हिडिओ तयार होत आहे'+pct+'. कृपया पेज बंद करू नका.'}
- throw new Error('व्हिडिओ तयार होण्यासाठी जास्त वेळ लागला. काही वेळाने पुन्हा प्रयत्न करा.')}
-function clearVideo(){if(videoPolling)return alert('व्हिडिओ तयार होत असताना Clear करता येणार नाही.');document.getElementById('videoPrompt').value='';document.getElementById('videoResult').textContent='तुमचा Video Prompt आणि निर्मितीची स्थिती येथे दिसेल.';const s=document.getElementById('videoStatus');s.style.display='none';s.textContent='';const v=document.getElementById('videoPreview');v.pause();v.removeAttribute('src');v.load();v.style.display='none';document.getElementById('videoDownload').style.display='none';videoImage.value='';selectedVideoImage=null;videoImagePreview.removeAttribute('src');videoImagePreview.style.display='none'}
+function speechStop(){if("speechSynthesis" in window)speechSynthesis.cancel();}
+function openLibraryLink(){const u=document.getElementById("libraryUrl").value.trim();if(!u){alert("दुवा टाका.");return;}try{const url=new URL(u);if(!["http:","https:"].includes(url.protocol))throw 0;window.open(url.href,"_blank","noopener");}catch(e){alert("योग्य https:// दुवा टाका.");}}
 async function generateImage(){const p=document.getElementById('imagePrompt').value.trim();if(!p)return alert('चित्राचे वर्णन लिहा.');const result=document.getElementById('imageResult'),preview=document.getElementById('imagePreview'),btn=document.getElementById('downloadBtn'),prompt='Create a high-quality image. Description: '+p+'. Style: '+document.getElementById('imageStyle').value+'. Aspect ratio: '+document.getElementById('imageSize').value+'. Attractive composition, professional quality, no watermark.';result.textContent=prompt;preview.innerHTML='';btn.style.display='none';try{const response=await fetch('/api/generate-image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})}),data=await response.json();if(!response.ok||!data.imageUrl)throw new Error(data.error||'इमेज तयार झाली नाही.');const img=document.createElement('img');img.src=data.imageUrl;img.alt='तयार इमेज';img.style.maxWidth='100%';img.style.borderRadius='12px';preview.appendChild(img);btn.style.display='inline-block';result.textContent='इमेज यशस्वीपणे तयार झाली!'}catch(e){result.textContent='त्रुटी: '+e.message}}
 function downloadImage(){const img=document.querySelector('#imagePreview img');if(!img)return alert('आधी इमेज तयार करा.');const a=document.createElement('a');a.href=img.src;a.target='_blank';a.rel='noopener';a.click()}
 function copyResult(id){const el=document.getElementById(id),t=el?el.textContent:'';if(!t||t.includes('येथे दिसेल'))return alert('आधी Prompt तयार करा.');if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>alert('Prompt कॉपी झाला!')).catch(()=>fallbackCopy(t));else fallbackCopy(t)}
 function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');alert('Prompt कॉपी झाला!')}catch(e){alert('कॉपी झाले नाही. मजकूर निवडून कॉपी करा.')}a.remove()}
 function clearBox(input,result){document.getElementById(input).value='';document.getElementById(result).textContent='तुमचा तयार Prompt येथे दिसेल.';if(input==='imagePrompt'){document.getElementById('imagePreview').innerHTML='';document.getElementById('downloadBtn').style.display='none'}}
+
 </script>
-</body>
-</html>
+</body></html>
