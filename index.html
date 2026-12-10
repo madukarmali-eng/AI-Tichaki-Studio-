@@ -13,7 +13,7 @@ header{background:linear-gradient(130deg,#14245f,#6945d8,#139fc4);color:white;pa
 h1{font-size:25px;margin:0}.sub{font-size:13px;margin-top:7px;color:#e0e7ff}
 .wrap{max-width:1000px;margin:auto;padding:14px}
 .tabbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 16px}
-.tab{border:1px solid #b91c1c;border-radius:17px;padding:17px 9px;background:linear-gradient(145deg,#ef4444,#b91c1c);color:#fff;font-weight:700;box-shadow:0 4px 12px #991b1b25;cursor:pointer;font-size:15px;min-height:78px;line-height:1.35}
+.tab{border:1px solid #b91c1c;border-radius:17px;padding:17px 9px;background:linear-gradient(145deg,#ef4444,#b91c1c);color:#fff;font-weight:700;box-shadow:0 4px 12px #991b1b25;cursor:pointer;font-size:17px;min-height:84px;line-height:1.35}.tab .tab-icon{font-size:27px;display:inline-block;vertical-align:middle;margin-right:4px}
 .tab.active{background:linear-gradient(110deg,#354bc0,#7048d9);color:white}
 .panel{display:none;background:white;border-radius:18px;padding:17px;box-shadow:0 5px 20px #17255412;margin-bottom:18px}
 .panel.active{display:block}.panel h2{font-size:21px;color:#1e3a8a;margin:0 0 7px}.desc{color:#64748b;font-size:14px;margin:0 0 15px}
@@ -28,6 +28,11 @@ button.secondary,button.green{background:#fff;color:#111;border:1.5px solid #222
 #panel-image .section{display:block}#panel-image .section>.panel{display:block}#panel-image .back{display:none}
 .output{white-space:pre-wrap;background:#f8fafc;border:1px dashed #94a3b8;padding:13px;border-radius:10px;min-height:54px;margin-top:12px}
 .note{font-size:12px;color:#64748b;margin-top:10px;line-height:1.5}
+.top-marquee{overflow:hidden;white-space:nowrap;background:#fff;border-bottom:2px solid #b91c1c;color:#b91c1c;padding:10px 0;font-weight:800;font-size:15px}
+.marquee-track{display:inline-flex;gap:56px;min-width:max-content;animation:marqueeMove 24s linear infinite}
+.marquee-track span{display:inline-block}
+@keyframes marqueeMove{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none;transform:none;display:flex;justify-content:center;flex-wrap:wrap;white-space:normal}}
 footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 @media(min-width:650px){.tabbar{grid-template-columns:repeat(5,minmax(0,1fr))}.wrap{padding:20px}}
 </style>
@@ -37,18 +42,26 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 <img src="./madhukar-photo.jpg" alt="कवी काव्यकुंज" onerror="this.style.display='none'">
 <div><h1>AI टिचकी STUDIO</h1><div class="sub">एक टिचकी, ज्ञानाची नवी दिशा!</div></div>
 </div></header>
+<div class="top-marquee" aria-label="वाचा लिहा प्रगती करा">
+  <div class="marquee-track">
+    <span>वाचा • लिहा • प्रगती करा</span>
+    <span>© AI Digital Studio</span>
+    <span>Created by Madhukar Mali (Kavi = Kavyakunj)</span>
+    <span>वाचा • लिहा • प्रगती करा</span>
+  </div>
+</div>
 <main class="wrap">
 <nav class="tabbar" id="tabbar">
-<button class="tab active" data-tab="image">🖼️ 1. AI Image Studio</button>
-<button class="tab" data-tab="chat">💬 2. AI Chat Studio</button>
-<button class="tab" data-tab="mind">🧠 3. AI Mind Studio</button>
-<button class="tab" data-tab="voice">🎙️ 4. AI Voice Studio</button>
-<button class="tab" data-tab="quiz">📝 5. AI Quiz Maker</button>
-<button class="tab" data-tab="teacherwriting">✍️ 6. Teacher & Writing</button>
-<button class="tab" data-tab="student">🎓 7. Student Learning</button>
-<button class="tab" data-tab="teachermode">👨‍🏫 8. Teacher Mode</button>
-<button class="tab" data-tab="special">🌟 9. विशेष सुविधा</button>
-<button class="tab" data-tab="library">📚 10. Digital Library</button>
+<button class="tab active" data-tab="image"><span class="tab-icon">🖼️</span> 1. AI Image Studio</button>
+<button class="tab" data-tab="chat"><span class="tab-icon">💬</span> 2. AI Chat Studio</button>
+<button class="tab" data-tab="mind"><span class="tab-icon">🧠</span> 3. AI Mind Studio</button>
+<button class="tab" data-tab="voice"><span class="tab-icon">🎙️</span> 4. AI Voice Studio</button>
+<button class="tab" data-tab="quiz"><span class="tab-icon">📝</span> 5. AI Quiz Maker</button>
+<button class="tab" data-tab="teacherwriting"><span class="tab-icon">✍️</span> 6. Teacher & Writing</button>
+<button class="tab" data-tab="student"><span class="tab-icon">🎓</span> 7. Student Learning</button>
+<button class="tab" data-tab="teachermode"><span class="tab-icon">👨‍🏫</span> 8. Teacher Mode</button>
+<button class="tab" data-tab="special"><span class="tab-icon">🌟</span> 9. विशेष सुविधा</button>
+<button class="tab" data-tab="library"><span class="tab-icon">📚</span> 10. Digital Library</button>
 </nav>
 
 <section class="panel active" id="panel-image">
@@ -146,7 +159,11 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 <p class="note">या विभागात साहित्य अपलोड/व्यवस्थापन करण्यासाठी पुढील टप्प्यात सुरक्षित संग्रह किंवा डेटाबेस जोडावा लागेल.</p>
 </section>
 </main>
-<footer>Created by कवी काव्यकुंज (मधुकर नाना माळी), सोलापूर</footer>
+<footer class="app-footer">
+  <div class="footer-motto">वाचा • लिहा • प्रगती करा</div>
+  <div class="footer-copy">© AI Digital Studio</div>
+  <div class="footer-credit">Created by Madhukar Mali (Kavi = Kavyakunj)</div>
+</footer>
 
 <script>
 const tabs = document.querySelectorAll(".tab");
