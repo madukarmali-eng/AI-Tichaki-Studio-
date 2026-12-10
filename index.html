@@ -6,15 +6,15 @@
 <meta name="theme-color" content="#172554">
 <title>AI Tichaki Studio</title>
 <style>
-:root{--navy:#172554;--blue:#2563eb;--purple:#7c3aed;--pink:#db2777;--green:#059669;--orange:#ea580c;--bg:#f3f6ff;--ink:#172033}
+:root{--navy:#14245f;--blue:#354bc0;--purple:#6945d8;--pink:#db2777;--green:#059669;--orange:#ea580c;--bg:#f1f5ff;--ink:#20264b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Devanagari",sans-serif;color:var(--ink)}
-header{background:linear-gradient(120deg,#172554,#4c1d95,#1d4ed8);color:white;padding:18px 14px 22px;text-align:center}
+header{background:linear-gradient(130deg,#14245f,#6945d8,#139fc4);color:white;padding:25px 14px 28px;text-align:center;border-radius:0 0 26px 26px;box-shadow:0 8px 24px #14245f30}
 .brand{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.brand img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid white}
 h1{font-size:25px;margin:0}.sub{font-size:13px;margin-top:7px;color:#e0e7ff}
 .wrap{max-width:1000px;margin:auto;padding:14px}
 .tabbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 16px}
-.tab{border:0;border-radius:12px;padding:12px 8px;background:white;color:#25345b;font-weight:700;box-shadow:0 2px 9px #17255416;cursor:pointer;font-size:13px}
-.tab.active{background:linear-gradient(120deg,#2563eb,#7c3aed);color:white}
+.tab{border:1px solid #dfe5fa;border-radius:17px;padding:17px 9px;background:linear-gradient(145deg,#fff,#f6f7ff);color:#26377f;font-weight:700;box-shadow:0 4px 12px #182b7510;cursor:pointer;font-size:15px;min-height:78px;line-height:1.35}
+.tab.active{background:linear-gradient(110deg,#354bc0,#7048d9);color:white}
 .panel{display:none;background:white;border-radius:18px;padding:17px;box-shadow:0 5px 20px #17255412;margin-bottom:18px}
 .panel.active{display:block}.panel h2{font-size:21px;color:#1e3a8a;margin:0 0 7px}.desc{color:#64748b;font-size:14px;margin:0 0 15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
@@ -25,6 +25,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-ra
 textarea{min-height:105px;resize:vertical}
 button.action{border:0;border-radius:10px;padding:12px 16px;background:#2563eb;color:white;font-weight:700;margin:10px 6px 0 0;cursor:pointer}
 button.secondary{background:#475569}button.green{background:#059669}
+#panel-image .section{display:block}#panel-image .section>.panel{display:block}#panel-image .back{display:none}
 .output{white-space:pre-wrap;background:#f8fafc;border:1px dashed #94a3b8;padding:13px;border-radius:10px;min-height:54px;margin-top:12px}
 .note{font-size:12px;color:#64748b;margin-top:10px;line-height:1.5}
 footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
@@ -53,7 +54,7 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 <section class="panel active" id="panel-image">
 <h2>AI Image Studio</h2><p class="desc">कल्पनेतून आकर्षक चित्रे, पोस्टर्स आणि शैक्षणिक बॅनर तयार करा.</p>
 <div class="section" id="image">
-<button class="secondary back" onclick="show('home')">← मुख्य पान</button>
+<button class="secondary back" onclick="goHome()">← मुख्य पान</button>
 <div class="panel"><h2>🎨 AI Image Studio</h2><p>तुमच्या कल्पनेचे चित्र तयार करण्यासाठी वर्णन लिहा.</p>
 <label>चित्राचे वर्णन</label><textarea id="imagePrompt" placeholder="उदा. भारतीय ग्रामीण शाळेत आनंदाने शिकणारी मुले, सुंदर रंगीत चित्र..."></textarea>
 <label>चित्राचा आकार</label><select id="imageSize"><option>16:9 Landscape</option><option>9:16 Portrait</option><option>1:1 Square</option></select>
@@ -156,6 +157,12 @@ tabs.forEach(btn => btn.addEventListener("click", () => {
   window.scrollTo({top:0,behavior:"smooth"});
 }));
 
+function goHome(){
+  document.querySelectorAll(".tab").forEach((t,i)=>t.classList.toggle("active",i===0));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.getElementById("panel-image").classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 function makePrompt(kind){
  let prompt="";
  if(kind==="chat"){
