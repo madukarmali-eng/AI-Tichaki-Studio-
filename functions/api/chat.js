@@ -68,9 +68,10 @@ export async function onRequest(context) {
     );
 
     const answer =
-      result.response ||
-      result.result?.response ||
-      "माफ करा, उत्तर मिळाले नाही.";
+  result.choices?.[0]?.message?.content ||
+  result.response ||
+  result.result?.response ||
+  "माफ करा, उत्तर मिळाले नाही.";
 
     return Response.json({
       success: true,
