@@ -53,6 +53,45 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 #panel-chat .chat-msg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
 #panel-chat .chat-msg-actions button{border:1px solid #64748b;border-radius:8px;padding:6px 10px;background:#fff;font-size:12px}
 #panel-chat .chat-status{font-size:13px;color:#475569;margin-top:8px}
+
+/* AI Mind Studio: स्वतंत्र शैली; इतर टॅबच्या डिझाइनला स्पर्श नाही */
+#panel-mind{background:linear-gradient(160deg,#fffdf5,#f3f5ff);border:1px solid #e6d7a7;overflow:hidden}
+#panel-mind .mind-hero{position:relative;text-align:center;color:#fff;padding:24px 15px;border-radius:17px;background:radial-gradient(circle at 15% 15%,#5267c8 0 2px,transparent 3px),linear-gradient(125deg,#101c4c,#283d88 55%,#7952bd);box-shadow:0 8px 22px #14245f35}
+#panel-mind .mind-hero:after{content:'✦  ✧  ✦';display:block;color:#f6d98b;letter-spacing:13px;margin-top:10px;font-size:16px}
+#panel-mind .mind-brain{font-size:42px;display:block;margin-bottom:7px}
+#panel-mind .mind-hero h2{color:#ffe6a3;font-size:25px;letter-spacing:1px;margin:0}
+#panel-mind .mind-hero p{color:#f5edcf;margin:8px 0 0;font-size:14px}
+#panel-mind .mind-tag{font-size:12px;color:#f8dda0;margin-top:9px;font-weight:bold}
+#panel-mind .mind-card{background:#fff;border:1px solid #ead9a9;border-radius:15px;padding:15px;margin-top:14px;box-shadow:0 4px 14px #34265c0c}
+#panel-mind .mind-card h3{color:#25366f;margin:0 0 10px;font-size:17px}
+#panel-mind .mind-fields{display:grid;grid-template-columns:1fr;gap:8px}
+#panel-mind .mind-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#panel-mind .mind-skill{background:linear-gradient(140deg,#fffaf0,#f1f3ff);border:1px solid #ead9ad;border-radius:11px;padding:10px;font-size:12px;font-weight:bold;color:#29396f}
+#panel-mind .mind-skill span{display:block;font-size:20px;margin-bottom:4px}
+#panel-mind .mind-primary{background:linear-gradient(110deg,#17275f,#6344ad);color:#fff;border:1px solid #e8ca7b;border-radius:12px;padding:13px 18px;font-weight:bold;font-size:15px;box-shadow:0 4px 12px #17255430}
+#panel-mind .mind-secondary{background:#fff;color:#26366f;border:1px solid #9ca8cf;border-radius:10px;padding:11px 14px;font-weight:bold}
+#panel-mind .mind-question{background:#fff;border:1px solid #e4d7b8;border-radius:14px;padding:15px;margin:13px 0;box-shadow:0 3px 12px #1725540b}
+#panel-mind .mind-qtop{display:flex;justify-content:space-between;gap:8px;color:#7a5a16;font-size:12px;font-weight:bold;margin-bottom:10px}
+#panel-mind .mind-qtext{font-size:16px;font-weight:bold;color:#1f2e63;line-height:1.6;margin-bottom:12px}
+#panel-mind .mind-option{display:flex;align-items:flex-start;gap:9px;border:1px solid #dbe2f0;border-radius:10px;padding:11px;margin:8px 0;background:#fbfcff;font-size:14px;line-height:1.5;cursor:pointer}
+#panel-mind .mind-option:has(input:checked){border-color:#7b61c9;background:#f1edff}
+#panel-mind .mind-option input{width:auto;margin:3px 0 0;accent-color:#5942a6}
+#panel-mind .mind-progress{height:9px;background:#e7e9f2;border-radius:20px;overflow:hidden;margin:10px 0}
+#panel-mind .mind-progress>div{height:100%;width:0;background:linear-gradient(90deg,#d6a83e,#6d55bd);transition:width .2s}
+#panel-mind .mind-timer{font-variant-numeric:tabular-nums;font-weight:bold;color:#9b2c2c;background:#fff1e9;border:1px solid #f0c8ae;border-radius:9px;padding:8px 11px}
+#panel-mind .mind-result-score{font-size:38px;color:#a47a22;font-weight:800;text-align:center;margin:8px}
+#panel-mind .mind-result-sub{text-align:center;color:#526080}
+#panel-mind .mind-result-row{display:flex;justify-content:space-between;gap:8px;padding:9px;border-bottom:1px solid #edf0f6;font-size:14px}
+#panel-mind .mind-result-row:last-child{border-bottom:0}
+#panel-mind .mind-bar{height:8px;background:#edf0f7;border-radius:20px;overflow:hidden;margin-top:5px}
+#panel-mind .mind-bar span{display:block;height:100%;background:linear-gradient(90deg,#d6aa45,#6451b2)}
+#panel-mind .mind-certificate{border:7px double #c49a3c;padding:20px;text-align:center;background:#fffdf4;color:#26366f;margin-top:14px;border-radius:8px}
+#panel-mind .mind-certificate h3{font-size:23px;color:#9a7426;margin:8px 0}
+#panel-mind .mind-certificate .cert-name{font-size:22px;font-weight:bold;color:#18275d;border-bottom:1px solid #c9ae69;display:inline-block;padding:6px 18px;margin:8px}
+#panel-mind .mind-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#panel-mind .mind-hidden{display:none!important}
+@media(min-width:650px){#panel-mind .mind-fields{grid-template-columns:1fr 1fr}#panel-mind .mind-sections{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media print{body.mind-print-cert *{visibility:hidden!important}body.mind-print-cert #mindCertificate,body.mind-print-cert #mindCertificate *{visibility:visible!important}body.mind-print-cert #mindCertificate{position:absolute;left:0;top:0;width:100%;margin:0!important;box-shadow:none!important}body.mind-print-result *{visibility:hidden!important}body.mind-print-result #mindResultSummary,body.mind-print-result #mindResultSummary *{visibility:visible!important}body.mind-print-result #mindResultSummary{position:absolute;left:0;top:0;width:100%;margin:0!important;box-shadow:none!important}}
 </style>
 </head>
 <body>
@@ -112,14 +151,104 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 <button type="button" onclick="stopChatVoice()">⏹️ थांबा</button>
 <button type="button" onclick="speakLastChatAnswer()">🔁 पुन्हा ऐका</button>
 </div></div>
-
 </section>
 
+<!-- Tab 3: पूर्ण कार्यरत स्थानिक बुद्धिमत्ता क्षमता चाचणी -->
 <section class="panel" id="panel-mind">
-<h2>AI Mind Studio</h2><p class="desc">Mind Map, सारांश, Concept Map आणि Study Planner तयार करा.</p>
-<label>सुविधा निवडा</label><select id="mindType"><option>Mind Map</option><option>सारांश निर्मिती</option><option>Concept Map</option><option>Study Planner</option></select>
-<label>विषय / धडा / माहिती</label><textarea id="mindText" placeholder="विषय किंवा धड्याची माहिती लिहा..."></textarea>
-<button type="button" class="action" onclick="makePrompt('mind')">तयार करा</button><div class="output" id="mindOutput"></div>
+<div class="mind-hero">
+<span class="mind-brain">🧠</span>
+<h2>AI MIND STUDIO</h2>
+<p>बुद्धिमत्ता क्षमता चाचणी</p>
+<div class="mind-tag">विचार करा • तर्क लावा • बुद्धिमत्ता तपासा</div>
+</div>
+<div id="mindIntro">
+<div class="mind-card">
+<h3>🌟 चाचणीविषयी माहिती</h3>
+<p class="desc" style="margin-bottom:10px">इयत्ता दहावीच्या विद्यार्थ्यांसाठी विचारशक्ती, तर्कशक्ती आणि समस्या निराकरण कौशल्यांचा सराव.</p>
+<div class="grid">
+<div class="tile"><b>📝 30 प्रश्न</b><small>प्रत्येक प्रश्नाला 1 गुण</small></div>
+<div class="tile"><b>⏱️ 30 मिनिटे</b><small>वेळ संपल्यावर चाचणी आपोआप पूर्ण</small></div>
+<div class="tile"><b>🎯 7 कौशल्ये</b><small>वेगवेगळ्या क्षमतांची तपासणी</small></div>
+</div>
+</div>
+<div class="mind-card">
+<h3>📚 चाचणीतील सात कौशल्य विभाग</h3>
+<div class="mind-sections">
+<div class="mind-skill"><span>🔍</span>तार्किक विचार</div>
+<div class="mind-skill"><span>➗</span>गणितीय क्षमता</div>
+<div class="mind-skill"><span>📖</span>भाषिक क्षमता</div>
+<div class="mind-skill"><span>🔷</span>आकृतिबंध ओळख</div>
+<div class="mind-skill"><span>🧠</span>स्मरणशक्ती</div>
+<div class="mind-skill"><span>👁️</span>निरीक्षणशक्ती</div>
+<div class="mind-skill"><span>💡</span>समस्या निराकरण</div>
+</div>
+</div>
+<div class="mind-card">
+<h3>👨‍🎓 विद्यार्थ्याची माहिती</h3>
+<div class="mind-fields">
+<div><label for="mindStudentName">विद्यार्थ्याचे पूर्ण नाव *</label><input id="mindStudentName" maxlength="80" placeholder="विद्यार्थ्याचे नाव"></div>
+<div><label for="mindSchoolName">शाळेचे नाव *</label><input id="mindSchoolName" maxlength="120" placeholder="शाळेचे पूर्ण नाव"></div>
+<div><label for="mindStudentClass">इयत्ता</label><input id="mindStudentClass" value="दहावी" readonly></div>
+<div><label for="mindTestDate">दिनांक</label><input id="mindTestDate" type="date"></div>
+</div>
+<p class="note">सूचना: सर्व प्रश्न सोडवा. प्रत्येक प्रश्नासाठी एकच योग्य पर्याय निवडा. चाचणी सुरू केल्यानंतर वेळ मोजली जाईल.</p>
+<button type="button" class="mind-primary" onclick="startMindTest()">🚀 चाचणी सुरू करा</button>
+</div>
+<p class="note">ही शैक्षणिक सराव चाचणी आहे. ती प्रमाणित IQ चाचणी किंवा मानसशास्त्रीय निदान नाही.</p>
+</div>
+
+<div id="mindTestArea" class="mind-hidden">
+<div class="mind-card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<strong id="mindQuestionCount">प्रश्न 1 / 30</strong><span class="mind-timer" id="mindTimer">30:00</span>
+</div>
+<div class="mind-progress"><div id="mindProgressFill"></div></div>
+<div id="mindQuestionHost"></div>
+<div class="mind-actions">
+<button type="button" class="mind-secondary" id="mindPrevBtn" onclick="mindMove(-1)">← मागील</button>
+<button type="button" class="mind-secondary" id="mindNextBtn" onclick="mindMove(1)">पुढील →</button>
+<button type="button" class="mind-primary" onclick="submitMindTest(false)">चाचणी पूर्ण करा</button>
+</div>
+<p class="note">तुम्ही निवडलेली उत्तरे या पानावर तात्पुरती जतन होतात. चाचणी पूर्ण केल्यावर निकाल दिसेल.</p>
+</div>
+</div>
+
+<div id="mindResultArea" class="mind-hidden">
+<div class="mind-card" id="mindResultSummary">
+<h3 style="text-align:center">🏆 तुमचा चाचणी निकाल</h3>
+<div class="mind-result-score" id="mindScore">0 / 30</div>
+<div class="mind-result-sub" id="mindPercent">0%</div>
+<p class="mind-result-sub" id="mindStudentResult"></p>
+<div id="mindSectionResults"></div>
+<div class="mind-card" style="background:#f8f7ff">
+<h3>🧑‍🏫 शिक्षकांसाठी निरीक्षण</h3>
+<p id="mindTeacherComment" style="line-height:1.7;margin:0"></p>
+</div>
+<p class="note">हा निकाल या चाचणीतील कामगिरी दर्शवतो. यावरून विद्यार्थ्याचा IQ किंवा वैद्यकीय/मानसशास्त्रीय निष्कर्ष ठरवू नये.</p>
+<div class="mind-actions">
+<button type="button" class="mind-primary" onclick="showMindCertificate()">🏅 प्रमाणपत्र पहा</button>
+<button type="button" class="mind-secondary" onclick="printMindResult()">🖨️ निकाल प्रिंट करा</button>
+<button type="button" class="mind-secondary" onclick="resetMindTest()">पुन्हा चाचणी द्या</button>
+</div>
+</div>
+<div id="mindCertificate" class="mind-certificate mind-hidden">
+<div style="font-size:34px">🏅 🏆 🏅</div>
+<div style="letter-spacing:3px;color:#9a7426;font-weight:bold">AI TICHAKI STUDIO</div>
+<h3>सहभाग व कामगिरी प्रमाणपत्र</h3>
+<p>या प्रमाणपत्राद्वारे प्रमाणित करण्यात येते की</p>
+<div class="cert-name" id="mindCertName"></div>
+<p id="mindCertSchool"></p>
+<p>यांनी इयत्ता दहावीची बुद्धिमत्ता क्षमता सराव चाचणी पूर्ण केली आहे.</p>
+<h3 id="mindCertMarks"></h3>
+<p id="mindCertDate"></p>
+<p style="margin-top:25px;font-weight:bold">निर्मिती – AI Tichaki Studio</p>
+<p style="font-size:12px">Create by कवी काव्यकुंज (मधुकर नाना माळी), सोलापूर</p>
+</div>
+<div class="mind-actions" id="mindCertActions" style="margin-top:10px">
+<button type="button" class="mind-primary" onclick="printMindCertificate()">🖨️ प्रमाणपत्र प्रिंट करा / PDF</button>
+<button type="button" class="mind-secondary" onclick="hideMindCertificate()">प्रमाणपत्र बंद करा</button>
+</div>
+</div>
 </section>
 
 <section class="panel" id="panel-voice">
@@ -372,35 +501,27 @@ function addChatMessage(text, type, withActions) {
   const messages = document.getElementById("chatMessages");
   const bubble = document.createElement("div");
   bubble.className = "chat-msg " + type;
-
   const content = document.createElement("div");
   content.textContent = text;
   bubble.appendChild(content);
-
   if (withActions) {
     const actions = document.createElement("div");
     actions.className = "chat-msg-actions";
-
     const copyButton = document.createElement("button");
     copyButton.type = "button";
     copyButton.textContent = "📋 उत्तर कॉपी करा";
     copyButton.addEventListener("click", () => {
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(() => alert("उत्तर कॉपी झाले!")).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
+      } else { fallbackCopy(text); }
     });
-
     const speakButton = document.createElement("button");
     speakButton.type = "button";
     speakButton.textContent = "🔊 उत्तर ऐका";
     speakButton.addEventListener("click", () => speakChatText(text));
-
     actions.append(copyButton, speakButton);
     bubble.appendChild(actions);
   }
-
   messages.appendChild(bubble);
   messages.scrollTop = messages.scrollHeight;
   return bubble;
@@ -438,14 +559,8 @@ async function sendChatMessage() {
   const button = document.getElementById("chatSendBtn");
   const status = document.getElementById("chatStatus");
   const question = questionBox.value.trim();
-
-  if (!question) {
-    alert("कृपया तुमचा प्रश्न लिहा.");
-    questionBox.focus();
-    return;
-  }
+  if (!question) { alert("कृपया तुमचा प्रश्न लिहा."); questionBox.focus(); return; }
   if (button.disabled) return;
-
   const grade = document.getElementById("chatClass").value;
   const subject = document.getElementById("chatSubject").value;
   addChatMessage(question, "user-msg", false);
@@ -454,36 +569,17 @@ async function sendChatMessage() {
   button.textContent = "⏳ उत्तर तयार होत आहे...";
   status.textContent = "AI शिक्षक उत्तर तयार करत आहेत...";
   const loading = addChatMessage("🤖 कृपया थोडा वेळ थांबा...", "ai-msg", false);
-
   try {
     const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        question,
-        grade,
-        subject,
-        language: "प्रश्नाच्या भाषेनुसार",
-        history: chatHistory
-      })
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, grade, subject, language: "प्रश्नाच्या भाषेनुसार", history: chatHistory })
     });
-
     let data = {};
-    try {
-      data = await response.json();
-    } catch (parseError) {
-      throw new Error("सर्व्हरकडून योग्य उत्तर मिळाले नाही.");
-    }
-    if (!response.ok || !data.answer) {
-      throw new Error(data.error || "AI उत्तर मिळाले नाही. Cloudflare API आणि Binding तपासा.");
-    }
-
+    try { data = await response.json(); } catch (parseError) { throw new Error("सर्व्हरकडून योग्य उत्तर मिळाले नाही."); }
+    if (!response.ok || !data.answer) throw new Error(data.error || "AI उत्तर मिळाले नाही. Cloudflare API आणि Binding तपासा.");
     loading.remove();
     lastChatAnswer = String(data.answer);
-    chatHistory.push(
-      { role: "user", content: question },
-      { role: "assistant", content: lastChatAnswer }
-    );
+    chatHistory.push({ role: "user", content: question }, { role: "assistant", content: lastChatAnswer });
     chatHistory = chatHistory.slice(-10);
     addChatMessage(lastChatAnswer, "ai-msg", true);
     status.textContent = "उत्तर मिळाले. पुढचा प्रश्न विचारू शकता.";
@@ -495,6 +591,176 @@ async function sendChatMessage() {
     button.textContent = "📩 प्रश्न पाठवा";
     questionBox.focus();
   }
+}
+
+/* AI Mind Studio चाचणी: 30 प्रश्न, सात विभाग, स्थानिक गुणांकन */
+const mindQuestions = [
+ {s:"तार्किक विचार",q:"2, 4, 8, 16, __ या क्रमातील पुढील संख्या कोणती?",o:["18","24","32","36"],a:2},
+ {s:"तार्किक विचार",q:"सर्व गुलाब फुले आहेत. काही फुले लाल आहेत. यावरून निश्चितपणे काय म्हणता येईल?",o:["सर्व गुलाब लाल आहेत","काही गुलाब लाल आहेत","गुलाब फुलांचा प्रकार आहे","एकही फूल लाल नाही"],a:2},
+ {s:"तार्किक विचार",q:"आज सोमवार असेल, तर 10 दिवसांनंतर कोणता वार असेल?",o:["बुधवार","गुरुवार","शुक्रवार","शनिवार"],a:1},
+ {s:"तार्किक विचार",q:"राम हा श्यामपेक्षा उंच आहे. श्याम हा मोहनपेक्षा उंच आहे. सर्वांत ठेंगणा कोण?",o:["राम","श्याम","मोहन","निश्चित सांगता येत नाही"],a:2},
+ {s:"तार्किक विचार",q:"एका रांगेत सीमा डावीकडून 7 वी आणि उजवीकडून 9 वी आहे. रांगेत एकूण किती विद्यार्थी?",o:["14","15","16","17"],a:1},
+ {s:"गणितीय क्षमता",q:"240 च्या 25% किती?",o:["40","50","60","80"],a:2},
+ {s:"गणितीय क्षमता",q:"एका वस्तूची किंमत ₹800 आहे. 10% सूट दिल्यास विक्री किंमत किती?",o:["₹700","₹710","₹720","₹740"],a:2},
+ {s:"गणितीय क्षमता",q:"3/4 + 1/8 = किती?",o:["4/12","5/8","7/8","1"],a:2},
+ {s:"गणितीय क्षमता",q:"एका आयताची लांबी 12 सेमी व रुंदी 5 सेमी आहे. परिमिती किती?",o:["17 सेमी","30 सेमी","34 सेमी","60 सेमी"],a:2},
+ {s:"गणितीय क्षमता",q:"5 कामगार एखादे काम 6 दिवसांत करतात. समान गतीने 10 कामगार ते काम किती दिवसांत करतील?",o:["2 दिवस","3 दिवस","5 दिवस","12 दिवस"],a:1},
+ {s:"भाषिक क्षमता",q:"‘आनंद’ या शब्दाचा समानार्थी शब्द कोणता?",o:["दुःख","हर्ष","राग","भीती"],a:1},
+ {s:"भाषिक क्षमता",q:"‘प्राचीन’ या शब्दाचा विरुद्धार्थी शब्द कोणता?",o:["जुना","पुरातन","अर्वाचीन","ऐतिहासिक"],a:2},
+ {s:"भाषिक क्षमता",q:"‘डोळ्यात तेल घालून पाहणे’ या वाक्प्रचाराचा अर्थ काय?",o:["झोपणे","अतिशय काळजीपूर्वक लक्ष ठेवणे","रडणे","रागावणे"],a:1},
+ {s:"भाषिक क्षमता",q:"खालीलपैकी शुद्ध शब्द कोणता?",o:["औद्योगिक","औध्योगिक","औद्योगीक","औधोगिक"],a:0},
+ {s:"भाषिक क्षमता",q:"‘पुस्तक’ या शब्दाचे अनेकवचन कोणते?",o:["पुस्तके","पुस्तकाचा","पुस्तकी","पुस्तकाने"],a:0},
+ {s:"आकृतिबंध ओळख",q:"वर्तुळ, त्रिकोण, वर्तुळ, त्रिकोण, __ पुढे काय येईल?",o:["चौरस","वर्तुळ","त्रिकोण","आयत"],a:1},
+ {s:"आकृतिबंध ओळख",q:"A, C, E, G, __ या अक्षरमालेतील पुढील अक्षर कोणते?",o:["H","I","J","K"],a:1},
+ {s:"आकृतिबंध ओळख",q:"1, 4, 9, 16, __ या क्रमातील पुढील संख्या कोणती?",o:["20","24","25","36"],a:2},
+ {s:"आकृतिबंध ओळख",q:"▲ ■ ▲ ■ ▲ __ या क्रमात रिकाम्या जागी काय येईल?",o:["▲","■","●","◆"],a:1},
+ {s:"आकृतिबंध ओळख",q:"खालीलपैकी इतरांपेक्षा वेगळा घटक कोणता?",o:["सोमवार","बुधवार","जानेवारी","शुक्रवार"],a:2},
+ {s:"स्मरणशक्ती",q:"खालील शब्द मनात लक्षात ठेवा: आंबा, नदी, पुस्तक, चंद्र. यांपैकी फळ कोणते?",o:["नदी","पुस्तक","आंबा","चंद्र"],a:2},
+ {s:"स्मरणशक्ती",q:"संख्या क्रम लक्षात घ्या: 7 – 2 – 9 – 4 – 1. या क्रमातील तिसरी संख्या कोणती?",o:["2","4","7","9"],a:3},
+ {s:"स्मरणशक्ती",q:"‘कमळ, गुलाब, जाई, मोगरा’ या शब्दसमूहात एकूण किती फुलांची नावे आहेत?",o:["2","3","4","5"],a:2},
+ {s:"स्मरणशक्ती",q:"एका विद्यार्थ्याने सोमवारला विज्ञान, मंगळवारी गणित आणि बुधवारी इतिहास शिकला. गणित कोणत्या दिवशी शिकला?",o:["सोमवार","मंगळवार","बुधवार","गुरुवार"],a:1},
+ {s:"निरीक्षणशक्ती",q:"खालीलपैकी कोणत्या शब्दात ‘ळ’ हे अक्षर आहे?",o:["कमळ","कमल","कमान","कपाळ"],a:0},
+ {s:"निरीक्षणशक्ती",q:"खालील संख्यांमध्ये 5 हा अंक किती वेळा आला आहे? 1525, 3051, 5542",o:["3","4","5","6"],a:2},
+ {s:"निरीक्षणशक्ती",q:"‘EDUCATION’ या इंग्रजी शब्दात किती अक्षरे आहेत?",o:["7","8","9","10"],a:2},
+ {s:"समस्या निराकरण",q:"वीज गेल्यावर अंधारात सुरक्षितपणे प्रकाश मिळवण्यासाठी सर्वांत योग्य उपाय कोणता?",o:["धावत बाहेर जाणे","टॉर्च वापरणे","आग लावणे","ओल्या हाताने स्विच तपासणे"],a:1},
+ {s:"समस्या निराकरण",q:"पाच विद्यार्थ्यांना 20 वही समान वाटायच्या आहेत. प्रत्येकाला किती वह्या मिळतील?",o:["2","3","4","5"],a:2},
+ {s:"समस्या निराकरण",q:"परीक्षेच्या आदल्या दिवशी अभ्यास खूप बाकी आहे. योग्य नियोजन कोणते?",o:["सर्व विषय सोडून देणे","रात्रभर न झोपणे","महत्त्वाचे घटक वेळापत्रक करून विश्रांतीसह अभ्यासणे","फक्त मित्रांची उत्तरे पाठ करणे"],a:2}
+];
+const mindSkills = ["तार्किक विचार","गणितीय क्षमता","भाषिक क्षमता","आकृतिबंध ओळख","स्मरणशक्ती","निरीक्षणशक्ती","समस्या निराकरण"];
+let mindAnswers = new Array(mindQuestions.length).fill(null);
+let mindCurrent = 0;
+let mindSeconds = 1800;
+let mindInterval = null;
+let mindFinished = false;
+let mindFinalData = null;
+
+function setMindDateDefault(){
+ const dateInput=document.getElementById("mindTestDate");
+ if(dateInput && !dateInput.value){const now=new Date();dateInput.value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");}
+}
+setMindDateDefault();
+
+function startMindTest(){
+ const student=document.getElementById("mindStudentName").value.trim();
+ const school=document.getElementById("mindSchoolName").value.trim();
+ if(!student || !school){alert("कृपया विद्यार्थ्याचे नाव आणि शाळेचे नाव भरा.");return;}
+ if(!confirm("चाचणी सुरू करायची आहे का? सुरू केल्यावर 30 मिनिटांचा वेळ सुरू होईल."))return;
+ mindAnswers=new Array(mindQuestions.length).fill(null);mindCurrent=0;mindSeconds=1800;mindFinished=false;mindFinalData=null;
+ document.getElementById("mindIntro").classList.add("mind-hidden");
+ document.getElementById("mindResultArea").classList.add("mind-hidden");
+ document.getElementById("mindTestArea").classList.remove("mind-hidden");
+ document.getElementById("mindCertificate").classList.add("mind-hidden");
+ document.getElementById("mindCertActions").style.display="none";
+ renderMindQuestion();updateMindTimer();
+ clearInterval(mindInterval);mindInterval=setInterval(()=>{mindSeconds--;updateMindTimer();if(mindSeconds<=0)submitMindTest(true);},1000);
+}
+
+function updateMindTimer(){
+ const m=Math.floor(mindSeconds/60),s=mindSeconds%60;
+ const timer=document.getElementById("mindTimer");
+ if(timer){timer.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");timer.style.background=mindSeconds<=300?"#fee2e2":"#fff1e9";}
+}
+
+function renderMindQuestion(){
+ const q=mindQuestions[mindCurrent];
+ document.getElementById("mindQuestionCount").textContent=`प्रश्न ${mindCurrent+1} / ${mindQuestions.length}`;
+ document.getElementById("mindProgressFill").style.width=((mindCurrent+1)/mindQuestions.length*100)+"%";
+ const host=document.getElementById("mindQuestionHost");host.innerHTML="";
+ const card=document.createElement("div");card.className="mind-question";
+ const top=document.createElement("div");top.className="mind-qtop";
+ const section=document.createElement("span");section.textContent=q.s;
+ const mark=document.createElement("span");mark.textContent="1 गुण";top.append(section,mark);
+ const question=document.createElement("div");question.className="mind-qtext";question.textContent=q.q;
+ card.append(top,question);
+ q.o.forEach((option,index)=>{
+  const label=document.createElement("label");label.className="mind-option";
+  const radio=document.createElement("input");radio.type="radio";radio.name="mindAnswer";radio.value=String(index);radio.checked=mindAnswers[mindCurrent]===index;
+  radio.addEventListener("change",()=>{mindAnswers[mindCurrent]=index;updateMindAnsweredCount();});
+  const text=document.createElement("span");text.textContent=String.fromCharCode(65+index)+". "+option;
+  label.append(radio,text);card.appendChild(label);
+ });
+ host.appendChild(card);
+ document.getElementById("mindPrevBtn").disabled=mindCurrent===0;
+ document.getElementById("mindNextBtn").textContent=mindCurrent===mindQuestions.length-1?"शेवटचा प्रश्न":"पुढील →";
+}
+function updateMindAnsweredCount(){
+ const count=mindAnswers.filter(x=>x!==null).length;
+ const status=document.getElementById("mindQuestionCount");
+ status.textContent=`प्रश्न ${mindCurrent+1} / ${mindQuestions.length} • सोडवले ${count}/30`;
+}
+function mindMove(direction){
+ const next=mindCurrent+direction;
+ if(next<0||next>=mindQuestions.length)return;
+ mindCurrent=next;renderMindQuestion();
+}
+
+function submitMindTest(autoSubmit){
+ if(mindFinished)return;
+ const unanswered=mindAnswers.filter(x=>x===null).length;
+ if(!autoSubmit && !confirm(unanswered?`${unanswered} प्रश्न अनुत्तरित आहेत. तरी चाचणी पूर्ण करायची का?` : "चाचणी पूर्ण करून निकाल पाहायचा का?"))return;
+ mindFinished=true;clearInterval(mindInterval);
+ let total=0;const breakdown={};mindSkills.forEach(s=>breakdown[s]={correct:0,total:0});
+ mindQuestions.forEach((q,i)=>{breakdown[q.s].total++;if(mindAnswers[i]===q.a){total++;breakdown[q.s].correct++;}});
+ const percent=Math.round(total/mindQuestions.length*100);
+ mindFinalData={total,percent,breakdown,unanswered,elapsed:1800-mindSeconds};
+ document.getElementById("mindTestArea").classList.add("mind-hidden");
+ document.getElementById("mindResultArea").classList.remove("mind-hidden");
+ document.getElementById("mindScore").textContent=`${total} / 30 गुण`;
+ document.getElementById("mindPercent").textContent=`एकूण टक्केवारी: ${percent}%`;
+ document.getElementById("mindStudentResult").textContent=`विद्यार्थी: ${document.getElementById("mindStudentName").value.trim()} | शाळा: ${document.getElementById("mindSchoolName").value.trim()}`;
+ const result=document.getElementById("mindSectionResults");result.innerHTML="";
+ mindSkills.forEach(skill=>{
+  const d=breakdown[skill],p=d.total?Math.round(d.correct/d.total*100):0;
+  const row=document.createElement("div");row.className="mind-result-row";
+  const left=document.createElement("div");left.style.flex="1";
+  const label=document.createElement("strong");label.textContent=skill;
+  const bar=document.createElement("div");bar.className="mind-bar";const fill=document.createElement("span");fill.style.width=p+"%";bar.appendChild(fill);
+  left.append(label,bar);
+  const score=document.createElement("strong");score.textContent=`${d.correct}/${d.total}`;
+  row.append(left,score);result.appendChild(row);
+ });
+ let comment="";
+ if(percent>=85)comment="उत्कृष्ट कामगिरी! विद्यार्थ्याने या सराव चाचणीत विविध कौशल्यांमध्ये चांगली समज आणि विचारक्षमता दाखवली. नियमित वाचन, गणिती कोडी आणि समस्या निराकरणाचा सराव सुरू ठेवावा.";
+ else if(percent>=65)comment="चांगली कामगिरी! मूलभूत संकल्पना समजल्या आहेत. ज्या विभागात गुण कमी आहेत त्या विभागाचा अधिक सराव केल्यास प्रगती होईल.";
+ else if(percent>=40)comment="समाधानकारक सुरुवात. प्रश्न समजून घेणे, नियमित सराव आणि शिक्षकांच्या मार्गदर्शनाने कौशल्ये अधिक विकसित करता येतील.";
+ else comment="अधिक सरावाची संधी आहे. घाई न करता प्रश्न वाचणे, मूलभूत गणित, शब्दसंग्रह आणि तर्कशक्तीचे छोटे उपक्रम नियमित करावेत.";
+ document.getElementById("mindTeacherComment").textContent=comment+(unanswered?` ${unanswered} प्रश्न अनुत्तरित राहिले.`:"");
+ document.getElementById("mindCertName").textContent=document.getElementById("mindStudentName").value.trim();
+ document.getElementById("mindCertSchool").textContent="शाळा: "+document.getElementById("mindSchoolName").value.trim();
+ document.getElementById("mindCertMarks").textContent=`प्राप्त गुण: ${total} / 30 (${percent}%)`;
+ const dateVal=document.getElementById("mindTestDate").value;
+ document.getElementById("mindCertDate").textContent="दिनांक: "+(dateVal?new Date(dateVal+"T00:00:00").toLocaleDateString("mr-IN"):new Date().toLocaleDateString("mr-IN"));
+ if(autoSubmit)alert("वेळ संपली. चाचणी आपोआप पूर्ण करण्यात आली आहे.");
+}
+function showMindCertificate(){
+ document.getElementById("mindCertificate").classList.remove("mind-hidden");
+ document.getElementById("mindCertActions").style.display="flex";
+ document.getElementById("mindCertificate").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function hideMindCertificate(){
+ document.getElementById("mindCertificate").classList.add("mind-hidden");
+ document.getElementById("mindCertActions").style.display="none";
+}
+function printMindCertificate(){
+ document.getElementById("mindCertificate").classList.remove("mind-hidden");
+ document.body.classList.remove("mind-print-result");
+ document.body.classList.add("mind-print-cert");
+ window.print();
+}
+function printMindResult(){
+ document.body.classList.remove("mind-print-cert");
+ document.body.classList.add("mind-print-result");
+ window.print();
+}
+window.addEventListener("afterprint",()=>document.body.classList.remove("mind-print-cert","mind-print-result"));
+function resetMindTest(){
+ clearInterval(mindInterval);mindFinished=false;mindFinalData=null;
+ document.getElementById("mindResultArea").classList.add("mind-hidden");
+ document.getElementById("mindTestArea").classList.add("mind-hidden");
+ document.getElementById("mindIntro").classList.remove("mind-hidden");
+ document.getElementById("mindCertificate").classList.add("mind-hidden");
+ document.getElementById("mindCertActions").style.display="none";
+ setMindDateDefault();
 }
 </script>
 </body>
