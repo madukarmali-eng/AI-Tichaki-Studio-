@@ -92,6 +92,40 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 #panel-mind .mind-hidden{display:none!important}
 @media(min-width:650px){#panel-mind .mind-fields{grid-template-columns:1fr 1fr}#panel-mind .mind-sections{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media print{body.mind-print-cert *{visibility:hidden!important}body.mind-print-cert #mindCertificate,body.mind-print-cert #mindCertificate *{visibility:visible!important}body.mind-print-cert #mindCertificate{position:absolute;left:0;top:0;width:100%;margin:0!important;box-shadow:none!important}body.mind-print-result *{visibility:hidden!important}body.mind-print-result #mindResultSummary,body.mind-print-result #mindResultSummary *{visibility:visible!important}body.mind-print-result #mindResultSummary{position:absolute;left:0;top:0;width:100%;margin:0!important;box-shadow:none!important}}
+
+/* AI Quiz Maker – Tab 5 */
+#panel-quiz{background:linear-gradient(160deg,#f7fbff,#fff8f0)}
+#panel-quiz .quiz-hero{padding:22px 15px;text-align:center;color:#fff;border-radius:17px;background:radial-gradient(circle at 15% 15%,#ffffff45 0 2px,transparent 3px),linear-gradient(125deg,#14245f,#354bc0 58%,#8a4bd6);box-shadow:0 8px 22px #14245f2b}
+#panel-quiz .quiz-icon{font-size:38px}
+#panel-quiz .quiz-hero h2{color:#ffe7a8;font-size:24px;letter-spacing:1px;margin:5px 0}
+#panel-quiz .quiz-hero p{color:#fff;margin:5px 0 8px;font-size:14px}
+#panel-quiz .quiz-hero span{font-size:10px;letter-spacing:2px;color:#ffe7a8;font-weight:bold}
+#panel-quiz .quiz-card{background:#fff;border:1px solid #dbe4f4;border-radius:15px;padding:15px;margin-top:14px;box-shadow:0 4px 14px #14245f0c}
+#panel-quiz .quiz-card h3{margin:0 0 10px;color:#1e3a8a;font-size:17px}
+#panel-quiz .quiz-student-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#panel-quiz .quiz-generate-btn{background:linear-gradient(110deg,#1d3b91,#6945d8);color:#fff;border:0;width:100%;padding:14px}
+#panel-quiz .quiz-status{font-size:13px;color:#475569;margin-top:10px;padding:10px;border-radius:9px;background:#f1f5f9;white-space:pre-wrap}
+#panel-quiz .quiz-exam-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#panel-quiz .quiz-meta{font-size:12px;color:#64748b}
+#panel-quiz .quiz-timer{background:#fff1db;color:#9a4b00;border:1px solid #f6c879;padding:8px 11px;border-radius:10px;font-weight:bold;white-space:nowrap}
+#panel-quiz .quiz-progress{height:8px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:13px 0}
+#panel-quiz .quiz-progress div{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#8b5cf6);transition:width .2s}
+#panel-quiz .quiz-question{border:1px solid #e2e8f0;border-radius:12px;padding:13px;margin:12px 0;background:#fbfdff}
+#panel-quiz .quiz-question-title{font-weight:bold;color:#1e293b;line-height:1.6;margin-bottom:9px}
+#panel-quiz .quiz-option{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border:1px solid #e2e8f0;border-radius:9px;margin:7px 0;background:#fff;font-weight:normal;line-height:1.5}
+#panel-quiz .quiz-option input{width:auto;margin:4px 0 0;accent-color:#354bc0}
+#panel-quiz .quiz-option.selected{background:#eef2ff;border-color:#818cf8}
+#panel-quiz .quiz-exam-actions{display:flex;flex-wrap:wrap;gap:8px}
+#panel-quiz .quiz-exam-actions button{flex:1}
+#panel-quiz .quiz-score{font-size:34px;font-weight:800;color:#1e3a8a;text-align:center;margin:8px}
+#panel-quiz .quiz-result-sub{text-align:center;color:#64748b;font-size:13px}
+#panel-quiz .quiz-review-item{padding:11px;border-radius:10px;margin:9px 0;border:1px solid #e2e8f0;line-height:1.6}
+#panel-quiz .quiz-correct{background:#f0fdf4;border-color:#86efac}
+#panel-quiz .quiz-wrong{background:#fff7ed;border-color:#fdba74}
+#panel-quiz .quiz-result-actions{display:flex;flex-wrap:wrap;gap:8px}
+#panel-quiz .quiz-result-actions button{flex:1}
+@media(max-width:520px){#panel-quiz .quiz-student-grid{grid-template-columns:1fr}#panel-quiz .quiz-exam-head{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -260,13 +294,43 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 </section>
 
 <section class="panel" id="panel-quiz">
-<h2>AI Quiz Maker</h2><p class="desc">MCQ, प्रश्नपत्रिका, उत्तरसूची आणि सराव चाचणी तयार करा.</p>
-<label>इयत्ता</label><select id="quizClass"><option>इयत्ता चौथी</option><option>इयत्ता पहिली</option><option>इयत्ता दुसरी</option><option>इयत्ता तिसरी</option><option>इयत्ता पाचवी</option><option>इयत्ता सहावी</option><option>इयत्ता सातवी</option><option>इयत्ता आठवी</option></select>
-<label>विषय</label><input id="quizSubject" placeholder="उदा. गणित, मराठी, परिसर अभ्यास">
-<label>प्रश्नांची संख्या</label><select id="quizCount"><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option></select>
-<label>कठीणता स्तर</label><select id="quizLevel"><option>सोपे</option><option>मध्यम</option><option>अवघड</option><option>मिश्र</option></select>
-<label>घटक / धडा</label><textarea id="quizTopic" placeholder="धड्याचे नाव किंवा घटक लिहा..."></textarea>
-<button type="button" class="action" onclick="makePrompt('quiz')">प्रश्नपत्रिकेसाठी Prompt तयार करा</button><div class="output" id="quizOutput"></div>
+<div class="quiz-hero">
+  <div class="quiz-icon">📝</div>
+  <h2>AI QUIZ MAKER</h2>
+  <p>प्रश्न तयार करा • सराव परीक्षा द्या • निकाल त्वरित मिळवा</p>
+  <span>SMART LEARNING • SMART ASSESSMENT</span>
+</div>
+<div class="quiz-card">
+  <h3>⚙️ प्रश्नपत्रिका तयार करा</h3>
+  <div class="grid">
+    <div><label for="quizClass">इयत्ता</label><select id="quizClass"><option>इयत्ता चौथी</option><option>इयत्ता पहिली</option><option>इयत्ता दुसरी</option><option>इयत्ता तिसरी</option><option>इयत्ता पाचवी</option><option>इयत्ता सहावी</option><option>इयत्ता सातवी</option><option>इयत्ता आठवी</option><option>इयत्ता नववी</option><option>इयत्ता दहावी</option></select></div>
+    <div><label for="quizSubject">विषय</label><input id="quizSubject" placeholder="उदा. गणित, मराठी, विज्ञान"></div>
+    <div><label for="quizCount">प्रश्नांची संख्या</label><select id="quizCount"><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option></select></div>
+    <div><label for="quizLevel">कठीणता स्तर</label><select id="quizLevel"><option>सोपे</option><option>मध्यम</option><option>अवघड</option><option>मिश्र</option></select></div>
+  </div>
+  <label for="quizTopic">घटक / धडा / उपघटक</label>
+  <textarea id="quizTopic" placeholder="उदा. अपूर्णांक, पाण्याचे चक्र, नामाचे प्रकार..."></textarea>
+  <div class="quiz-student-grid">
+    <div><label for="quizStudentName">विद्यार्थ्याचे नाव (ऐच्छिक)</label><input id="quizStudentName" placeholder="विद्यार्थ्याचे पूर्ण नाव"></div>
+    <div><label for="quizSchoolName">शाळेचे नाव (ऐच्छिक)</label><input id="quizSchoolName" placeholder="शाळेचे नाव"></div>
+  </div>
+  <button type="button" class="action quiz-generate-btn" id="quizGenerateBtn" onclick="generateAIQuiz()">✨ AI कडून प्रश्नपत्रिका तयार करा</button>
+  <p class="note">AI प्रश्नपत्रिका तयार करण्यासाठी इंटरनेट आणि तुमची /api/chat सेवा सुरू असणे आवश्यक आहे. प्रत्येक प्रश्नाला 1 गुण.</p>
+  <div id="quizStatus" class="quiz-status" aria-live="polite">विषय व घटक भरून प्रश्नपत्रिका तयार करा.</div>
+</div>
+<div id="quizExamArea" class="quiz-card" style="display:none">
+  <div class="quiz-exam-head">
+    <div><h3 id="quizExamTitle">सराव परीक्षा</h3><div id="quizExamMeta" class="quiz-meta"></div></div>
+    <div class="quiz-timer" id="quizTimer">⏱️ 30:00</div>
+  </div>
+  <div class="quiz-progress"><div id="quizProgressBar"></div></div>
+  <div id="quizQuestions"></div>
+  <div class="quiz-exam-actions">
+    <button type="button" class="action" id="quizSubmitBtn" onclick="submitAIQuiz()">उत्तरपत्रिका जमा करा</button>
+    <button type="button" class="secondary" onclick="resetAIQuiz()">पुन्हा परीक्षा द्या</button>
+  </div>
+</div>
+<div id="quizResultArea" class="quiz-card" style="display:none"></div>
 </section>
 
 <section class="panel" id="panel-teacherwriting">
@@ -358,8 +422,7 @@ function makePrompt(kind) {
     prompt = `खालील माहितीवर ${val("mindType")} तयार कर. भाषा सोपी व स्पष्ट ठेव. आवश्यक असल्यास शीर्षके, मुद्दे, बाण/क्रम आणि उदाहरणे वापर. माहिती: ${val("mindText")}`;
     showOutput("mindOutput", prompt);
   } else if (kind === "quiz") {
-    prompt = `${val("quizClass")} साठी विषय ${val("quizSubject")}, घटक ${val("quizTopic")} यावर ${val("quizCount")} प्रश्नांची ${val("quizLevel")} स्तराची प्रश्नपत्रिका तयार कर. बहुपर्यायी प्रश्न, चार पर्याय, योग्य उत्तरसूची आणि गुणांकन द्या.`;
-    showOutput("quizOutput", prompt);
+    prompt = `${val("quizClass")} साठी विषय ${val("quizSubject")}, घटक ${val("quizTopic")} यावर ${val("quizCount")} प्रश्नांची ${val("quizLevel")} स्तराची प्रश्नपत्रिका तयार कर.`;
   } else if (kind === "tw") {
     prompt = `${val("twType")} तयार करा. इयत्ता/विषय: ${val("twClass")}. सूचना/विषय: ${val("twText")}. दर्जेदार, शुद्ध आणि वापरण्यास तयार मराठी मजकूर द्या.`;
     showOutput("twOutput", prompt);
@@ -762,6 +825,206 @@ function resetMindTest(){
  document.getElementById("mindCertActions").style.display="none";
  setMindDateDefault();
 }
+
+/* AI Quiz Maker – Tab 5: प्रश्ननिर्मिती, सराव परीक्षा व निकाल */
+let aiQuizQuestions = [];
+let aiQuizTimer = null;
+let aiQuizSeconds = 0;
+let aiQuizSubmitted = false;
+
+function quizSafeText(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g, function(ch) {
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
+  });
+}
+
+function parseAIQuizAnswer(raw) {
+  let text = String(raw || "").trim();
+  text = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  try { return JSON.parse(text); } catch (e) {}
+  const first = text.indexOf("{");
+  const last = text.lastIndexOf("}");
+  if (first >= 0 && last > first) {
+    try { return JSON.parse(text.slice(first, last + 1)); } catch (e) {}
+  }
+  throw new Error("AI कडून प्रश्नांचा योग्य डेटा मिळाला नाही. पुन्हा प्रयत्न करा.");
+}
+
+async function generateAIQuiz() {
+  const subject = document.getElementById("quizSubject").value.trim();
+  const topic = document.getElementById("quizTopic").value.trim();
+  const count = Number(document.getElementById("quizCount").value);
+  const grade = document.getElementById("quizClass").value;
+  const level = document.getElementById("quizLevel").value;
+  const btn = document.getElementById("quizGenerateBtn");
+  const status = document.getElementById("quizStatus");
+  if (!subject || !topic) {
+    alert("कृपया विषय आणि घटक / धडा लिहा.");
+    return;
+  }
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = "⏳ प्रश्न तयार होत आहेत...";
+  status.textContent = "AI प्रश्नपत्रिका तयार करत आहे. कृपया थांबा...";
+  document.getElementById("quizExamArea").style.display = "none";
+  document.getElementById("quizResultArea").style.display = "none";
+
+  const prompt = `तू अनुभवी भारतीय शालेय प्रश्नपत्रिका निर्माते आहात. ${grade} साठी ${subject} विषयातील "${topic}" या घटकावर ${count} दर्जेदार बहुपर्यायी प्रश्न तयार कर. कठीणता स्तर: ${level}. प्रत्येक प्रश्नाला 4 स्पष्ट पर्याय असावेत. एकच योग्य उत्तर असावे. प्रश्न विद्यार्थ्यांच्या वयोगटाला अनुरूप, पुनरावृत्ती नसलेले आणि तथ्यदृष्ट्या अचूक असावेत. उत्तर मराठीत द्या (विषय इंग्रजी असल्यास आवश्यक तेथे इंग्रजी शब्द वापरा). फक्त वैध JSON द्या; Markdown किंवा अतिरिक्त मजकूर नको. JSON रचना अशीच ठेवा: {"title":"प्रश्नपत्रिकेचे शीर्षक","questions":[{"question":"प्रश्न","options":["पर्याय अ","पर्याय ब","पर्याय क","पर्याय ड"],"answer":0,"explanation":"योग्य उत्तराचे थोडक्यात स्पष्टीकरण"}]}. answer हा 0 ते 3 मधील योग्य पर्यायाचा क्रमांक असावा. नेमके ${count} प्रश्न द्या.`;
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        question: prompt,
+        grade: grade,
+        subject: subject,
+        language: "मराठी",
+        history: []
+      })
+    });
+    let data = {};
+    try { data = await response.json(); }
+    catch (e) { throw new Error("सर्व्हरकडून योग्य उत्तर मिळाले नाही."); }
+    if (!response.ok || !data.answer) {
+      throw new Error(data.error || "प्रश्न तयार झाले नाहीत. /api/chat सेवा तपासा.");
+    }
+    const parsed = parseAIQuizAnswer(data.answer);
+    if (!parsed.questions || !Array.isArray(parsed.questions) || parsed.questions.length < 1) {
+      throw new Error("AI उत्तरात प्रश्नांची यादी उपलब्ध नाही. पुन्हा प्रयत्न करा.");
+    }
+    aiQuizQuestions = parsed.questions.slice(0, count).map(function(q) {
+      if (!q || !q.question || !Array.isArray(q.options) || q.options.length !== 4) return null;
+      const answer = Number(q.answer);
+      if (!Number.isInteger(answer) || answer < 0 || answer > 3) return null;
+      return {
+        question: String(q.question),
+        options: q.options.map(String),
+        answer: answer,
+        explanation: String(q.explanation || "")
+      };
+    }).filter(Boolean);
+    if (!aiQuizQuestions.length) throw new Error("प्रश्नांचा फॉरमॅट योग्य नाही. पुन्हा प्रयत्न करा.");
+    status.textContent = aiQuizQuestions.length + " प्रश्न तयार झाले. आता सराव परीक्षा सुरू करू शकता.";
+    renderAIQuiz(parsed.title || (subject + " – " + topic));
+  } catch (error) {
+    status.textContent = "त्रुटी: " + (error.message || "प्रश्न तयार झाले नाहीत.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "✨ AI कडून प्रश्नपत्रिका तयार करा";
+  }
+}
+
+function renderAIQuiz(title) {
+  aiQuizSubmitted = false;
+  clearInterval(aiQuizTimer);
+  const name = document.getElementById("quizStudentName").value.trim();
+  const school = document.getElementById("quizSchoolName").value.trim();
+  const area = document.getElementById("quizExamArea");
+  document.getElementById("quizExamTitle").textContent = title;
+  document.getElementById("quizExamMeta").textContent =
+    (name ? "विद्यार्थी: " + name + " • " : "") +
+    (school ? "शाळा: " + school + " • " : "") +
+    aiQuizQuestions.length + " प्रश्न • प्रत्येक प्रश्न 1 गुण";
+  const holder = document.getElementById("quizQuestions");
+  holder.innerHTML = "";
+  aiQuizQuestions.forEach(function(q, index) {
+    const card = document.createElement("div");
+    card.className = "quiz-question";
+    let optionsHtml = "";
+    q.options.forEach(function(option, optionIndex) {
+      optionsHtml += '<label class="quiz-option"><input type="radio" name="aiQuizQ' + index + '" value="' + optionIndex + '" onchange="updateQuizProgress()"> <span>' +
+        String.fromCharCode(65 + optionIndex) + ". " + quizSafeText(option) + '</span></label>';
+    });
+    card.innerHTML = '<div class="quiz-question-title">' + (index + 1) + ". " + quizSafeText(q.question) + '</div>' + optionsHtml;
+    holder.appendChild(card);
+  });
+  document.getElementById("quizSubmitBtn").disabled = false;
+  document.getElementById("quizResultArea").style.display = "none";
+  area.style.display = "block";
+  aiQuizSeconds = aiQuizQuestions.length * 60;
+  updateQuizTimer();
+  aiQuizTimer = setInterval(function() {
+    aiQuizSeconds--;
+    updateQuizTimer();
+    if (aiQuizSeconds <= 0) {
+      clearInterval(aiQuizTimer);
+      submitAIQuiz(true);
+    }
+  }, 1000);
+  updateQuizProgress();
+  area.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function updateQuizTimer() {
+  const mins = Math.floor(Math.max(0, aiQuizSeconds) / 60);
+  const secs = Math.max(0, aiQuizSeconds) % 60;
+  document.getElementById("quizTimer").textContent =
+    "⏱️ " + String(mins).padStart(2,"0") + ":" + String(secs).padStart(2,"0");
+}
+
+function updateQuizProgress() {
+  if (!aiQuizQuestions.length) return;
+  let answered = 0;
+  aiQuizQuestions.forEach(function(q, index) {
+    if (document.querySelector('input[name="aiQuizQ' + index + '"]:checked')) answered++;
+  });
+  document.getElementById("quizProgressBar").style.width =
+    (answered / aiQuizQuestions.length * 100) + "%";
+}
+
+function submitAIQuiz(timeOver) {
+  if (aiQuizSubmitted || !aiQuizQuestions.length) return;
+  if (!timeOver && !confirm("तुमची उत्तरपत्रिका जमा करायची आहे का?")) return;
+  aiQuizSubmitted = true;
+  clearInterval(aiQuizTimer);
+  let score = 0;
+  let review = "";
+  aiQuizQuestions.forEach(function(q, index) {
+    const selected = document.querySelector('input[name="aiQuizQ' + index + '"]:checked');
+    const selectedIndex = selected ? Number(selected.value) : -1;
+    const correct = selectedIndex === q.answer;
+    if (correct) score++;
+    const selectedText = selectedIndex >= 0 ? q.options[selectedIndex] : "उत्तर दिले नाही";
+    review += '<div class="quiz-review-item ' + (correct ? "quiz-correct" : "quiz-wrong") + '">' +
+      '<b>प्रश्न ' + (index + 1) + ':</b> ' + quizSafeText(q.question) + '<br>' +
+      (correct ? "✅ बरोबर उत्तर" : "❌ चुकीचे / अनुत्तरित") +
+      '<br><b>तुमचे उत्तर:</b> ' + quizSafeText(selectedText) +
+      '<br><b>योग्य उत्तर:</b> ' + quizSafeText(q.options[q.answer]) +
+      (q.explanation ? '<br><b>स्पष्टीकरण:</b> ' + quizSafeText(q.explanation) : "") +
+      '</div>';
+  });
+  const total = aiQuizQuestions.length;
+  const percent = Math.round(score / total * 100);
+  const name = document.getElementById("quizStudentName").value.trim();
+  const school = document.getElementById("quizSchoolName").value.trim();
+  const result = document.getElementById("quizResultArea");
+  result.innerHTML =
+    '<h3>🏆 तुमचा निकाल</h3>' +
+    '<div class="quiz-score">' + score + ' / ' + total + '</div>' +
+    '<div class="quiz-result-sub">' + percent + '% गुण • ' + (timeOver ? "वेळ संपली" : "परीक्षा पूर्ण") + '</div>' +
+    '<p><b>विद्यार्थी:</b> ' + quizSafeText(name || "नाव दिलेले नाही") + '<br><b>शाळा:</b> ' + quizSafeText(school || "नाव दिलेले नाही") +
+    '<br><b>दिनांक:</b> ' + new Date().toLocaleDateString("mr-IN") + '</p>' +
+    '<p><b>अभिप्राय:</b> ' + (percent >= 80 ? "उत्कृष्ट! असेच सातत्य ठेवा. 🌟" : percent >= 60 ? "छान प्रयत्न! आणखी सराव करा. 👏" : percent >= 40 ? "चांगली सुरुवात. चुका समजून पुन्हा प्रयत्न करा." : "निराश होऊ नका. अभ्यास आणि सराव सुरू ठेवा. 💪") + '</p>' +
+    '<h3>📋 उत्तरांचे परीक्षण</h3>' + review +
+    '<div class="quiz-result-actions"><button type="button" class="action" onclick="window.print()">🖨️ निकाल प्रिंट / PDF</button><button type="button" class="secondary" onclick="resetAIQuiz()">🔄 पुन्हा परीक्षा</button></div>' +
+    '<p class="note">निर्मिती – AI Tichaki Studio | कवी काव्यकुंज (मधुकर नाना माळी), सोलापूर</p>';
+  document.getElementById("quizSubmitBtn").disabled = true;
+  result.style.display = "block";
+  result.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function resetAIQuiz() {
+  clearInterval(aiQuizTimer);
+  aiQuizQuestions = [];
+  aiQuizSubmitted = false;
+  document.getElementById("quizExamArea").style.display = "none";
+  document.getElementById("quizResultArea").style.display = "none";
+  document.getElementById("quizStatus").textContent = "नवीन प्रश्नपत्रिका तयार करण्यासाठी माहिती भरा.";
+  document.getElementById("quizProgressBar").style.width = "0%";
+  document.getElementById("quizQuestions").innerHTML = "";
+  document.getElementById("quizGenerateBtn").scrollIntoView({behavior:"smooth", block:"center"});
+}
+
 </script>
 </body>
 </html>
