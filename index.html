@@ -36,6 +36,18 @@ button{color:#8b0000}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none;transform:none;display:flex;justify-content:center;flex-wrap:wrap;white-space:normal}}
 footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 @media(min-width:650px){.tabbar{grid-template-columns:repeat(5,minmax(0,1fr))}.wrap{padding:20px}}
+/* AI Chat Studio styles */
+#panel-chat .chat-box{background:#f4f7fb;border:1px solid #dce4ef;border-radius:14px;padding:12px;margin-top:15px}
+#panel-chat .chat-heading{background:linear-gradient(110deg,#3156a5,#6945d8);color:#fff;padding:13px;text-align:center;border-radius:10px;font-weight:bold}
+#panel-chat .chat-messages{height:360px;overflow-y:auto;padding:8px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;margin:12px 0}
+#panel-chat .chat-msg{padding:11px 13px;margin:9px 0;border-radius:12px;white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere}
+#panel-chat .user-msg{background:#dcecff;margin-left:22px}
+#panel-chat .ai-msg{background:#e9f7e9;margin-right:12px}
+#panel-chat .chat-input{min-height:90px}
+#panel-chat .chat-msg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+#panel-chat .chat-msg-actions button{border:1px solid #64748b;border-radius:8px;padding:6px 10px;background:#fff;font-size:12px}
+#panel-chat button:disabled{opacity:.55;cursor:wait}
+#panel-chat .chat-status{font-size:13px;color:#475569;margin-top:8px}
 </style>
 </head>
 <body>
@@ -43,14 +55,9 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 <img src="./madhukar-photo.jpg" alt="कवी काव्यकुंज" onerror="this.style.display='none'">
 <div><h1>AI टिचकी STUDIO</h1><div class="sub">एक टिचकी, ज्ञानाची नवी दिशा!</div></div>
 </div></header>
-<div class="top-marquee" aria-label="वाचा लिहा प्रगती करा">
-  <div class="marquee-track">
-    <span>वाचा • लिहा • प्रगती करा</span>
-    <span>© AI Digital Studio</span>
-    <span>Created by Madhukar Mali (Kavi = Kavyakunj)</span>
-    <span>वाचा • लिहा • प्रगती करा</span>
-  </div>
-</div>
+<div class="top-marquee" aria-label="वाचा लिहा प्रगती करा"><div class="marquee-track">
+<span>वाचा • लिहा • प्रगती करा</span><span>© AI Digital Studio</span><span>Created by Madhukar Mali (Kavi = Kavyakunj)</span><span>वाचा • लिहा • प्रगती करा</span>
+</div></div>
 <main class="wrap">
 <nav class="tabbar" id="tabbar">
 <button class="tab active" data-tab="image"><span class="tab-icon">🖼️</span> 1. AI Image Studio</button>
@@ -81,12 +88,22 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 </section>
 
 <section class="panel" id="panel-chat">
-<h2>AI Chat Studio</h2><p class="desc">विद्यार्थ्यांनी कोणत्याही विषयावर प्रश्न विचारावेत आणि सोप्या भाषेत उत्तरे मिळवावीत.</p>
-<label>इयत्ता</label><select id="chatClass"><option>इयत्ता निवडा</option><option>पहिली</option><option>दुसरी</option><option>तिसरी</option><option>चौथी</option><option>पाचवी</option><option>सहावी</option><option>सातवी</option><option>आठवी</option><option>इतर</option></select>
-<label>विषय</label><select id="chatSubject"><option>सर्व विषय</option><option>गणित</option><option>विज्ञान</option><option>मराठी</option><option>हिंदी</option><option>इंग्रजी</option><option>इतिहास</option><option>भूगोल</option><option>परिसर अभ्यास</option><option>सामान्य ज्ञान</option></select>
-<label>तुमचा प्रश्न</label><textarea id="chatQuestion" placeholder="तुमचा प्रश्न येथे लिहा..."></textarea>
-<button class="action" onclick="makePrompt('chat')">उत्तरासाठी AI Prompt तयार करा</button><div class="output" id="chatOutput">येथे तयार केलेला prompt दिसेल.</div>
-<p class="note">टीप: प्रत्यक्ष AI उत्तरांसाठी सुरक्षित सर्व्हर/API जोडणे आवश्यक आहे. सध्या हा विभाग prompt तयार करतो.</p>
+<h2>💬 AI Chat Studio</h2><p class="desc">कोणत्याही विषयावर प्रश्न विचारा. AI शिक्षक सोप्या भाषेत उत्तरे देतील.</p>
+<label>📚 इयत्ता निवडा</label>
+<select id="chatClass"><option value="इयत्ता निवडलेली नाही">इयत्ता निवडा</option><option>पहिली</option><option>दुसरी</option><option>तिसरी</option><option>चौथी</option><option>पाचवी</option><option>सहावी</option><option>सातवी</option><option>आठवी</option><option>इतर</option></select>
+<label>📖 विषय निवडा</label>
+<select id="chatSubject"><option>सर्व विषय</option><option>गणित</option><option>विज्ञान</option><option>मराठी</option><option>हिंदी</option><option>इंग्रजी</option><option>इतिहास</option><option>भूगोल</option><option>परिसर अभ्यास</option><option>सामान्य ज्ञान</option></select>
+<div class="chat-box">
+<div class="chat-heading">🌟 तुमचे AI शिक्षक</div>
+<div id="chatMessages" class="chat-messages" aria-live="polite"><div class="chat-msg ai-msg">नमस्कार विद्यार्थी मित्रांनो! 👋
+मी तुमचा AI शिक्षक आहे. मराठी, हिंदी किंवा इंग्रजीमध्ये प्रश्न विचारा.</div></div>
+<label for="chatQuestion">✍️ तुमचा प्रश्न लिहा</label>
+<textarea id="chatQuestion" class="chat-input" placeholder="उदा. पाण्याचे चक्र सोप्या भाषेत समजावून सांगा..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChatMessage();}"></textarea>
+<button class="action" id="chatSendBtn" onclick="sendChatMessage()">📩 प्रश्न पाठवा</button>
+<button class="action secondary" onclick="newChat()">🆕 नवीन Chat</button>
+<div class="chat-status" id="chatStatus">Enter दाबून प्रश्न पाठवा. नवीन ओळीसाठी Shift + Enter वापरा.</div>
+</div>
+<p class="note">AI उत्तरांसाठी इंटरनेट आणि Cloudflare Workers AI ची योग्य Binding आवश्यक आहे.</p>
 </section>
 
 <section class="panel" id="panel-mind">
@@ -161,32 +178,30 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 </section>
 </main>
 <footer class="app-footer">
-  <div class="footer-motto">वाचा • लिहा • प्रगती करा</div>
-  <div class="footer-copy">© AI Digital Studio</div>
-  <div class="footer-credit">Created by Madhukar Mali (Kavi = Kavyakunj)</div>
+<div class="footer-motto">वाचा • लिहा • प्रगती करा</div>
+<div class="footer-copy">© AI Digital Studio</div>
+<div class="footer-credit">Created by Madhukar Mali (Kavi = Kavyakunj)</div>
 </footer>
 
 <script>
-const tabs = document.querySelectorAll(".tab");
-tabs.forEach(btn => btn.addEventListener("click", () => {
-  tabs.forEach(t => t.classList.toggle("active", t === btn));
-  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-  document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
-  window.scrollTo({top:0,behavior:"smooth"});
+const tabs=document.querySelectorAll(".tab");
+tabs.forEach(btn=>btn.addEventListener("click",()=>{
+ tabs.forEach(t=>t.classList.toggle("active",t===btn));
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+ document.getElementById("panel-"+btn.dataset.tab).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
 }));
 
 function goHome(){
-  document.querySelectorAll(".tab").forEach((t,i)=>t.classList.toggle("active",i===0));
-  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
-  document.getElementById("panel-image").classList.add("active");
-  window.scrollTo({top:0,behavior:"smooth"});
+ document.querySelectorAll(".tab").forEach((t,i)=>t.classList.toggle("active",i===0));
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+ document.getElementById("panel-image").classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function makePrompt(kind){
  let prompt="";
- if(kind==="chat"){
-  prompt=`तू इयत्ता ${val("chatClass")} साठी विद्यार्थ्यांचा मैत्रीपूर्ण AI शिक्षक आहेस. विषय: ${val("chatSubject")}. विद्यार्थ्याच्या प्रश्नाचे अचूक, सोपे, वयोगटाला समजेल असे उत्तर मराठीत दे. गरज असल्यास उदाहरणे आणि टप्प्याटप्प्याने स्पष्टीकरण दे. प्रश्न: ${val("chatQuestion")}`;
-  showOutput("chatOutput",prompt);
- }else if(kind==="mind"){
+ if(kind==="mind"){
   prompt=`खालील माहितीवर ${val("mindType")} तयार कर. भाषा सोपी व स्पष्ट ठेव. आवश्यक असल्यास शीर्षके, मुद्दे, बाण/क्रम आणि उदाहरणे वापर. माहिती: ${val("mindText")}`;
   showOutput("mindOutput",prompt);
  }else if(kind==="quiz"){
@@ -206,29 +221,149 @@ function makePrompt(kind){
   showOutput("specialOutput",prompt);
  }
 }
-function val(id){return document.getElementById(id)?.value?.trim() || "माहिती दिलेली नाही";}
+function val(id){return document.getElementById(id)?.value?.trim()||"माहिती दिलेली नाही";}
 function showOutput(id,text){document.getElementById(id).textContent=text;}
-function copyText(text){if(navigator.clipboard) navigator.clipboard.writeText(text).then(()=>alert("कॉपी झाले!")).catch(()=>alert("कॉपी करता आले नाही."));}
-document.addEventListener("click",e=>{
- if(e.target.classList.contains("output") && e.target.textContent.trim()) copyText(e.target.textContent);
-});
+function copyText(text){if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert("कॉपी झाले!")).catch(()=>alert("कॉपी करता आले नाही."));}
+document.addEventListener("click",e=>{if(e.target.classList.contains("output")&&e.target.textContent.trim())copyText(e.target.textContent);});
+
 function speakText(){
  const text=document.getElementById("voiceText").value.trim();
  if(!text){alert("कृपया मजकूर लिहा.");return;}
- if(!("speechSynthesis" in window)){alert("या ब्राउझरमध्ये आवाज सुविधा उपलब्ध नाही.");return;}
+ if(!("speechSynthesis"in window)){alert("या ब्राउझरमध्ये आवाज सुविधा उपलब्ध नाही.");return;}
  speechSynthesis.cancel();
  const u=new SpeechSynthesisUtterance(text);
  const lang=document.getElementById("voiceLang").value;
  u.lang=lang==="मराठी"?"mr-IN":lang==="हिंदी"?"hi-IN":"en-US";
  speechSynthesis.speak(u);
 }
-function speechStop(){if("speechSynthesis" in window)speechSynthesis.cancel();}
-function openLibraryLink(){const u=document.getElementById("libraryUrl").value.trim();if(!u){alert("दुवा टाका.");return;}try{const url=new URL(u);if(!["http:","https:"].includes(url.protocol))throw 0;window.open(url.href,"_blank","noopener");}catch(e){alert("योग्य https:// दुवा टाका.");}}
-async function generateImage(){const p=document.getElementById('imagePrompt').value.trim();if(!p)return alert('चित्राचे वर्णन लिहा.');const result=document.getElementById('imageResult'),preview=document.getElementById('imagePreview'),btn=document.getElementById('downloadBtn'),prompt='Create a high-quality image. Description: '+p+'. Style: '+document.getElementById('imageStyle').value+'. Aspect ratio: '+document.getElementById('imageSize').value+'. Attractive composition, professional quality, no watermark.';result.textContent=prompt;preview.innerHTML='';btn.style.display='none';try{const response=await fetch('/api/generate-image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})}),data=await response.json();if(!response.ok||!data.imageUrl)throw new Error(data.error||'इमेज तयार झाली नाही.');const img=document.createElement('img');img.src=data.imageUrl;img.alt='तयार इमेज';img.style.maxWidth='100%';img.style.borderRadius='12px';preview.appendChild(img);btn.style.display='inline-block';result.textContent='इमेज यशस्वीपणे तयार झाली!'}catch(e){result.textContent='त्रुटी: '+e.message}}
-function downloadImage(){const img=document.querySelector('#imagePreview img');if(!img)return alert('आधी इमेज तयार करा.');const a=document.createElement('a');a.href=img.src;a.target='_blank';a.rel='noopener';a.click()}
-function copyResult(id){const el=document.getElementById(id),t=el?el.textContent:'';if(!t||t.includes('येथे दिसेल'))return alert('आधी Prompt तयार करा.');if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>alert('Prompt कॉपी झाला!')).catch(()=>fallbackCopy(t));else fallbackCopy(t)}
-function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');alert('Prompt कॉपी झाला!')}catch(e){alert('कॉपी झाले नाही. मजकूर निवडून कॉपी करा.')}a.remove()}
-function clearBox(input,result){document.getElementById(input).value='';document.getElementById(result).textContent='तुमचा तयार Prompt येथे दिसेल.';if(input==='imagePrompt'){document.getElementById('imagePreview').innerHTML='';document.getElementById('downloadBtn').style.display='none'}}
+function speechStop(){if("speechSynthesis"in window)speechSynthesis.cancel();}
+function openLibraryLink(){
+ const u=document.getElementById("libraryUrl").value.trim();
+ if(!u){alert("दुवा टाका.");return;}
+ try{const url=new URL(u);if(!["http:","https:"].includes(url.protocol))throw 0;window.open(url.href,"_blank","noopener");}
+ catch(e){alert("योग्य https:// दुवा टाका.");}
+}
 
+async function generateImage(){
+ const p=document.getElementById('imagePrompt').value.trim();
+ if(!p)return alert('चित्राचे वर्णन लिहा.');
+ const result=document.getElementById('imageResult'),preview=document.getElementById('imagePreview'),btn=document.getElementById('downloadBtn');
+ const prompt='Create a high-quality image. Description: '+p+'. Style: '+document.getElementById('imageStyle').value+'. Aspect ratio: '+document.getElementById('imageSize').value+'. Attractive composition, professional quality, no watermark.';
+ result.textContent=prompt;preview.innerHTML='';btn.style.display='none';
+ try{
+  const response=await fetch('/api/generate-image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
+  const data=await response.json();
+  if(!response.ok||!data.imageUrl)throw new Error(data.error||'इमेज तयार झाली नाही.');
+  const img=document.createElement('img');img.src=data.imageUrl;img.alt='तयार इमेज';img.style.maxWidth='100%';img.style.borderRadius='12px';
+  preview.appendChild(img);btn.style.display='inline-block';result.textContent='इमेज यशस्वीपणे तयार झाली!';
+ }catch(e){result.textContent='त्रुटी: '+e.message;}
+}
+function downloadImage(){const img=document.querySelector('#imagePreview img');if(!img)return alert('आधी इमेज तयार करा.');const a=document.createElement('a');a.href=img.src;a.target='_blank';a.rel='noopener';a.click();}
+function copyResult(id){
+ const el=document.getElementById(id),t=el?el.textContent:'';
+ if(!t||t.includes('येथे दिसेल'))return alert('आधी Prompt तयार करा.');
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>alert('Prompt कॉपी झाला!')).catch(()=>fallbackCopy(t));
+ else fallbackCopy(t);
+}
+function fallbackCopy(t){
+ const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
+ try{document.execCommand('copy');alert('कॉपी झाले!')}catch(e){alert('कॉपी झाले नाही. मजकूर निवडून कॉपी करा.')}
+ a.remove();
+}
+function clearBox(input,result){
+ document.getElementById(input).value='';
+ document.getElementById(result).textContent='तुमचा तयार Prompt येथे दिसेल.';
+ if(input==='imagePrompt'){document.getElementById('imagePreview').innerHTML='';document.getElementById('downloadBtn').style.display='none';}
+}
+
+/* AI Chat Studio: connected to the existing Cloudflare Pages Function /api/chat */
+let chatHistory=[];
+
+function addChatMessage(text,type,withActions){
+ const messages=document.getElementById("chatMessages");
+ const bubble=document.createElement("div");
+ bubble.className="chat-msg "+type;
+ const content=document.createElement("div");
+ content.textContent=text;
+ bubble.appendChild(content);
+ if(withActions){
+  const actions=document.createElement("div");
+  actions.className="chat-msg-actions";
+  const copyBtn=document.createElement("button");
+  copyBtn.type="button";copyBtn.textContent="📋 उत्तर कॉपी करा";
+  copyBtn.onclick=()=>{
+   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(()=>alert("उत्तर कॉपी झाले!")).catch(()=>fallbackCopy(text));
+   else fallbackCopy(text);
+  };
+  const speakBtn=document.createElement("button");
+  speakBtn.type="button";speakBtn.textContent="🔊 उत्तर ऐका";
+  speakBtn.onclick=()=>{
+   if(!("speechSynthesis"in window)){alert("या ब्राउझरमध्ये आवाज सुविधा उपलब्ध नाही.");return;}
+   speechSynthesis.cancel();
+   const utterance=new SpeechSynthesisUtterance(text);
+   utterance.lang=/[\u0900-\u097F]/.test(text)?"mr-IN":"en-IN";
+   speechSynthesis.speak(utterance);
+  };
+  actions.append(copyBtn,speakBtn);bubble.appendChild(actions);
+ }
+ messages.appendChild(bubble);
+ messages.scrollTop=messages.scrollHeight;
+ return bubble;
+}
+
+function newChat(){
+ chatHistory=[];
+ const messages=document.getElementById("chatMessages");
+ messages.innerHTML="";
+ addChatMessage("नमस्कार! नवीन संभाषण सुरू झाले आहे. 😊 मला तुमचा प्रश्न विचारा.","ai-msg",false);
+ document.getElementById("chatQuestion").value="";
+ document.getElementById("chatStatus").textContent="नवीन Chat सुरू झाले.";
+}
+
+async function sendChatMessage(){
+ const questionBox=document.getElementById("chatQuestion");
+ const button=document.getElementById("chatSendBtn");
+ const status=document.getElementById("chatStatus");
+ const question=questionBox.value.trim();
+ if(!question){alert("कृपया तुमचा प्रश्न लिहा.");questionBox.focus();return;}
+ if(button.disabled)return;
+
+ const grade=document.getElementById("chatClass").value;
+ const subject=document.getElementById("chatSubject").value;
+ addChatMessage(question,"user-msg",false);
+ questionBox.value="";
+ button.disabled=true;button.textContent="⏳ उत्तर तयार होत आहे...";
+ status.textContent="AI शिक्षक उत्तर तयार करत आहेत...";
+ const loading=addChatMessage("🤖 कृपया थोडा वेळ थांबा...","ai-msg",false);
+
+ try{
+  const response=await fetch("/api/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    question:question,
+    grade:grade,
+    subject:subject,
+    language:"प्रश्नाच्या भाषेनुसार",
+    history:chatHistory
+   })
+  });
+  let data={};
+  try{data=await response.json();}catch(parseError){throw new Error("सर्व्हरकडून योग्य उत्तर मिळाले नाही.");}
+  if(!response.ok||!data.answer)throw new Error(data.error||"AI उत्तर मिळाले नाही. Cloudflare API आणि Binding तपासा.");
+
+  loading.remove();
+  chatHistory.push({role:"user",content:question},{role:"assistant",content:data.answer});
+  chatHistory=chatHistory.slice(-10);
+  addChatMessage(data.answer,"ai-msg",true);
+  status.textContent="उत्तर मिळाले. पुढचा प्रश्न विचारू शकता.";
+ }catch(error){
+  loading.textContent="⚠️ "+(error.message||"काहीतरी त्रुटी आली.");
+  status.textContent="उत्तर मिळाले नाही. इंटरनेट किंवा /api/chat सेवा तपासा.";
+ }finally{
+  button.disabled=false;button.textContent="📩 प्रश्न पाठवा";questionBox.focus();
+ }
+}
 </script>
-</body></html>
+</body>
+</html>
