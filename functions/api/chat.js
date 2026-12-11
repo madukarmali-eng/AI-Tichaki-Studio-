@@ -60,7 +60,7 @@ export async function onRequest(context) {
     ];
 
     const result = await env.AI.run(
-      "@cf/meta/llama-3.1-8b-instruct",
+"@cf/zai-org/glm-4.7-flash",
       {
         messages,
         max_tokens: 1000
