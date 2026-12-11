@@ -10,7 +10,7 @@ export async function onRequest(context) {
   }
 
   try {
-    const body = await request.json();
+   const body = await request.json();
 
     const question = String(body.question || "").trim();
     const grade = String(body.grade || "इयत्ता निवडलेली नाही");
@@ -67,11 +67,25 @@ export async function onRequest(context) {
       }
     );
 
-    const answer =
-  result.choices?.[0]?.message?.content ||
-  result.response ||
-  result.result?.response ||
-  "माफ करा, उत्तर मिळाले नाही.";
+    const rawAnswer =
+  result?.choices?.[0]?.message?.content ??
+  result?.response ??
+  result?.result?.response ??
+  result?.result?.choices?.[0]?.message?.content;
+
+const answer =
+  typeof rawAnswer === "string"
+    ? rawAnswer.trim()
+    : Array.isArray(rawAnswer)
+      ? rawAnswer.map(x => x.text || "").join("\n").trim()
+      : "";
+
+if (!answer) {
+  return Response.json({
+    success: false,
+    error: "AI response format: " + JSON.stringify(result).slice(0, 1200)
+  }, { status: 502 });
+}
 
     return Response.json({
       success: true,
