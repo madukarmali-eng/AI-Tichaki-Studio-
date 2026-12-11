@@ -102,32 +102,7 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 <button class="action" id="chatSendBtn" onclick="sendChatMessage()">📩 प्रश्न पाठवा</button>
 <button class="action secondary" onclick="newChat()">🆕 नवीन Chat</button>
 <div class="chat-status" id="chatStatus">Enter दाबून प्रश्न पाठवा. नवीन ओळीसाठी Shift + Enter वापरा.</div>
- 
-function speakLastChatAnswer() {
-  if (!("speechSynthesis" in window)) {
-    alert("या ब्राउझरमध्ये आवाज सुविधा उपलब्ध नाही.");
-    return;
-  }
 
-  const answers = document.querySelectorAll("#chatMessages .ai-msg");
-  if (!answers.length) {
-    alert("आधी AI कडून उत्तर मिळवा.");
-    return;
-  }
-
-  const text = answers[answers.length - 1].innerText;
-  window.speechSynthesis.cancel();
-
-  const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = "mr-IN";
-  window.speechSynthesis.speak(speech);
-}
-
-function stopChatVoice() {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
-}
  </div>
 <p class="note">AI उत्तरांसाठी इंटरनेट आणि Cloudflare Workers AI ची योग्य Binding आवश्यक आहे.</p>
 </section>
