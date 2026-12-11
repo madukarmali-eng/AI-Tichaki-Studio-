@@ -61,10 +61,16 @@ export async function onRequest(context) {
 
     const result = await env.AI.run(
 "@cf/zai-org/glm-4.7-flash",
-      {
-        messages,
-        max_tokens: 1000
-      }
+
+{
+  messages,
+  max_tokens: 2000,
+  chat_template_kwargs: {
+    enable_thinking: false,
+    clear_thinking: true
+  }
+}
+
     );
 
     const rawAnswer =
