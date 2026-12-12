@@ -500,12 +500,48 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 </section>
 
 
+
 <section class="panel" id="panel-special">
-<h2>विशेष शैक्षणिक सुविधा</h2><p class="desc">समावेशित आणि बहुभाषिक शिक्षणासाठी सहाय्यक साधने.</p>
-<label>सुविधा निवडा</label><select id="specialType"><option>दिव्यांग विद्यार्थ्यांसाठी अध्ययन साहित्य</option><option>मजकूर आवाजात ऐकणे</option><option>चित्रे व आकृत्यांद्वारे समजावणे</option><option>बहुभाषिक भाषांतर</option><option>सोप्या भाषेत स्पष्टीकरण</option><option>समावेशित शिक्षण उपक्रम</option></select>
-<label>मजकूर / विषय</label><textarea id="specialText" placeholder="विषय किंवा मजकूर लिहा..."></textarea>
-<button type="button" class="action" onclick="makePrompt('special')">सहाय्यक Prompt तयार करा</button><div class="output" id="specialOutput"></div>
+  <h2>विशेष शैक्षणिक सुविधा</h2>
+  <p class="desc">समावेशित, सुलभ आणि बहुभाषिक शिक्षणासाठी AI सहाय्यक साधने.</p>
+
+  <label>विशेष सुविधा निवडा</label>
+  <select id="specialType">
+    <option>दिव्यांग विद्यार्थ्यांसाठी अध्ययन साहित्य</option>
+    <option>मजकूर आवाजात ऐकणे</option>
+    <option>चित्रे व आकृत्यांद्वारे समजावणे</option>
+    <option>बहुभाषिक भाषांतर</option>
+    <option>सोप्या भाषेत स्पष्टीकरण</option>
+    <option>समावेशित शिक्षण उपक्रम</option>
+    <option>दृष्टिदोष असलेल्या विद्यार्थ्यांसाठी सुलभ मजकूर</option>
+    <option>श्रवणदोष असलेल्या विद्यार्थ्यांसाठी दृश्याधारित साहित्य</option>
+    <option>विशेष गरजा असलेल्या विद्यार्थ्यांसाठी वैयक्तिक अध्ययन आराखडा</option>
+    <option>विविध अध्ययन क्षमतांनुसार कृती व सराव</option>
+  </select>
+
+  <label>इयत्ता / विषय (लागू असल्यास)</label>
+  <input id="specialClass" placeholder="उदा. इयत्ता चौथी – मराठी">
+
+  <label>मजकूर / विषय / सूचना</label>
+  <textarea id="specialText" rows="5" placeholder="विषय, मजकूर किंवा विद्यार्थ्यांची अध्ययन गरज लिहा..."></textarea>
+
+  <button type="button" class="action" onclick="specialMakePrompt()">
+    सहाय्यक Prompt तयार करा
+  </button>
+
+  <button type="button" class="action" id="specialGenerateBtn" onclick="specialGenerateAI()">
+    AI कडून साहित्य तयार करा
+  </button>
+
+  <div class="output" id="specialPromptOutput" style="display:none;"></div>
+
+  <h3>AI सहाय्यक परिणाम</h3>
+  <div class="output" id="specialOutput">तयार केलेले साहित्य येथे दिसेल.</div>
+
+  <button type="button" class="action" onclick="specialCopyResult()">मजकूर Copy करा</button>
+  <button type="button" class="action" onclick="specialClearAll()">सर्व माहिती Clear करा</button>
 </section>
+
 
 <section class="panel" id="panel-library">
 <h2>AI Digital Library</h2><p class="desc">विद्यार्थी आणि शिक्षकांसाठी डिजिटल शैक्षणिक साहित्याचा विभाग.</p>
@@ -1652,6 +1688,211 @@ function teacherClearAll() {
 
   teacherModeHistory = [];
 }
-   </script>
+  
+/* AI Special Education Mode - Tab 9 */
+
+let specialHistory = [];
+
+function specialBuildPrompt() {
+  const type = document.getElementById("specialType").value;
+  const grade = document.getElementById("specialClass").value.trim();
+  const topic = document.getElementById("specialText").value.trim();
+
+  if (!topic) {
+    alert("कृपया विषय किंवा आवश्यक माहिती लिहा.");
+    return "";
+  }
+
+  let instructions = "";
+
+  if (type.includes("दिव्यांग")) {
+    instructions = `
+विद्यार्थ्याच्या गरजेनुसार सुलभ अध्ययन साहित्य तयार करा.
+लहान वाक्ये, सोपे शब्द आणि टप्प्याटप्प्याने सूचना द्या.
+`;
+  } else if (type.includes("आवाजात")) {
+    instructions = `
+दिलेला मजकूर आवाजात वाचण्यासाठी योग्य स्वरूपात लिहा.
+विशेष चिन्हे, अनावश्यक सजावट आणि कठीण वाक्ये टाळा.
+वाक्यरचना स्पष्ट आणि ऐकण्यास सोपी ठेवा.
+`;
+  } else if (type.includes("चित्रे व आकृत्या")) {
+    instructions = `
+विषय चित्रे, आकृत्या आणि दृश्य उदाहरणांच्या मदतीने समजावून सांगा.
+प्रत्येक चित्रासाठी वर्णन आणि त्याचा उपयोग स्पष्ट करा.
+`;
+  } else if (type.includes("बहुभाषिक")) {
+    instructions = `
+दिलेल्या मजकुराचा अर्थ न बदलता भाषांतर करा.
+मूळ मजकूर आणि भाषांतर स्पष्टपणे वेगळे दाखवा.
+आवश्यक असल्यास भाषेचे नाव विचारा.
+`;
+  } else if (type.includes("सोप्या भाषेत")) {
+    instructions = `
+कठीण शब्द टाळून अगदी सोप्या भाषेत स्पष्टीकरण द्या.
+दैनंदिन जीवनातील उदाहरणे द्या.
+`;
+  } else if (type.includes("समावेशित")) {
+    instructions = `
+सर्व विद्यार्थ्यांना सहभागी करून घेणारे उपक्रम तयार करा.
+विद्यार्थ्यांच्या विविध गरजा आणि क्षमतांचा आदर करा.
+`;
+  } else if (type.includes("दृष्टिदोष")) {
+    instructions = `
+दृष्टिदोष असलेल्या विद्यार्थ्यांसाठी स्क्रीन रीडरला अनुकूल,
+स्पष्ट आणि वर्णनात्मक मजकूर तयार करा.
+चित्रे किंवा आकृत्यांचे शब्दांत वर्णन द्या.
+`;
+  } else if (type.includes("श्रवणदोष")) {
+    instructions = `
+श्रवणदोष असलेल्या विद्यार्थ्यांसाठी दृश्याधारित साहित्य तयार करा.
+चित्रवर्णन, लेखी सूचना, कृती आणि सोपी उदाहरणे द्या.
+`;
+  } else if (type.includes("वैयक्तिक अध्ययन")) {
+    instructions = `
+विद्यार्थ्याच्या गरजेनुसार वैयक्तिक अध्ययन आराखडा तयार करा.
+उद्दिष्टे, अध्ययन कृती, आवश्यक साहित्य आणि प्रगती तपासणी द्या.
+विद्यार्थ्याबद्दल माहिती अपुरी असल्यास योग्य प्रश्न विचारा.
+`;
+  } else if (type.includes("अध्ययन क्षमतांनुसार")) {
+    instructions = `
+विविध अध्ययन क्षमतांनुसार सोपे, मध्यम आणि आव्हानात्मक सराव द्या.
+प्रत्येक स्तरासाठी उदाहरणे आणि मूल्यमापन प्रश्न द्या.
+`;
+  }
+
+  return `तुम्ही समावेशित शिक्षण आणि विशेष शैक्षणिक गरजांमध्ये
+अनुभवी शिक्षक आहात.
+
+निवडलेली सुविधा: ${type}
+इयत्ता / विषय: ${grade || "माहिती दिलेली नाही"}
+
+विद्यार्थ्याने किंवा शिक्षकाने दिलेली माहिती:
+${topic}
+
+विशेष सूचना:
+${instructions}
+
+सामान्य नियम:
+1. शुद्ध आणि सोपी मराठी वापरा.
+2. विद्यार्थ्याच्या वयोगटाला अनुरूप माहिती द्या.
+3. कोणत्याही विद्यार्थ्याचा अपमान किंवा भेदभाव होईल असे लिहू नका.
+4. आवश्यकतेनुसार उदाहरणे आणि कृती द्या.
+5. माहिती अपुरी असल्यास ती स्पष्ट करा.
+6. वैद्यकीय निदान किंवा अप्रमाणित दावे करू नका.
+7. उत्तर व्यवस्थित शीर्षकांसह द्या.
+8. अनावश्यक स्टार, हॅश आणि सजावटीची चिन्हे वापरू नका.
+
+आता निवडलेल्या सुविधेनुसार उपयुक्त साहित्य तयार करा.`;
+}
+
+function specialMakePrompt() {
+  const prompt = specialBuildPrompt();
+  if (!prompt) return;
+
+  const box = document.getElementById("specialPromptOutput");
+  box.style.display = "block";
+  box.textContent = prompt;
+}
+
+async function specialGenerateAI() {
+  const prompt = specialBuildPrompt();
+  if (!prompt) return;
+
+  const btn = document.getElementById("specialGenerateBtn");
+  const output = document.getElementById("specialOutput");
+
+  btn.disabled = true;
+  btn.textContent = "AI साहित्य तयार करत आहे...";
+  output.textContent = "कृपया थोडा वेळ थांबा...";
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        question: prompt,
+        grade: document.getElementById("specialClass").value.trim(),
+        subject: document.getElementById("specialType").value,
+        language: "मराठी",
+        history: specialHistory.slice(-10)
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.error || data.message || "AI सेवा उपलब्ध नाही."
+      );
+    }
+
+    if (!data.answer) {
+      throw new Error("AI कडून उत्तर मिळाले नाही.");
+    }
+
+    output.textContent = data.answer;
+
+    specialHistory.push(
+      { role: "user", content: prompt },
+      { role: "assistant", content: data.answer }
+    );
+
+    specialHistory = specialHistory.slice(-10);
+
+  } catch (error) {
+    output.textContent = "त्रुटी: " + error.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "AI कडून साहित्य तयार करा";
+  }
+}
+
+function specialCopyResult() {
+  const text = document.getElementById("specialOutput").textContent;
+
+  if (!text || text === "तयार केलेले साहित्य येथे दिसेल.") {
+    alert("Copy करण्यासाठी मजकूर उपलब्ध नाही.");
+    return;
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert("मजकूर Copy झाला!"))
+      .catch(() => alert("Copy करता आले नाही."));
+  } else {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+
+    try {
+      document.execCommand("copy");
+      alert("मजकूर Copy झाला!");
+    } catch (error) {
+      alert("Copy करता आले नाही.");
+    }
+
+    area.remove();
+  }
+}
+
+function specialClearAll() {
+  document.getElementById("specialType").selectedIndex = 0;
+  document.getElementById("specialClass").value = "";
+  document.getElementById("specialText").value = "";
+
+  const promptBox = document.getElementById("specialPromptOutput");
+  promptBox.textContent = "";
+  promptBox.style.display = "none";
+
+  document.getElementById("specialOutput").textContent =
+    "तयार केलेले साहित्य येथे दिसेल.";
+
+  specialHistory = [];
+}
+ </script>
 </body>
 </html>    
