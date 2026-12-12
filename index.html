@@ -647,7 +647,7 @@ async function sendChatMessage() {
     try { data = await response.json(); } catch (parseError) { throw new Error("सर्व्हरकडून योग्य उत्तर मिळाले नाही."); }
     if (!response.ok || !data.answer) throw new Error(data.error || "AI उत्तर मिळाले नाही. Cloudflare API आणि Binding तपासा.");
     loading.remove();
-    lastChatAnswer = String(data.answer);
+    lastChatAnswer = cleanAIAnswer(data.answer);
     chatHistory.push({ role: "user", content: question }, { role: "assistant", content: lastChatAnswer });
     chatHistory = chatHistory.slice(-10);
     addChatMessage(lastChatAnswer, "ai-msg", true);
