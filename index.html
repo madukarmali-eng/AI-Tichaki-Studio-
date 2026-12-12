@@ -874,19 +874,12 @@ async function generateAIQuiz() {
     const response = await fetch("/api/chat", {
       method: "POST",
       headers: {"Content-Type":"application/json"},
-      
-
-
-
-
- body: JSON.stringify({
-  question: prompt,
-  grade: grade,
-  subject: subject,
-  language: "मराठी",
-  mode: "quiz",
-  history: []     
-})   
+      body: JSON.stringify({
+        question: prompt,
+        grade: grade,
+        subject: subject,
+        language: "मराठी",
+        history: []
       })
     });
     let data = {};
