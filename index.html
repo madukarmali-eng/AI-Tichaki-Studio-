@@ -875,18 +875,18 @@ async function generateAIQuiz() {
       method: "POST",
       headers: {"Content-Type":"application/json"},
       
-body: JSON.stringify({
+
+
+
+
+ body: JSON.stringify({
   question: prompt,
   grade: grade,
   subject: subject,
   language: "मराठी",
   mode: "quiz",
-  history: []
-})
-
-      
-l
-    
+  history: []     
+})   
       })
     });
     let data = {};
