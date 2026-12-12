@@ -333,13 +333,60 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 <div id="quizResultArea" class="quiz-card" style="display:none"></div>
 </section>
 
+
 <section class="panel" id="panel-teacherwriting">
-<h2>AI Teacher & Writing Studio</h2><p class="desc">शिक्षकांसाठी अध्यापन साहित्य आणि कविता, गाणी, कथा, ब्लॉग यांसाठी लेखन सहाय्य.</p>
-<label>लेखन प्रकार / शैक्षणिक साहित्य</label><select id="twType"><option>पाठटाचण</option><option>स्वाध्याय</option><option>प्रश्नोत्तरे</option><option>शैक्षणिक उपक्रम</option><option>भाषण</option><option>निबंध</option><option>मराठी कविता</option><option>हिंदी कविता</option><option>गीतलेखन</option><option>कथा</option><option>ब्लॉग लेखन</option><option>शुभेच्छा संदेश</option></select>
-<label>इयत्ता / विषय (लागू असल्यास)</label><input id="twClass" placeholder="उदा. इयत्ता चौथी – मराठी">
-<label>विषय / कल्पना / सूचना</label><textarea id="twText" placeholder="तुमचा विषय किंवा लेखनाची कल्पना लिहा..."></textarea>
-<button type="button" class="action" onclick="makePrompt('tw')">लेखन Prompt तयार करा</button><div class="output" id="twOutput"></div>
+  <h2>AI Teacher & Writing Studio</h2>
+  <p class="desc">शिक्षकांसाठी अध्यापन साहित्य आणि विविध साहित्यिक लेखनासाठी AI सहाय्य.</p>
+
+  <label>लेखन प्रकार / शैक्षणिक साहित्य</label>
+  <select id="twType">
+    <option>पाठटाचण</option>
+    <option>स्वाध्याय</option>
+    <option>प्रश्नोत्तरे</option>
+    <option>शैक्षणिक उपक्रम</option>
+    <option>प्रश्नपत्रिका</option>
+    <option>अध्यापन आराखडा</option>
+    <option>सराव चाचणी</option>
+    <option>मराठी कविता</option>
+    <option>हिंदी कविता</option>
+    <option>गीतलेखन</option>
+    <option>बालगीत</option>
+    <option>देशभक्तीपर गीत</option>
+    <option>प्रेरणादायी गीत</option>
+    <option>कथा</option>
+    <option>निबंध</option>
+    <option>भाषण</option>
+    <option>संवाद लेखन</option>
+    <option>ब्लॉग लेखन</option>
+    <option>शुभेच्छा संदेश</option>
+    <option>सूत्रसंचालन</option>
+    <option>बातमी लेखन</option>
+    <option>पत्रलेखन</option>
+  </select>
+
+  <label>इयत्ता / विषय (लागू असल्यास)</label>
+  <input id="twClass" placeholder="उदा. इयत्ता चौथी – मराठी">
+
+  <label>विषय / कल्पना / सूचना</label>
+  <textarea id="twText" rows="5" placeholder="तुमचा विषय, कल्पना किंवा सविस्तर सूचना लिहा..."></textarea>
+
+  <button type="button" class="action" onclick="twMakePrompt()">
+    Prompt तयार करा
+  </button>
+
+  <button type="button" class="action" id="twGenerateBtn" onclick="twGenerateAI()">
+    AI कडून लेखन तयार करा
+  </button>
+
+  <div class="output" id="twPromptOutput" style="display:none;"></div>
+
+  <h3>AI लेखन परिणाम</h3>
+  <div class="output" id="twOutput">तुमचे AI लेखन येथे दिसेल.</div>
+
+  <button type="button" class="action" onclick="twCopyResult()">लेखन Copy करा</button>
+  <button type="button" class="action" onclick="twClearAll()">सर्व माहिती Clear करा</button>
 </section>
+
 
 <section class="panel" id="panel-student">
 <h2>Student Learning Mode</h2><p class="desc">विद्यार्थ्यांना स्वतःच्या गतीने शिकण्यासाठी वैयक्तिक अध्ययन सहाय्य.</p>
@@ -1031,6 +1078,9 @@ function resetAIQuiz() {
   document.getElementById("quizQuestions").innerHTML = "";
   document.getElementById("quizGenerateBtn").scrollIntoView({behavior:"smooth", block:"center"});
 }
+  // Tab 6 चा JavaScript कोड येथे
 </script>
+</body>
+</html>    </script>
 </body>
 </html>
