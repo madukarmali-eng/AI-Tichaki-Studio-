@@ -579,7 +579,51 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
       Logout
     </button>
 
-  </div>
+<!-- AI Digital Library Admin Panel -->
+
+<div id="libraryAdminPanel" style="display:none;margin-top:20px;">
+
+  <h3>📚 नवीन पुस्तक / साहित्य जोडा</h3>
+
+  <label>साहित्याचे नाव</label>
+  <input id="libraryTitle" type="text"
+         placeholder="पुस्तकाचे नाव">
+
+  <label>साहित्याचा प्रकार</label>
+  <select id="libraryCategory">
+    <option value="">प्रकार निवडा</option>
+    <option value="ई-पुस्तके">ई-पुस्तके</option>
+    <option value="पाठ्यपुस्तके व PDF">पाठ्यपुस्तके व PDF</option>
+    <option value="शैक्षणिक व्हिडिओ">शैक्षणिक व्हिडिओ</option>
+    <option value="कविता व बालसाहित्य">कविता व बालसाहित्य</option>
+    <option value="प्रश्नपत्रिका">प्रश्नपत्रिका</option>
+    <option value="शिक्षक संदर्भ">शिक्षक संदर्भ</option>
+  </select>
+
+  <label>वर्णन</label>
+  <textarea id="libraryDescription"
+            placeholder="साहित्याची माहिती लिहा"></textarea>
+
+  <label>PDF / साहित्याचा URL</label>
+  <input id="libraryUrl" type="url"
+         placeholder="https://...">
+
+  <button type="button" class="action"
+          onclick="libraryAddBook()">
+    ➕ साहित्य जोडा
+  </button>
+
+  <div id="libraryAdminMessage"
+       class="result" style="margin-top:12px;"></div>
+
+</div>
+
+<div id="libraryBooksList"></div>
+</div>
+
+
+
+  
 
   <p class="note">
     आपला डेटा सुरक्षित ठेवण्यासाठी Google Login आवश्यक आहे.
