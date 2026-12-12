@@ -1972,6 +1972,95 @@ function specialClearAll() {
 
   specialHistory = [];
 }
- </script>
+  
+let libraryGoogleToken = null;
+let googleInitAttempts = 0;
+
+function handleGoogleLogin(response) {
+  const status = document.getElementById("libraryLoginStatus");
+  status.style.display = "block";
+  status.textContent = "Google Login तपासत आहे...";
+
+  fetch("/api/auth", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      credential: response.credential
+    })
+  })
+  .then(async res => {
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.message || "Login अयशस्वी");
+    }
+
+    libraryGoogleToken = response.credential;
+    status.textContent = "Login यशस्वी: " + data.email;
+
+    const panel = document.getElementById("libraryAdminPanel");
+    if (panel) {
+      panel.style.display =
+        data.role === "admin" ? "block" : "none";
+    }
+
+    if (data.role === "admin") {
+      status.textContent += " (Admin)";
+    }
+  })
+  .catch(error => {
+    libraryGoogleToken = null;
+    status.textContent = error.message;
+  });
+}
+
+function initializeGoogleLogin() {
+  const container =
+    document.getElementById("googleLoginButton");
+
+  if (!container) return;
+
+  if (!window.google?.accounts?.id) {
+    if (googleInitAttempts < 20) {
+      googleInitAttempts++;
+      setTimeout(initializeGoogleLogin, 500);
+    }
+    return;
+  }
+
+  google.accounts.id.initialize({
+    client_id: "649147600537-nro1te7iqb2bh8jee0p03n6ag0hn41ht.apps.googleusercontent.com",
+    callback: handleGoogleLogin
+  });
+
+  container.innerHTML = "";
+
+  google.accounts.id.renderButton(container, {
+    theme: "outline",
+    size: "large",
+    text: "signin_with",
+    shape: "rectangular",
+    width: 280
+  });
+}
+
+function libraryLogout() {
+  libraryGoogleToken = null;
+
+  const status = document.getElementById("libraryLoginStatus");
+  if (status) {
+    status.textContent = "आपण Logout केले आहे.";
+    status.style.display = "block";
+  }
+
+  const panel = document.getElementById("libraryAdminPanel");
+  if (panel) panel.style.display = "none";
+
+  if (window.google?.accounts?.id) {
+    google.accounts.id.disableAutoSelect();
+  }
+}
+
+window.addEventListener("load", initializeGoogleLogin);
+</script>
 </body>
 </html>    
