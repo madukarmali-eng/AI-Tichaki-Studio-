@@ -1078,7 +1078,147 @@ function resetAIQuiz() {
   document.getElementById("quizQuestions").innerHTML = "";
   document.getElementById("quizGenerateBtn").scrollIntoView({behavior:"smooth", block:"center"});
 }
-  // Tab 6 चा JavaScript कोड येथे
+  
+/* AI Teacher & Writing Studio - Tab 6 */
+
+let twHistory = [];
+
+function twBuildPrompt() {
+  const type = document.getElementById("twType").value;
+  const grade = document.getElementById("twClass").value.trim();
+  const topic = document.getElementById("twText").value.trim();
+
+  if (!topic) {
+    alert("कृपया विषय किंवा कल्पना लिहा.");
+    return "";
+  }
+
+  return `तुम्ही अनुभवी शिक्षक, लेखक आणि साहित्यिक आहात.
+
+लेखन प्रकार: ${type}
+इयत्ता / विषय: ${grade || "लागू नाही"}
+विषय / सूचना: ${topic}
+
+सूचना:
+1. विषयानुसार अचूक आणि दर्जेदार लेखन करा.
+2. मराठी किंवा हिंदी भाषेचा योग्य वापर करा.
+3. आवश्यकतेनुसार योग्य शीर्षक द्या.
+4. लेखन मुद्देसूद, सुंदर आणि वाचनीय ठेवा.
+5. पाठटाचण असल्यास उद्दिष्टे, पूर्वज्ञान, अध्यापन प्रक्रिया, शिक्षक कृती, विद्यार्थी कृती आणि मूल्यमापन द्या.
+6. स्वाध्याय असल्यास विविध प्रकारचे प्रश्न द्या.
+7. प्रश्नोत्तरे असल्यास प्रश्नांसह योग्य उत्तरे द्या.
+8. कविता किंवा गीत असल्यास काव्यात्मकता, यमक आणि भावपूर्णता जपा.
+9. इतर लेखन प्रकारासाठी त्या प्रकाराला अनुरूप रचना वापरा.
+
+आता संपूर्ण लेखन तयार करा.`;
+}
+
+function twMakePrompt() {
+  const prompt = twBuildPrompt();
+  if (!prompt) return;
+
+  const box = document.getElementById("twPromptOutput");
+  box.style.display = "block";
+  box.textContent = prompt;
+}
+
+async function twGenerateAI() {
+  const prompt = twBuildPrompt();
+  if (!prompt) return;
+
+  const btn = document.getElementById("twGenerateBtn");
+  const output = document.getElementById("twOutput");
+
+  btn.disabled = true;
+  btn.textContent = "AI लेखन तयार करत आहे...";
+  output.textContent = "कृपया थोडा वेळ थांबा...";
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        question: prompt,
+        grade: document.getElementById("twClass").value.trim(),
+        subject: document.getElementById("twType").value,
+        language: "प्रश्नाच्या भाषेनुसार",
+        history: twHistory.slice(-10)
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.error || data.message || "AI सेवा उपलब्ध नाही."
+      );
+    }
+
+    if (!data.answer) {
+      throw new Error("AI कडून उत्तर मिळाले नाही.");
+    }
+
+    output.textContent = data.answer;
+
+    twHistory.push(
+      { role: "user", content: prompt },
+      { role: "assistant", content: data.answer }
+    );
+
+    twHistory = twHistory.slice(-10);
+
+  } catch (error) {
+    output.textContent = "त्रुटी: " + error.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "AI कडून लेखन तयार करा";
+  }
+}
+
+function twCopyResult() {
+  const text = document.getElementById("twOutput").textContent;
+
+  if (!text || text === "तुमचे AI लेखन येथे दिसेल.") {
+    alert("Copy करण्यासाठी लेखन उपलब्ध नाही.");
+    return;
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert("लेखन Copy झाले!"))
+      .catch(() => alert("Copy करता आले नाही."));
+  } else {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+
+    try {
+      document.execCommand("copy");
+      alert("लेखन Copy झाले!");
+    } catch (error) {
+      alert("Copy करता आले नाही.");
+    }
+
+    area.remove();
+  }
+}
+
+function twClearAll() {
+  document.getElementById("twClass").value = "";
+  document.getElementById("twText").value = "";
+
+  document.getElementById("twPromptOutput").textContent = "";
+  document.getElementById("twPromptOutput").style.display = "none";
+
+  document.getElementById("twOutput").textContent =
+    "तुमचे AI लेखन येथे दिसेल.";
+
+  twHistory = [];
+}
+
 </script>
 </body>
 </html>    </script>
