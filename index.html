@@ -589,7 +589,13 @@ function addChatMessage(text, type, withActions) {
   messages.scrollTop = messages.scrollHeight;
   return bubble;
 }
-
+function cleanAIAnswer(text) {
+  return String(text)
+    .replace(/[*#]/g, "")
+    .replace(/`/g, "")
+    .replace(/_{1,2}/g, "")
+    .trim();
+}
 function speakChatText(text) {
   if (!("speechSynthesis" in window)) return alert("या ब्राउझरमध्ये आवाज सुविधा उपलब्ध नाही.");
   speechSynthesis.cancel();
