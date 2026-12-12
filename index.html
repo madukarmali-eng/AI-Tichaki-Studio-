@@ -440,13 +440,65 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
   <button type="button" class="action" onclick="studentClearAll()">सर्व माहिती Clear करा</button>
 </section>
 
+
 <section class="panel" id="panel-teachermode">
-<h2>Teacher Mode</h2><p class="desc">शिक्षकांचे नियोजन, अध्यापन, मूल्यमापन आणि शालेय कामकाज सोपे करा.</p>
-<label>शिक्षक सुविधा</label><select id="teacherModeType"><option>दैनिक अध्यापन नियोजन</option><option>पाठ नियोजन</option><option>अध्यापन साहित्य</option><option>विद्यार्थी मूल्यमापन</option><option>वर्ग व्यवस्थापन</option><option>शैक्षणिक अहवाल</option><option>नवीन शैक्षणिक उपक्रम</option></select>
-<label>इयत्ता / विषय</label><input id="teacherModeClass" placeholder="उदा. इयत्ता चौथी – गणित">
-<label>आवश्यक माहिती</label><textarea id="teacherModeText" placeholder="तपशील लिहा..."></textarea>
-<button type="button" class="action" onclick="makePrompt('teacherMode')">शिक्षक Prompt तयार करा</button><div class="output" id="teacherModeOutput"></div>
+  <h2>AI Teacher Mode</h2>
+  <p class="desc">शिक्षकांचे अध्यापन, नियोजन, मूल्यमापन आणि शालेय व्यवस्थापनासाठी संपूर्ण AI सहाय्य.</p>
+
+  <label>शिक्षक सुविधा निवडा</label>
+  <select id="teacherModeType">
+    <option>दैनिक अध्यापन नियोजन</option>
+    <option>पाठ नियोजन</option>
+    <option>वार्षिक नियोजन</option>
+    <option>मासिक नियोजन</option>
+    <option>घटकनिहाय नियोजन</option>
+    <option>अध्ययन निष्पत्ती व क्षमता आधारित प्रश्न</option>
+    <option>अध्यापन साहित्य</option>
+    <option>विद्यार्थी मूल्यमापन</option>
+    <option>प्रश्नपत्रिका निर्मिती</option>
+    <option>विद्यार्थ्यांची निकालपत्रके</option>
+    <option>वर्ग व्यवस्थापन</option>
+    <option>शैक्षणिक अहवाल</option>
+    <option>शालेय उपक्रमांचे अहवाल</option>
+    <option>नवीन शैक्षणिक उपक्रम</option>
+    <option>पालक सभेचे नियोजन</option>
+    <option>शैक्षणिक निरीक्षण अहवाल</option>
+    <option>शाळा व्यवस्थापन समिती सभा नियोजन</option>
+    <option>शाळा व्यवस्थापन समिती सभेची विषयपत्रिका</option>
+    <option>शाळा व्यवस्थापन समिती सभेचे ठराव लेखन</option>
+    <option>शाळा व्यवस्थापन समिती सभेचे इतिवृत्त</option>
+  </select>
+
+  <label>शाळेचे नाव (ऐच्छिक)</label>
+  <input id="teacherSchool" placeholder="उदा. जिल्हा परिषद प्राथमिक शाळा">
+
+  <label>इयत्ता / विषय</label>
+  <input id="teacherModeClass" placeholder="उदा. इयत्ता चौथी – गणित">
+
+  <label>शैक्षणिक वर्ष / दिनांक (लागू असल्यास)</label>
+  <input id="teacherDate" placeholder="उदा. शैक्षणिक वर्ष 2026-27">
+
+  <label>आवश्यक माहिती / सूचना</label>
+  <textarea id="teacherModeText" rows="5" placeholder="आपली आवश्यकता, विषय, विद्यार्थ्यांची संख्या किंवा इतर तपशील लिहा..."></textarea>
+
+  <button type="button" class="action" onclick="teacherMakePrompt()">
+    शिक्षक Prompt तयार करा
+  </button>
+
+  <button type="button" class="action" id="teacherGenerateBtn" onclick="teacherGenerateAI()">
+    AI कडून काम तयार करा
+  </button>
+
+  <div class="output" id="teacherPromptOutput" style="display:none;"></div>
+
+  <h3>AI Teacher परिणाम</h3>
+  <div class="output" id="teacherModeOutput">तयार केलेले साहित्य येथे दिसेल.</div>
+
+  <button type="button" class="action" onclick="teacherCopyResult()">मजकूर Copy करा</button>
+
+  <button type="button" class="action" onclick="teacherClearAll()">सर्व माहिती Clear करा</button>
 </section>
+
 
 <section class="panel" id="panel-special">
 <h2>विशेष शैक्षणिक सुविधा</h2><p class="desc">समावेशित आणि बहुभाषिक शिक्षणासाठी सहाय्यक साधने.</p>
@@ -1411,6 +1463,195 @@ function studentClearAll() {
 
   studentHistory = [];
 }
-      </script>
+   
+/* AI Teacher Mode - Tab 8 */
+
+let teacherModeHistory = [];
+
+function teacherBuildPrompt() {
+  const type = document.getElementById("teacherModeType").value;
+  const school = document.getElementById("teacherSchool").value.trim();
+  const grade = document.getElementById("teacherModeClass").value.trim();
+  const date = document.getElementById("teacherDate").value.trim();
+  const details = document.getElementById("teacherModeText").value.trim();
+
+  if (!details) {
+    alert("कृपया आवश्यक माहिती किंवा सूचना लिहा.");
+    return "";
+  }
+
+  let specialInstructions = "";
+
+  if (type.includes("शाळा व्यवस्थापन समिती")) {
+    specialInstructions = `
+SMC सभेसाठी विशेष सूचना:
+1. सभेचे योग्य नियोजन आणि स्पष्ट विषयपत्रिका तयार करा.
+2. सभेची तारीख, वेळ आणि ठिकाण उपलब्ध माहितीवरूनच लिहा.
+3. प्रत्यक्ष सभेत झालेले निर्णयच ठराव म्हणून लिहा.
+4. निर्णयांची माहिती दिलेली नसेल तर रिकामी जागा किंवा सूचना द्या.
+5. काल्पनिक ठराव, उपस्थिती किंवा इतिवृत्त तयार करू नका.
+6. आवश्यक असल्यास अध्यक्ष, सचिव आणि सदस्यांसाठी जागा ठेवा.
+7. पुढील कार्यवाही, जबाबदार व्यक्ती आणि कालमर्यादा स्वतंत्र दाखवा.
+`;
+  } else if (type === "प्रश्नपत्रिका निर्मिती") {
+    specialInstructions = `
+प्रश्नपत्रिका तयार करताना:
+1. इयत्तेनुसार योग्य प्रश्न द्या.
+2. सोपे, मध्यम आणि आव्हानात्मक प्रश्न समाविष्ट करा.
+3. गुण आणि वेळ नमूद करा.
+4. शेवटी स्वतंत्र उत्तरसूची द्या.
+`;
+  } else if (type === "विद्यार्थ्यांची निकालपत्रके") {
+    specialInstructions = `
+निकालपत्रक तयार करताना:
+1. विद्यार्थी नाव, विषय, गुण आणि एकूण गुण यांचा तक्ता द्या.
+2. दिलेल्या गुणांवरूनच टक्केवारी काढा.
+3. माहिती उपलब्ध नसल्यास रिकामी जागा ठेवा.
+4. काल्पनिक विद्यार्थी किंवा गुण तयार करू नका.
+`;
+  } else if (type.includes("मूल्यमापन")) {
+    specialInstructions = `
+मूल्यमापनासाठी:
+1. अध्ययन निष्पत्तीनुसार प्रश्न तयार करा.
+2. मौखिक, लेखी आणि कृतीआधारित मूल्यमापन द्या.
+3. विद्यार्थ्यांच्या प्रगतीसाठी अभिप्राय द्या.
+`;
+  }
+
+  return `तुम्ही अनुभवी प्राथमिक शिक्षक, मुख्याध्यापक आणि शैक्षणिक नियोजन तज्ज्ञ आहात.
+
+शिक्षक सुविधा: ${type}
+शाळेचे नाव: ${school || "माहिती दिलेली नाही"}
+इयत्ता / विषय: ${grade || "लागू नाही"}
+शैक्षणिक वर्ष / दिनांक: ${date || "माहिती दिलेली नाही"}
+
+शिक्षकांनी दिलेली माहिती:
+${details}
+
+विशेष सूचना:
+${specialInstructions}
+
+लेखन करताना खालील नियम पाळा:
+1. शुद्ध, सोपी आणि व्याकरणदृष्ट्या योग्य मराठी वापरा.
+2. योग्य शीर्षक आणि उपशीर्षके द्या.
+3. आवश्यकतेनुसार तक्ते आणि मुद्दे वापरा.
+4. प्रत्यक्ष शालेय कामकाजासाठी उपयोगी आणि व्यवस्थित मजकूर द्या.
+5. लागू नसलेली माहिती जबरदस्तीने समाविष्ट करू नका.
+6. नियम किंवा शासन निर्णयाचा संदर्भ देताना खात्री नसल्यास क्रमांक किंवा तारीख बनवू नका.
+7. अपूर्ण माहिती असल्यास ती स्पष्ट करा.
+
+आता निवडलेल्या शिक्षक सुविधेनुसार संपूर्ण साहित्य तयार करा.`;
+}
+
+function teacherMakePrompt() {
+  const prompt = teacherBuildPrompt();
+  if (!prompt) return;
+
+  const box = document.getElementById("teacherPromptOutput");
+  box.style.display = "block";
+  box.textContent = prompt;
+}
+
+async function teacherGenerateAI() {
+  const prompt = teacherBuildPrompt();
+  if (!prompt) return;
+
+  const btn = document.getElementById("teacherGenerateBtn");
+  const output = document.getElementById("teacherModeOutput");
+
+  btn.disabled = true;
+  btn.textContent = "AI काम तयार करत आहे...";
+  output.textContent = "कृपया थोडा वेळ थांबा...";
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        question: prompt,
+        grade: document.getElementById("teacherModeClass").value.trim(),
+        subject: document.getElementById("teacherModeType").value,
+        language: "मराठी",
+        history: teacherModeHistory.slice(-10)
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.error || data.message || "AI सेवा उपलब्ध नाही."
+      );
+    }
+
+    if (!data.answer) {
+      throw new Error("AI कडून उत्तर मिळाले नाही.");
+    }
+
+    output.textContent = data.answer;
+
+    teacherModeHistory.push(
+      { role: "user", content: prompt },
+      { role: "assistant", content: data.answer }
+    );
+
+    teacherModeHistory = teacherModeHistory.slice(-10);
+
+  } catch (error) {
+    output.textContent = "त्रुटी: " + error.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "AI कडून काम तयार करा";
+  }
+}
+
+function teacherCopyResult() {
+  const text = document.getElementById("teacherModeOutput").textContent;
+
+  if (!text || text === "तयार केलेले साहित्य येथे दिसेल.") {
+    alert("Copy करण्यासाठी मजकूर उपलब्ध नाही.");
+    return;
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert("मजकूर Copy झाला!"))
+      .catch(() => alert("Copy करता आले नाही."));
+  } else {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+
+    try {
+      document.execCommand("copy");
+      alert("मजकूर Copy झाला!");
+    } catch (error) {
+      alert("Copy करता आले नाही.");
+    }
+
+    area.remove();
+  }
+}
+
+function teacherClearAll() {
+  document.getElementById("teacherModeType").selectedIndex = 0;
+  document.getElementById("teacherSchool").value = "";
+  document.getElementById("teacherModeClass").value = "";
+  document.getElementById("teacherDate").value = "";
+  document.getElementById("teacherModeText").value = "";
+
+  const promptBox = document.getElementById("teacherPromptOutput");
+  promptBox.textContent = "";
+  promptBox.style.display = "none";
+
+  document.getElementById("teacherModeOutput").textContent =
+    "तयार केलेले साहित्य येथे दिसेल.";
+
+  teacherModeHistory = [];
+}
+   </script>
 </body>
 </html>    
