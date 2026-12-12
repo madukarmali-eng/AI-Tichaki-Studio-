@@ -553,10 +553,50 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 <div class="tile"><b>📋 प्रश्नपत्रिका</b><small>सराव संच आणि प्रश्नपत्रिका.</small></div>
 <div class="tile"><b>👨‍🏫 शिक्षक संदर्भ</b><small>शिक्षकांसाठी मार्गदर्शक साहित्य.</small></div>
 </div>
-<label>साहित्याचा दुवा (URL)</label><input id="libraryUrl" type="url" placeholder="https://...">
-<button type="button" class="action" onclick="openLibraryLink()">दुवा उघडा</button>
-<p class="note">या विभागात साहित्य अपलोड/व्यवस्थापन करण्यासाठी पुढील टप्प्यात सुरक्षित संग्रह किंवा डेटाबेस जोडावा लागेल.</p>
+
+<section class="panel" id="panel-library">
+
+  <h2>📚 AI Digital Library</h2>
+
+  <p class="desc">
+    विद्यार्थी आणि शिक्षकांसाठी सुरक्षित डिजिटल शैक्षणिक संग्रह.
+  </p>
+
+  <div class="tile" style="padding:20px;text-align:center;">
+
+    <h3>🔐 Google Login</h3>
+
+    <p>
+      आपला वैयक्तिक डिजिटल संग्रह वापरण्यासाठी
+      Google Account ने Login करा.
+    </p>
+
+    <div id="googleLoginButton"
+         style="display:flex;justify-content:center;margin:20px 0;">
+    </div>
+
+    <div id="libraryLoginStatus"
+         class="result"
+         style="display:none;margin-top:15px;">
+    </div>
+
+    <button type="button"
+            class="secondary"
+            onclick="libraryLogout()"
+            id="libraryLogoutBtn"
+            style="display:none;margin-top:12px;">
+      Logout
+    </button>
+
+  </div>
+
+  <p class="note">
+    आपला डेटा सुरक्षित ठेवण्यासाठी Google Login आवश्यक आहे.
+    डेटा 30 दिवसांनंतर कालबाह्य होईल.
+  </p>
+
 </section>
+
 </main>
 
 <footer class="app-footer">
