@@ -585,13 +585,77 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 
 <!-- AI Digital Library Admin Panel -->
 
-<div id="libraryAdminPanel" style="display:none;margin-top:20px;">
 
-  <h3>📚 नवीन पुस्तक / साहित्य जोडा</h3>
 
-  <label>साहित्याचे नाव</label>
-  <input id="libraryTitle" type="text"
-         placeholder="पुस्तकाचे नाव">
+<!-- TAB 10: DIGITAL LIBRARY -->
+<section id="panel-10" class="panel">
+
+  <div class="library-container">
+    <h2>📚 Digital Library</h2>
+
+    <div class="library-card">
+      <div class="library-icon">📖</div>
+
+      <h3>बालभारती पाठ्यपुस्तक ग्रंथालय</h3>
+
+      <p>
+        इयत्ता पहिली ते आठवीची अधिकृत
+        बालभारती पाठ्यपुस्तके येथे वाचा.
+      </p>
+
+      <a
+        href="https://ebooks.ebalbharati.in/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="library-btn">
+        📚 बालभारती पुस्तके उघडा
+      </a>
+
+    </div>
+  </div>
+
+</section>
+
+<style>
+.library-container {
+  padding: 20px;
+  text-align: center;
+}
+
+.library-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 25px 15px;
+  margin: 20px auto;
+  max-width: 500px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+.library-icon {
+  font-size: 55px;
+  margin-bottom: 12px;
+}
+
+.library-card h3 {
+  color: #174b8c;
+}
+
+.library-card p {
+  color: #444;
+  line-height: 1.7;
+}
+
+.library-btn {
+  display: inline-block;
+  background: #1769aa;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 15px;
+}
+</style>
 
   <label>साहित्याचा प्रकार</label>
   <select id="libraryCategory">
