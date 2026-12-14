@@ -314,37 +314,3 @@ async function libraryEditBook(book) {
     libraryMessage("त्रुटी: " + error.message);
   }
 }
-
-async function libraryDeleteBook(id) {
-  if (!libraryGoogleToken || !id) return;
-  if (!confirm("हे साहित्य कायमचे हटवायचे आहे का?")) return;
-
-  try {
-    const response = await fetch(
-      "/api/library?id=" + encodeURIComponent(id),
-      {
-        method: "DELETE",
-        headers: {
-          "Authorization": "Bearer " + libraryGoogleToken
-        }
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || data.error || "साहित्य हटवता आले नाही.");
-    }
-
-    libraryMessage("✅ साहित्य हटवले.");
-    await libraryLoadBooks();
-
-  } catch (error) {
-    libraryMessage("त्रुटी: " + error.message);
-  }
-}
-
-window.addEventListener("load", () => {
-  initializeGoogleLogin();
-  libraryLoadBooks();
-});
