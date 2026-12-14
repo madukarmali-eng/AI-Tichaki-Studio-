@@ -648,8 +648,27 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 "use strict";
 
 /* सर्व 10 टॅब बदलण्यासाठी एकच नियंत्रित क्लिक इव्हेंट */
-const target = document.getElementById("panel-" + btn.dataset.tab);
-if (!target) return;
+
+const tabs = document.querySelectorAll(".tab");
+const panels = document.querySelectorAll("main .panel");
+
+tabs.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = document.getElementById("panel-" + btn.dataset.tab);
+    if (!target) return;
+
+    tabs.forEach((tab) =>
+      tab.classList.toggle("active", tab === btn)
+    );
+
+    panels.forEach((panel) =>
+      panel.classList.toggle("active", panel === target)
+    );
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
   });
 });
 
