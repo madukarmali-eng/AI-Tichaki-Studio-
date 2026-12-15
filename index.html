@@ -675,10 +675,22 @@ function goHome() {
 function val(id) {
   return document.getElementById(id)?.value?.trim() || "माहिती दिलेली नाही";
 }
-
-function showOutput(id, text) {
+  function showOutput(id, text) {
   const el = document.getElementById(id);
   if (!el) return;
+
+  let cleanText = String(text || "");
+
+  cleanText = cleanText
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/\*+/g, "")
+    .replace(/^#{1,6}\s*/gm, "")
+    .replace(/^\s*[-_]{3,}\s*$/gm, "")
+    .replace(/^\s*[-•]\s+/gm, "• ");
+
+  el.textContent = cleanText;
+  el.style.whiteSpace = "pre-wrap";
+}
 
   let safe = String(text || "")
     .replace(/&/g, "&amp;")
