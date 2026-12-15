@@ -701,21 +701,7 @@ function val(id) {
   el.style.whiteSpace = "pre-wrap";
 }
 
-  let safe = String(text || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 
-  safe = safe
-    .replace(/&lt;br\s*\/?&gt;/gi, "<br>")
-    .replace(/^###\s+(.+)$/gm, "<h3>$1</h3>")
-    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*(.*?)\*/g, "<em>$1</em>")
-    .replace(/\n/g, "<br>");
-
-  el.innerHTML = safe;
-}
 function makePrompt(kind) {
   let prompt = "";
   if (kind === "mind") {
