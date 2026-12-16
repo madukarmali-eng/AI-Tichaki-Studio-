@@ -317,7 +317,43 @@ document.getElementById("mindStudentClass").value;
 <section class="panel" id="panel-voice">
 <h2>AI Voice Studio</h2><p class="desc">मजकूर, कविता किंवा शैक्षणिक माहिती आवाजात ऐका.</p>
 <label>आवाजासाठी मजकूर</label><textarea id="voiceText" placeholder="येथे मराठी / हिंदी / इंग्रजी मजकूर लिहा..."></textarea>
-<label>भाषा</label><select id="voiceLang"><option>मराठी</option><option>हिंदी</option><option>English</option></select>
+
+<label>भाषा</label>
+<select id="voiceLang">
+  <option value="mr-IN">मराठी</option>
+  <option value="hi-IN">हिंदी</option>
+  <option value="en-US">English</option>
+  <option value="as-IN">आसामी</option>
+  <option value="bn-IN">बंगाली</option>
+  <option value="brx-IN">बोडो</option>
+  <option value="doi-IN">डोगरी</option>
+  <option value="gu-IN">गुजराती</option>
+  <option value="kn-IN">कन्नड</option>
+  <option value="ks-IN">काश्मिरी</option>
+  <option value="kok-IN">कोंकणी</option>
+  <option value="mai-IN">मैथिली</option>
+  <option value="ml-IN">मल्याळम</option>
+  <option value="mni-IN">मणिपुरी</option>
+  <option value="ne-IN">नेपाळी</option>
+  <option value="or-IN">ओडिया</option>
+  <option value="pa-IN">पंजाबी</option>
+  <option value="sa-IN">संस्कृत</option>
+  <option value="sat-IN">संथाली</option>
+  <option value="sd-IN">सिंधी</option>
+  <option value="ta-IN">तमिळ</option>
+  <option value="te-IN">तेलुगू</option>
+  <option value="ur-IN">उर्दू</option>
+  <option value="zh-CN">चिनी</option>
+  <option value="ja-JP">जपानी</option>
+  <option value="ru-RU">रशियन</option>
+  <option value="fr-FR">फ्रेंच</option>
+  <option value="de-DE">जर्मन</option>
+  <option value="es-ES">स्पॅनिश</option>
+  <option value="ar-SA">अरबी</option>
+  <option value="ko-KR">कोरियन</option>
+  <option value="pt-PT">पोर्तुगीज</option>
+</select>
+
 <button type="button" class="action" onclick="speakText()">🔊 मजकूर ऐका</button><button type="button" class="action secondary" onclick="speechStop()">थांबवा</button>
 <p class="note">ही सुविधा ब्राउझरच्या उपलब्ध Text-to-Speech आवाजावर चालते. अधिक नैसर्गिक AI आवाजासाठी स्वतंत्र Voice API जोडावी लागेल.</p>
 </section>
