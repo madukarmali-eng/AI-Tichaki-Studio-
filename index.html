@@ -231,7 +231,20 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
 <div class="mind-fields">
 <div><label for="mindStudentName">विद्यार्थ्याचे पूर्ण नाव *</label><input id="mindStudentName" maxlength="80" placeholder="विद्यार्थ्याचे नाव"></div>
 <div><label for="mindSchoolName">शाळेचे नाव *</label><input id="mindSchoolName" maxlength="120" placeholder="शाळेचे पूर्ण नाव"></div>
-<div><label for="mindStudentClass">इयत्ता</label><input id="mindStudentClass" value="दहावी" readonly></div>
+
+<div>
+  <label for="mindStudentClass">इयत्ता निवडा *</label>
+  <select id="mindStudentClass" required>
+    <option value="">इयत्ता निवडा</option>
+    <option value="पाचवी">इयत्ता 5वी</option>
+    <option value="सहावी">इयत्ता 6वी</option>
+    <option value="सातवी">इयत्ता 7वी</option>
+    <option value="आठवी">इयत्ता 8वी</option>
+    <option value="नववी">इयत्ता 9वी</option>
+    <option value="दहावी">इयत्ता 10वी</option>
+  </select>
+</div>
+
 <div><label for="mindTestDate">दिनांक</label><input id="mindTestDate" type="date"></div>
 </div>
 <p class="note">सूचना: सर्व प्रश्न सोडवा. प्रत्येक प्रश्नासाठी एकच योग्य पर्याय निवडा. चाचणी सुरू केल्यानंतर वेळ मोजली जाईल.</p>
