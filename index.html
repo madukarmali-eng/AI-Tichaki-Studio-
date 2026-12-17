@@ -2259,20 +2259,37 @@ function speakVoiceText() {
     return alert("या ब्राउझरमध्ये TTS सुविधा उपलब्ध नाही.");
   }
 
-  window.speechSynthesis.cancel();
+  
+window.speechSynthesis.cancel();
 
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = language;
-  utterance.rate = 0.9;
-  utterance.pitch = 1;
+const synth = window.speechSynthesis;
+const voices = synth.getVoices();l
 
-  window.speechSynthesis.speak(utterance);
+let voices = synth.getVoices();
+
+const baseLang = language.split("-")[0].toLowerCase();
+
+let selectedVoice = voices.find(v =>
+  v.lang.toLowerCase() === language.toLowerCase()
+);
+
+if (!selectedVoice) {
+  selectedVoice = voices.find(v =>
+    v.lang.toLowerCase().split("-")[0] === baseLang
+  );
 }
 
-function speechStop() {
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
+if (!selectedVoice) {
+  return alert("या भाषेचा आवाज Chrome मध्ये उपलब्ध नाही.");
+}
+
+utterance.voice = selectedVoice;
+utterance.lang = selectedVoice.lang;
+utterance.rate = 0.9;
+utterance.pitch = 1;
+
+synth.speak(utterance);
+
 }
 
 </script>
