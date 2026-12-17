@@ -2280,11 +2280,11 @@ if (!selectedVoice) {
   return alert("या भाषेचा आवाज Chrome मध्ये उपलब्ध नाही.");
 }
 
+const utterance = new SpeechSynthesisUtterance(text);
 utterance.voice = selectedVoice;
 utterance.lang = selectedVoice.lang;
 utterance.rate = 0.9;
 utterance.pitch = 1;
-
 synth.speak(utterance);
 
 }
