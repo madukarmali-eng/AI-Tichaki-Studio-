@@ -2247,6 +2247,7 @@ function libraryLogout() {
 
 window.addEventListener("load", initializeGoogleLogin);
   
+
 function speakText() {
   const text = document.getElementById("voiceText").value.trim();
   const lang = document.getElementById("voiceLang").value;
@@ -2257,16 +2258,23 @@ function speakText() {
   }
 
   if (!window.speechSynthesis) {
-    alert("तुमच्या ब्राउझरमध्ये आवाजाची सुविधा उपलब्ध नाही.");
+    alert("या ब्राउझरमध्ये TTS सुविधा उपलब्ध नाही.");
     return;
   }
 
-  window.speechSynthesis.cancel();
+  const synth = window.speechSynthesis;
+  synth.cancel();
 
-  const voices = window.speechSynthesis.getVoices();
+  let voices = synth.getVoices();
 
-  if (!voices.length) {
-    alert("मोबाइलचे TTS आवाज लोड झालेले नाहीत. पेज पुन्हा उघडा.");
+  if (voices.length === 0) {
+    alert("आवाज लोड होत आहेत. कृपया काही सेकंदांनी पुन्हा प्रयत्न करा.");
+    
+    const loadHandler = () => {
+      voices = synth.getVoices();
+    };
+
+    synth.addEventListener("voiceschanged", loadHandler, { once: true });
     return;
   }
 
@@ -2275,24 +2283,24 @@ function speakText() {
   );
 
   if (!voice) {
-    const baseLang = lang.split("-")[0].toLowerCase();
+    const base = lang.split("-")[0].toLowerCase();
     voice = voices.find(v =>
-      v.lang.toLowerCase().split("-")[0] === baseLang
+      v.lang.toLowerCase().split("-")[0] === base
     );
   }
 
   if (!voice) {
-    alert("निवडलेल्या भाषेचा आवाज मोबाइलमध्ये उपलब्ध नाही.");
+    alert("या भाषेचा आवाज मोबाइलमध्ये उपलब्ध नाही. Google Speech Services मध्ये तो डाउनलोड करा.");
     return;
   }
 
   const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = voice.lang;
   speech.voice = voice;
+  speech.lang = voice.lang;
   speech.rate = 0.9;
   speech.pitch = 1;
 
-  window.speechSynthesis.speak(speech);
+  synth.speak(speech);
 }
 
 function speechStop() {
