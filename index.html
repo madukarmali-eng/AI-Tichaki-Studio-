@@ -2246,6 +2246,59 @@ function libraryLogout() {
 }
 
 window.addEventListener("load", initializeGoogleLogin);
+  
+function speakText() {
+  const text = document.getElementById("voiceText").value.trim();
+  const lang = document.getElementById("voiceLang").value;
+
+  if (!text) {
+    alert("कृपया आवाजासाठी मजकूर लिहा.");
+    return;
+  }
+
+  if (!window.speechSynthesis) {
+    alert("तुमच्या ब्राउझरमध्ये आवाजाची सुविधा उपलब्ध नाही.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const voices = window.speechSynthesis.getVoices();
+
+  if (!voices.length) {
+    alert("मोबाइलचे TTS आवाज लोड झालेले नाहीत. पेज पुन्हा उघडा.");
+    return;
+  }
+
+  let voice = voices.find(v =>
+    v.lang.toLowerCase() === lang.toLowerCase()
+  );
+
+  if (!voice) {
+    const baseLang = lang.split("-")[0].toLowerCase();
+    voice = voices.find(v =>
+      v.lang.toLowerCase().split("-")[0] === baseLang
+    );
+  }
+
+  if (!voice) {
+    alert("निवडलेल्या भाषेचा आवाज मोबाइलमध्ये उपलब्ध नाही.");
+    return;
+  }
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = voice.lang;
+  speech.voice = voice;
+  speech.rate = 0.9;
+  speech.pitch = 1;
+
+  window.speechSynthesis.speak(speech);
+}
+
+function speechStop() {
+  window.speechSynthesis.cancel();
+}
+
 </script>
 </body>
 </html>    
