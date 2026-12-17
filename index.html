@@ -2264,7 +2264,7 @@ window.speechSynthesis.cancel();
 
 const synth = window.speechSynthesis;
 const voices = synth.getVoices();
- alert("एकूण आवाज: " + voices.length); (v => v.lang + " - " + v.name).join("\n"));const baseLang = language.split("-")[0].toLowerCase();
+ (v => v.lang + " - " + v.name).join("\n"));const baseLang = language.split("-")[0].toLowerCase();
 
 let selectedVoice = voices.find(v =>
   v.lang.toLowerCase() === language.toLowerCase()
