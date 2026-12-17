@@ -2263,10 +2263,7 @@ function speakVoiceText() {
 window.speechSynthesis.cancel();
 
 const synth = window.speechSynthesis;
-const voices = synth.getVoices();l
-
-let voices = synth.getVoices();
-
+const voices = synth.getVoices();
 const baseLang = language.split("-")[0].toLowerCase();
 
 let selectedVoice = voices.find(v =>
