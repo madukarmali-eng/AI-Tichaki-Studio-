@@ -1142,7 +1142,11 @@ function speakLastChatAnswer() {
   speakChatText(lastChatAnswer);
 }
 function stopChatVoice() {
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  if (chatSarvamAudio) {
+    chatSarvamAudio.pause();
+    chatSarvamAudio.currentTime = 0;
+    chatSarvamAudio = null;
+  }
 }
 
 function newChat() {
