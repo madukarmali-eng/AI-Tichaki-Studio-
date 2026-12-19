@@ -1,58 +1,303 @@
-/* सुंदर गोलाकार टॅब डिझाइन */
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI टिचकी STUDIO</title>
 
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f7ff;
+ color:#222;
+}
+
+/* HEADER DESIGN */
+.studio-header{
+ text-align:center;
+ padding:45px 10px 55px;
+ color:white;
+ background:linear-gradient(120deg,#29217f,#673bd0,#079dc4);
+ border-radius:0 0 48px 48px;
+}
+
+.studio-header h1{
+ font-size:clamp(35px,7vw,62px);
+ font-weight:400;
+ margin:12px 0 30px;
+}
+
+.studio-header p{
+ font-size:clamp(19px,4vw,32px);
+ margin:0;
+}
+
+.progress-title{
+ text-align:center;
+ color:#a51f2b;
+ font-size:clamp(24px,5vw,40px);
+ font-weight:bold;
+ padding:25px 5px 15px;
+}
+
+/* MOVING CREDIT */
+.moving-strip{
+ overflow:hidden;
+ white-space:nowrap;
+ background:white;
+ border-bottom:3px solid #a51f2b;
+ padding:12px 0;
+}
+
+.moving-text{
+ display:inline-block;
+ padding-left:100%;
+ color:#a51f2b;
+ font-size:clamp(18px,4vw,28px);
+ font-weight:bold;
+ animation:studioScroll 18s linear infinite;
+}
+
+@keyframes studioScroll{
+ from{transform:translateX(0)}
+ to{transform:translateX(-100%)}
+}
+
+/* TEN TAB CARDS */
 .studio-tabs{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:14px;
-    padding:16px;
-    background:#f3f7ff;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+ padding:16px;
+ background:#f3f7ff;
 }
 
 .tab-card{
-    min-height:175px;
-    border:3px solid #65bfd5;
-    border-radius:30px;
-    background:linear-gradient(145deg,#ffffff,#e3f3ff);
-    color:#b32635;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    gap:14px;
-    padding:14px 8px;
-    font-size:clamp(18px,4vw,27px);
-    font-weight:600;
-    text-align:center;
-    box-shadow:0 4px 10px rgba(30,100,150,0.12);
-    transition:0.25s;
+ min-height:165px;
+ border:3px solid #65bfd5;
+ border-radius:30px;
+ background:linear-gradient(145deg,#fff,#e3f3ff);
+ color:#b32635;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ gap:13px;
+ padding:14px 8px;
+ font-size:clamp(17px,4vw,26px);
+ font-weight:600;
+ text-align:center;
+ box-shadow:0 4px 10px rgba(30,100,150,.12);
+ cursor:pointer;
 }
 
-.tab-card .tab-icon{
-    font-size:46px;
-}
+.tab-card .tab-icon{font-size:45px}
 
 .tab-card.active{
-    border:4px solid #087da9;
-    background:linear-gradient(145deg,#b8ecff,#81d4f5);
-    box-shadow:0 5px 16px rgba(0,100,160,0.22);
+ border:4px solid #087da9;
+ background:linear-gradient(145deg,#b8ecff,#81d4f5);
+ box-shadow:0 5px 16px rgba(0,100,160,.22);
 }
 
-.tab-card:active{
-    transform:scale(0.97);
+main{padding:12px}
+
+.panel{
+ display:none;
+ background:white;
+ border-radius:18px;
+ padding:16px;
+ margin-bottom:15px;
+ box-shadow:0 3px 12px #0001;
+}
+
+.panel.active{display:block}
+
+h2{color:#173c82;font-size:23px}
+
+h3{color:#5431a0}
+
+textarea,input,select{
+ width:100%;
+ padding:12px;
+ border:1px solid #aaa;
+ border-radius:9px;
+ margin:8px 0 12px;
+ font-size:16px;
+}
+
+button.action{
+ border:0;
+ padding:12px 16px;
+ border-radius:9px;
+ background:#2149a2;
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ margin:4px 2px;
+}
+
+button.secondary{background:#7042a8}
+
+.output{
+ background:#f1f5ff;
+ padding:13px;
+ border-radius:10px;
+ min-height:45px;
+ margin-top:12px;
+ white-space:pre-wrap;
+}
+
+.card{
+ background:#f1f7ff;
+ border:1px solid #b6dce9;
+ border-radius:15px;
+ padding:14px;
+ margin:12px 0;
+}
+
+footer{
+ background:#102c75;
+ color:white;
+ text-align:center;
+ padding:20px;
+ margin-top:20px;
 }
 
 @media(max-width:380px){
-    .tab-card{
-        min-height:145px;
-        border-radius:25px;
-        font-size:17px;
-    }
+ .studio-tabs{gap:8px;padding:9px}
+ .tab-card{
+  min-height:140px;
+  border-radius:24px;
+  font-size:17px;
+ }
+ .tab-card .tab-icon{font-size:37px}
 }
-<!-- TAB 2 AI CHAT STUDIO -->
+</style>
+</head>
+
+<body>
+
+<!-- MAIN HEADER -->
+<header class="studio-header">
+ <h1>AI टिचकी STUDIO</h1>
+ <p>एक टिचकी, ज्ञानाची नवी दिशा!</p>
+</header>
+
+<div class="progress-title">
+ एक पाऊल प्रगतीकडे... 🌱
+</div>
+
+<div class="moving-strip">
+ <div class="moving-text">
+ © AI टिचकी Digital Studio |
+ Created by कवी काव्यकुंज
+ (मधुकर नाना माळी), सोलापूर
+ </div>
+</div>
+
+<!-- TEN TABS -->
+<nav class="studio-tabs" id="mainNav">
+
+<button class="tab-card active" data-tab="image">
+<span class="tab-icon">🖼️</span>
+<span>1. AI Image Studio</span>
+</button>
+
+<button class="tab-card" data-tab="chat">
+<span class="tab-icon">💬</span>
+<span>2. AI Chat Studio</span>
+</button>
+
+<button class="tab-card" data-tab="mind">
+<span class="tab-icon">🧠</span>
+<span>3. AI Mind Studio</span>
+</button>
+
+<button class="tab-card" data-tab="voice">
+<span class="tab-icon">🎙️</span>
+<span>4. AI Voice Studio</span>
+</button>
+
+<button class="tab-card" data-tab="quiz">
+<span class="tab-icon">📝</span>
+<span>5. AI Quiz Maker</span>
+</button>
+
+<button class="tab-card" data-tab="writing">
+<span class="tab-icon">✍️</span>
+<span>6. Teacher & Writing</span>
+</button>
+
+<button class="tab-card" data-tab="student">
+<span class="tab-icon">🎓</span>
+<span>7. Student Learning</span>
+</button>
+
+<button class="tab-card" data-tab="teacher">
+<span class="tab-icon">👨‍🏫</span>
+<span>8. Teacher Mode</span>
+</button>
+
+<button class="tab-card" data-tab="special">
+<span class="tab-icon">🌈</span>
+<span>9. Special Education</span>
+</button>
+
+<button class="tab-card" data-tab="library">
+<span class="tab-icon">📚</span>
+<span>10. Digital Library</span>
+</button>
+
+</nav>
+
+<main>
+
+<!-- TAB 1 IMAGE STUDIO -->
+<section id="image" class="panel active">
+
+<h2>🖼️ AI Image Studio</h2>
+
+<label>चित्रासाठी सूचना लिहा</label>
+<textarea id="imagePrompt" rows="4"
+placeholder="तुम्हाला कोणते चित्र तयार करायचे आहे?"></textarea>
+
+<label>चित्राचा आकार</label>
+<select id="imageSize">
+<option value="1024x1024">1:1 Square</option>
+<option value="1536x1024">16:9 Landscape</option>
+<option value="1024x1536">9:16 Portrait</option>
+</select>
+
+<label>चित्राची शैली</label>
+<select id="imageStyle">
+<option>Realistic</option>
+<option>Cartoon</option>
+<option>3D</option>
+<option>Educational Poster</option>
+<option>Digital Art</option>
+</select>
+
+<button class="action" onclick="generateImage()">
+चित्र तयार करा
+</button>
+
+<button class="action secondary" onclick="clearImage()">
+पुसून टाका
+</button>
+
+<div id="imageOutput" class="output">
+चित्र येथे दिसेल.
+</div>
+
+</section>
+
+<!-- TAB 2 CHAT STUDIO -->
 <section id="chat" class="panel">
 
 <h2>💬 AI Chat Studio</h2>
-
 <p>तुमचा प्रश्न विचारा आणि AI कडून उत्तर मिळवा.</p>
 
 <textarea id="chatPrompt" rows="5"
@@ -75,15 +320,65 @@ AI चे उत्तर येथे दिसेल.
 </div>
 
 </section>
-<!-- TAB 4 AI VOICE STUDIO -->
+
+<!-- TAB 3 MIND STUDIO -->
+<section id="mind" class="panel">
+
+<h2>🧠 AI Mind Studio</h2>
+
+<label>विद्यार्थ्याचे नाव</label>
+<input id="mindStudentName" placeholder="विद्यार्थ्याचे नाव">
+
+<label>इयत्ता</label>
+<select id="mindStudentClass">
+<option>पहिली</option>
+<option>दुसरी</option>
+<option>तिसरी</option>
+<option>चौथी</option>
+<option>पाचवी</option>
+<option>सहावी</option>
+<option>सातवी</option>
+<option>आठवी</option>
+</select>
+
+<label>शाळेचे नाव</label>
+<input id="mindSchool" placeholder="शाळेचे नाव">
+
+<div id="mindQuestion" class="card">
+चाचणी सुरू करण्यासाठी बटण दाबा.
+</div>
+
+<div id="mindOptions"></div>
+
+<p id="mindProgress"></p>
+
+<button class="action" onclick="startMindTest()">
+चाचणी सुरू करा
+</button>
+
+<button class="action secondary" onclick="nextMindQuestion()">
+पुढील प्रश्न
+</button>
+
+<div id="mindResult" class="output"></div>
+
+<div id="mindCertificate" class="card" style="display:none">
+<h3>🏆 प्रमाणपत्र</h3>
+<p id="certificateName"></p>
+<p id="certificateClass"></p>
+<p id="certificateSchool"></p>
+<p>यांनी बुद्धिमत्ता क्षमता सराव चाचणी पूर्ण केली आहे.</p>
+</div>
+
+</section>
+
+<!-- TAB 4 VOICE STUDIO -->
 <section id="voice" class="panel">
 
 <h2>🎙️ AI Voice Studio</h2>
-
 <p>मजकूर लिहा आणि तो आवाजात ऐका.</p>
 
 <label>भाषा निवडा</label>
-
 <select id="voiceLang">
 <option value="mr-IN">मराठी</option>
 <option value="hi-IN">हिंदी</option>
@@ -91,7 +386,6 @@ AI चे उत्तर येथे दिसेल.
 </select>
 
 <label>तुमचा मजकूर लिहा</label>
-
 <textarea id="voiceText" rows="6"
 placeholder="आवाज तयार करण्यासाठी मजकूर लिहा..."></textarea>
 
@@ -108,230 +402,39 @@ placeholder="आवाज तयार करण्यासाठी मजक�
 </div>
 
 </section>
-/* =================================
-   AI TICHKI - CHAT AND VOICE
-================================= */
 
-const VOICE_API =
-"https://ai-tichaki-voice-api.madukarmali.workers.dev";
-
-const CHAT_API = "/api/chat";
-
-let chatAudio = null;
-let chatAudioUrl = null;
-
-let voiceAudio = null;
-let voiceAudioUrl = null;
-
-
-/* CHAT AI ANSWER */
-
-async function sendChat() {
-
-    const prompt = document.getElementById("chatPrompt").value.trim();
-    const output = document.getElementById("chatOutput");
-
-    if (!prompt) {
-        alert("कृपया प्रश्न लिहा.");
-        return;
-    }
-
-    output.textContent = "AI उत्तर तयार करत आहे...";
-
-    try {
-
-        const response = await fetch(CHAT_API, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                message: prompt,
-                prompt: prompt
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error("AI सेवा उपलब्ध नाही.");
-        }
-
-        const data = await response.json();
-
-        const answer =
-            data.reply ||
-            data.response ||
-            data.message ||
-            data.output;
-
-        if (!answer) {
-            throw new Error("उत्तर मिळाले नाही.");
-        }
-
-        output.textContent = answer;
-
-    } catch (error) {
-
-        output.textContent = "त्रुटी: " + error.message;
-
-    }
-}
-
-
-/* CHAT ANSWER VOICE */
-
-async function speakChatText() {
-
-    const text = document.getElementById("chatOutput").textContent.trim();
-
-    if (!text || text === "AI चे उत्तर येथे दिसेल.") {
-        alert("आधी AI चे उत्तर मिळवा.");
-        return;
-    }
-
-    await playSarvamVoice(text, "mr-IN", "chat");
-}
-
-
-function stopChatVoice() {
-
-    if (chatAudio) {
-        chatAudio.pause();
-        chatAudio.currentTime = 0;
-        chatAudio = null;
-    }
-
-    if (chatAudioUrl) {
-        URL.revokeObjectURL(chatAudioUrl);
-        chatAudioUrl = null;
-    }
-}
-
-
-/* VOICE STUDIO */
-
-async function speakText() {
-
-    const text = document.getElementById("voiceText").value.trim();
-    const language = document.getElementById("voiceLang").value;
-
-    if (!text) {
-        alert("कृपया मजकूर लिहा.");
-        return;
-    }
-
-    await playSarvamVoice(text, language, "voice");
-}
-
-
-function speechStop() {
-
-    if (voiceAudio) {
-        voiceAudio.pause();
-        voiceAudio.currentTime = 0;
-        voiceAudio = null;
-    }
-
-    if (voiceAudioUrl) {
-        URL.revokeObjectURL(voiceAudioUrl);
-        voiceAudioUrl = null;
-    }
-
-    document.getElementById("voiceStatus").textContent =
-        "आवाज बंद केला आहे.";
-}
-
-
-/* COMMON SARVAM VOICE FUNCTION */
-
-async function playSarvamVoice(text, language, type) {
-
-    const status = type === "voice"
-        ? document.getElementById("voiceStatus")
-        : document.getElementById("chatOutput");
-
-    if (type === "voice") {
-        speechStop();
-    } else {
-        stopChatVoice();
-    }
-
-    status.textContent = "आवाज तयार होत आहे... कृपया थांबा.";
-
-    try {
-
-        const response = await fetch(VOICE_API, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                text: text,
-                language_code: language
-            })
-        });
-
-        if (!response.ok) {
-            throw new Error("Voice API त्रुटी: " + response.status);
-        }
-
-        const data = await response.json();
-
-        if (!data.audios || !data.audios[0]) {
-            throw new Error("ऑडिओ उपलब्ध नाही.");
-        }
-
-        const binary = atob(data.audios[0]);
-        const bytes = new Uint8Array(binary.length);
-
-        for (let i = 0; i < binary.length; i++) {
-            bytes[i] = binary.charCodeAt(i);
-        }
-
-        const blob = new Blob([bytes], {
-            type: "audio/mpeg"
-        });
-
-        const audioUrl = URL.createObjectURL(blob);
-        const audio = new Audio(audioUrl);
-
-        if (type === "voice") {
-            voiceAudio = audio;
-            voiceAudioUrl = audioUrl;
-        } else {
-            chatAudio = audio;
-            chatAudioUrl = audioUrl;
-        }
-
-        audio.onended = function() {
-            URL.revokeObjectURL(audioUrl);
-
-            if (type === "voice") {
-                voiceAudio = null;
-                voiceAudioUrl = null;
-                status.textContent = "आवाज पूर्ण झाला.";
-            } else {
-                chatAudio = null;
-                chatAudioUrl = null;
-            }
-        };
-
-        audio.onerror = function() {
-            URL.revokeObjectURL(audioUrl);
-            status.textContent = "ऑडिओ चालवता आला नाही.";
-        };
-
-        await audio.play();
-
-        if (type === "voice") {
-            status.textContent = "🔊 आवाज सुरू आहे...";
-        }
-
-    } catch (error) {
-
-        status.textContent =
-            "आवाज तयार करताना त्रुटी: " + error.message;
-
-    }
-}
-
-</script>
+<!-- TAB 5 QUIZ MAKER -->
+<section id="quiz" class="panel">
+
+<h2>📝 AI Quiz Maker</h2>
+
+<label>विषय</label>
+<input id="quizSubject" placeholder="उदा. मराठी, गणित">
+
+<label>इयत्ता</label>
+<select id="quizClass">
+<option>पहिली</option>
+<option>दुसरी</option>
+<option>तिसरी</option>
+<option>चौथी</option>
+<option>पाचवी</option>
+<option>सहावी</option>
+<option>सातवी</option>
+<option>आठवी</option>
+</select>
+
+<label>प्रश्नांची संख्या</label>
+<select id="quizCount">
+<option>5</option>
+<option>10</option>
+<option>15</option>
+<option>20</option>
+</select>
+
+<button class="action" onclick="makeQuiz()">
+प्रश्नपत्रिका तयार करा
+</button>
+
+<div id="quizOutput" class="output"></div>
+
+</section>
