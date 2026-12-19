@@ -123,7 +123,30 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{doc
 const E=id=>document.getElementById(id),V=id=>E(id).value.trim();
 function copyOut(id){const t=E(id).textContent;if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>alert("कॉपी झाले")).catch(()=>copyFallback(t));else copyFallback(t)}
 function copyFallback(t){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();alert("कॉपी झाले")}
-async function callAI(question,grade="सर्व",subject="सर्व विषय"){const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,grade,subject,language:"प्रश्नाच्या भाषेनुसार",history:[]})});let d={};try{d=await r.json()}catch(e){throw Error("सर्व्हरकडून योग्य उत्तर मिळाले नाही")}if(!r.ok||!d.answer)throw Error(d.error||"AI उत्तर मिळाले नाही. /api/chat सेवा तपासा.");return String(d.answer).replace(/[*#`]/g,"").trim()}
+async function callAI(question,grade="सर्व",subject="सर्व विषय"){
+const r=await fetch("/api/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+question:question,
+grade:grade,
+subject:subject,
+language:"प्रश्नाच्या भाषेनुसार",
+history:[]
+})
+});
+const raw=await r.text();
+let d;
+try{
+d=JSON.parse(raw);
+}catch(e){
+throw Error("AI सर्व्हरकडून JSON उत्तर मिळाले नाही. API सेवा तपासा.");
+}
+if(!r.ok || !d.answer){
+throw Error(d.error || "AI उत्तर मिळाले नाही. /api/chat सेवा तपासा.");
+}
+return String(d.answer).replace(/[*#`]/g,"").trim();
+}
 async function generateImage(){if(!V("imagePrompt"))return alert("चित्राचे वर्णन लिहा.");E("imageResult").textContent="इमेज तयार होत आहे...";E("imagePreview").innerHTML="";E("downloadBtn").hidden=true;const prompt=`Create a high-quality image: ${V("imagePrompt")}. Style: ${V("imageStyle")}. Aspect ratio: ${V("imageSize")}. Professional composition, no watermark.`;try{const r=await fetch("/api/generate-image",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});const d=await r.json();if(!r.ok||!d.imageUrl)throw Error(d.error||"इमेज तयार झाली नाही.");const img=document.createElement("img");img.src=d.imageUrl;img.alt="तयार इमेज";img.style.cssText="max-width:100%;border-radius:12px";E("imagePreview").appendChild(img);E("downloadBtn").hidden=false;E("imageResult").textContent="इमेज तयार झाली!"}catch(e){E("imageResult").textContent="त्रुटी: "+e.message}}
 function clearImage(){E("imagePrompt").value="";E("imagePreview").innerHTML="";E("imageResult").textContent="तुमचा तयार Prompt येथे दिसेल.";E("downloadBtn").hidden=true}
 function downloadImage(){const i=E("imagePreview").querySelector("img");if(!i)return alert("आधी इमेज तयार करा.");const a=document.createElement("a");a.href=i.src;a.download="ai-tichaki-image";a.click()}
