@@ -26,7 +26,9 @@ button:disabled{opacity:.55;cursor:wait}.output,.result{white-space:pre-wrap;bac
 .library-icon{font-size:50px}.library-btn{display:inline-block;background:#1769aa;color:#fff;padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:12px}
 footer{text-align:center;color:#64748b;font-size:12px;padding:20px 20px 86px}
 .ticker-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;height:62px;display:flex;align-items:center;overflow:hidden;background:#fff;border-top:3px solid #2696c8;box-shadow:0 -3px 12px rgba(0,0,0,.12)}
-.ticker-track{display:inline-flex;align-items:center;white-space:nowrap;min-width:max-content;animation:studioTicker 24s linear infinite}
+.ticker-top{top:0;bottom:auto;border-top:0;border-bottom:3px solid #2696c8;box-shadow:0 3px 12px rgba(0,0,0,.12)}
+body{padding-top:66px}
+.ticker-track{display:inline-flex;align-items:center;white-space:nowrap;min-width:max-content;animation:studioTicker 30s linear infinite}
 .ticker-track span{font-size:clamp(22px,4.2vw,36px);font-weight:700;color:#a51e28;padding-right:90px;letter-spacing:.2px}
 @keyframes studioTicker{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
 .ticker-bar:active .ticker-track{animation-play-state:paused}
@@ -71,6 +73,12 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px 20px 86px}
 <section class="panel" id="panel-library"><h2>📚 AI Digital Library</h2><p class="desc">विद्यार्थी आणि शिक्षकांसाठी डिजिटल शैक्षणिक संग्रह.</p><div class="library-card"><div class="library-icon">📚</div><h3>बालभारती पाठ्यपुस्तक ग्रंथालय</h3><p>इयत्ता पहिली ते आठवीची अधिकृत बालभारती पाठ्यपुस्तके येथे वाचा.</p><a class="library-btn" href="https://ebooks.ebalbharati.in/" target="_blank" rel="noopener noreferrer">📖 बालभारती पुस्तके उघडा</a></div></section>
 </main><footer>प्रगती. लिहा. वाचा.<br>© AI Digital Studio<br>Created by Madhukar Mali (Kavi = Kavyakunj)</footer>
 <div class="ticker-bar" aria-label="AI Digital Studio श्रेय संदेश">
+  <div class="ticker-track">
+    <span>प्रगती. लिहा. वाचा. | © AI Digital Studio | AI Tichaki Digital Studio | Created by Madhukar Mali (Kavi = Kavyakunj)</span>
+    <span>प्रगती. लिहा. वाचा. | © AI Digital Studio | AI Tichaki Digital Studio | Created by Madhukar Mali (Kavi = Kavyakunj)</span>
+  </div>
+</div>
+<div class="ticker-bar ticker-top" aria-label="AI Tichaki Studio वरची फिरती श्रेयपट्टी">
   <div class="ticker-track">
     <span>प्रगती. लिहा. वाचा. | © AI Digital Studio | AI Tichaki Digital Studio | Created by Madhukar Mali (Kavi = Kavyakunj)</span>
     <span>प्रगती. लिहा. वाचा. | © AI Digital Studio | AI Tichaki Digital Studio | Created by Madhukar Mali (Kavi = Kavyakunj)</span>
