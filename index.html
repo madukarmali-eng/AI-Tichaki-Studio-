@@ -62,7 +62,7 @@ body{padding-top:66px}
 <div class="card" id="mindIntro"><h3>विद्यार्थ्याची माहिती</h3><label>विद्यार्थ्याचे नाव</label><input id="mindStudentName"><label>शाळेचे नाव</label><input id="mindSchoolName"><label>इयत्ता निवडा</label><select id="mindStudentClass"><option>पाचवी</option><option>सहावी</option><option>सातवी</option><option>आठवी</option><option>नववी</option><option>दहावी</option></select><button class="action" onclick="startMindTest()">चाचणी सुरू करा</button><p class="note">ही शैक्षणिक सराव चाचणी आहे; प्रमाणित IQ चाचणी नाही.</p></div>
 <div class="card" id="mindTestArea" hidden><div id="mindQuestionCount"></div><div id="mindQuestionHost"></div><button class="secondary" onclick="mindMove(-1)">मागील</button><button class="action" onclick="mindMove(1)">पुढील</button><button class="action" onclick="submitMindTest()">चाचणी पूर्ण करा</button></div>
 <div class="card" id="mindResultArea" hidden><h3>चाचणी निकाल</h3><div id="mindScore" class="quiz-score"></div><div id="mindReview"></div><button class="action" onclick="resetMindTest()">पुन्हा चाचणी द्या</button></div></section>
-<section class="panel" id="panel-voice"><h2>AI Voice Studio</h2><p class="desc">मजकूर, कविता किंवा शैक्षणिक माहिती आवाजात ऐका.</p><label>आवाजासाठी मजकूर</label><textarea id="voiceText" placeholder="मराठी / हिंदी / इंग्रजी मजकूर लिहा..."></textarea><label>भाषा</label><select id="voiceLang"><option>मराठी</option><option>हिंदी</option><option>English</option></select><button class="action" onclick="speakText()">🔊 मजकूर ऐका</button><button class="secondary" onclick="speechStop()">थांबवा</button><p class="note" id="voiceStatus">Sarvam AI Voice सुविधा.</p></section>
+<section class="panel" id="panel-voice"><h2>AI Voice Studio</h2><p class="desc">मराठी मजकूर, कविता किंवा शैक्षणिक माहिती आवाजात ऐका.</p><label>आवाजासाठी मराठी मजकूर</label><textarea id="voiceText" placeholder="मराठी मजकूर येथे लिहा..."></textarea><div style="margin-top:12px"><button class="action" onclick="speakText()">🔊 Play / ऐका</button><button class="secondary" onclick="speechStop()">⏹️ Stop / थांबवा</button></div><p class="note" id="voiceStatus">फक्त मराठी आवाज • मजकूर लिहून Play दाबा.</p></section>
 <section class="panel" id="panel-quiz"><div class="hero"><h2>AI QUIZ MAKER</h2><p>प्रश्न तयार करा • सराव परीक्षा द्या • निकाल मिळवा</p></div><div class="card">
 <label>इयत्ता</label><select id="quizClass"><option>इयत्ता चौथी</option><option>इयत्ता पाचवी</option><option>इयत्ता सहावी</option><option>इयत्ता सातवी</option><option>इयत्ता आठवी</option><option>इयत्ता नववी</option><option>इयत्ता दहावी</option></select>
 <label>विषय</label><input id="quizSubject" placeholder="उदा. गणित"><label>प्रश्न संख्या</label><select id="quizCount"><option>5</option><option>10</option><option>15</option><option>20</option></select><label>कठीणता</label><select id="quizLevel"><option>सोपे</option><option>मध्यम</option><option>अवघड</option><option>मिश्र</option></select><label>घटक / धडा</label><textarea id="quizTopic"></textarea><button class="action" id="quizGenerateBtn" onclick="generateAIQuiz()">AI कडून प्रश्नपत्रिका तयार करा</button><p class="note" id="quizStatus">/api/chat सेवा आवश्यक.</p></div><div class="card" id="quizExamArea" hidden><h3 id="quizExamTitle">सराव परीक्षा</h3><div id="quizQuestions"></div><button class="action" onclick="submitAIQuiz()">उत्तरपत्रिका जमा करा</button></div><div class="card" id="quizResultArea" hidden></div></section>
@@ -105,7 +105,30 @@ function mindMove(n){mi=Math.max(0,Math.min(mindQs.length-1,mi+n));renderMind()}
 function submitMindTest(){let s=0;mindQs.forEach((q,i)=>{if(ma[i]===q[2])s++});E("mindTestArea").hidden=true;E("mindResultArea").hidden=false;E("mindScore").textContent=`${s}/${mindQs.length} गुण`;E("mindReview").textContent=`विद्यार्थी: ${V("mindStudentName")} | शाळा: ${V("mindSchoolName")} | इयत्ता: ${V("mindStudentClass")}`}
 function resetMindTest(){E("mindResultArea").hidden=true;E("mindIntro").hidden=false}
 let voiceAudio=null,voiceUrl=null;
-async function speakText(){const t=V("voiceText");if(!t)return alert("मजकूर लिहा.");const l=V("voiceLang")==="मराठी"?"mr-IN":V("voiceLang")==="हिंदी"?"hi-IN":"en-IN";speechStop();E("voiceStatus").textContent="AI आवाज तयार होत आहे...";try{const r=await fetch("https://ai-tichaki-voice-api.madukarmali.workers.dev/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t,language_code:l})});const d=await r.json();if(!r.ok||!d.audios?.[0])throw Error(d.error||"Voice API कडून आवाज मिळाला नाही.");const raw=atob(d.audios[0]),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);voiceUrl=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));voiceAudio=new Audio(voiceUrl);voiceAudio.onended=()=>{if(voiceUrl)URL.revokeObjectURL(voiceUrl);voiceUrl=null;voiceAudio=null;E("voiceStatus").textContent="आवाज पूर्ण झाला."};await voiceAudio.play();E("voiceStatus").textContent="आवाज सुरू आहे."}catch(e){E("voiceStatus").textContent="त्रुटी: "+e.message;alert("आवाज तयार झाला नाही: "+e.message)}}
+async function speakText(){
+ const t=V("voiceText").trim();
+ if(!t){E("voiceStatus").textContent="कृपया आधी मराठी मजकूर लिहा.";return;}
+ speechStop();
+ E("voiceStatus").textContent="मराठी AI आवाज तयार होत आहे...";
+ try{
+  const r=await fetch("https://ai-tichaki-voice-api.madukarmali.workers.dev/",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({text:t,language_code:"mr-IN"})
+  });
+  const d=await r.json();
+  if(!r.ok||!d.audios?.[0])throw Error(d.error||"Voice API कडून आवाज मिळाला नाही.");
+  const raw=atob(d.audios[0]),bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  voiceUrl=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+  voiceAudio=new Audio(voiceUrl);
+  voiceAudio.onended=()=>{if(voiceUrl)URL.revokeObjectURL(voiceUrl);voiceUrl=null;voiceAudio=null;E("voiceStatus").textContent="आवाज पूर्ण झाला.";};
+  voiceAudio.onerror=()=>{E("voiceStatus").textContent="ऑडिओ प्ले होत नाही. पुन्हा प्रयत्न करा.";};
+  await voiceAudio.play();
+  E("voiceStatus").textContent="🔊 मराठी आवाज सुरू आहे...";
+ }catch(e){
+  E("voiceStatus").textContent="आवाजाची त्रुटी: "+e.message;
+ }
+}
 function speechStop(){if(voiceAudio){voiceAudio.pause();voiceAudio.currentTime=0;voiceAudio=null}if(voiceUrl){URL.revokeObjectURL(voiceUrl);voiceUrl=null}if("speechSynthesis"in window)speechSynthesis.cancel()}
 
 let chatVoiceAudio=null,chatVoiceUrl=null;
