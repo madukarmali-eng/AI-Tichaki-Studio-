@@ -438,3 +438,403 @@ placeholder="आवाज तयार करण्यासाठी मजक�
 <div id="quizOutput" class="output"></div>
 
 </section>
+ <!-- TAB 6 TEACHER & WRITING -->
+<section id="writing" class="panel">
+<h2>✍️ Teacher & Writing Studio</h2>
+<label>लेखन प्रकार निवडा</label>
+<select id="writingType">
+<option>कविता</option><option>गीत</option>
+<option>कथा</option><option>निबंध</option>
+<option>संवाद</option><option>भाषण</option>
+<option>ब्लॉग</option><option>शैक्षणिक लेख</option>
+</select>
+<label>विषय लिहा</label>
+<textarea id="writingPrompt" rows="4"
+placeholder="तुमचा विषय लिहा..."></textarea>
+<button class="action" onclick="makeWriting()">लेखन तयार करा</button>
+<div id="writingOutput" class="output"></div>
+</section>
+
+<!-- TAB 7 STUDENT LEARNING -->
+<section id="student" class="panel">
+<h2>🎓 Student Learning</h2>
+<label>इयत्ता निवडा</label>
+<select id="studentClass">
+<option>पहिली</option><option>दुसरी</option>
+<option>तिसरी</option><option>चौथी</option>
+<option>पाचवी</option><option>सहावी</option>
+<option>सातवी</option><option>आठवी</option>
+</select>
+<label>विषय निवडा</label>
+<select id="studentSubject">
+<option>मराठी</option><option>गणित</option>
+<option>इंग्रजी</option><option>परिसर अभ्यास</option>
+<option>विज्ञान</option><option>सामान्य ज्ञान</option>
+</select>
+<textarea id="studentPrompt" rows="4"
+placeholder="काय शिकायचे आहे ते लिहा..."></textarea>
+<button class="action" onclick="studentLearn()">मला शिकवा</button>
+<div id="studentOutput" class="output"></div>
+</section>
+
+<!-- TAB 8 TEACHER MODE -->
+<section id="teacher" class="panel">
+<h2>👨‍🏫 Teacher Mode</h2>
+<label>शैक्षणिक साहित्य निवडा</label>
+<select id="teacherType">
+<option>पाठ नियोजन</option><option>अध्यापन साहित्य</option>
+<option>स्वाध्याय</option><option>प्रश्नपत्रिका</option>
+<option>सराव प्रश्न</option><option>कृती आधारित शिक्षण</option>
+<option>मूल्यमापन</option><option>शैक्षणिक उपक्रम</option>
+</select>
+<label>विषय आणि इयत्ता लिहा</label>
+<textarea id="teacherPrompt" rows="4"
+placeholder="उदा. इयत्ता पाचवी मराठी नाम या घटकावर पाठ नियोजन"></textarea>
+<button class="action" onclick="teacherHelp()">साहित्य तयार करा</button>
+<div id="teacherOutput" class="output"></div>
+</section>
+
+<!-- TAB 9 SPECIAL EDUCATION -->
+<section id="special" class="panel">
+<h2>🌈 Special Education</h2>
+<label>सुविधा निवडा</label>
+<select id="specialType">
+<option>मंद गतीने शिकणारे विद्यार्थी</option>
+<option>विशेष गरजा असलेले विद्यार्थी</option>
+<option>वाचन सराव</option><option>लेखन सराव</option>
+<option>मूलभूत गणित</option><option>चित्रांद्वारे शिक्षण</option>
+<option>सोपे अध्ययन साहित्य</option>
+</select>
+<label>विद्यार्थ्याची गरज लिहा</label>
+<textarea id="specialPrompt" rows="4"
+placeholder="विद्यार्थ्याला कोणत्या प्रकारची मदत हवी आहे?"></textarea>
+<button class="action" onclick="specialHelp()">साहित्य तयार करा</button>
+<div id="specialOutput" class="output"></div>
+</section>
+
+<!-- TAB 10 DIGITAL LIBRARY -->
+<section id="library" class="panel">
+<h2>📚 AI टिचकी Digital Library</h2>
+<p>ज्ञान, मनोरंजन आणि शैक्षणिक साहित्य एका ठिकाणी!</p>
+
+<div class="card">
+<h3>📖 शैक्षणिक व्हिडिओ</h3>
+<button class="action" onclick="openLibrary('education')">व्हिडिओ पाहा</button>
+</div>
+
+<div class="card">
+<h3>🎵 My Mix Songs</h3>
+<button class="action" onclick="openLibrary('songs')">गाणी ऐका</button>
+</div>
+
+<div class="card">
+<h3>🎼 हिंदी गीतरचना</h3>
+<button class="action" onclick="openLibrary('hindi')">गीत ऐका</button>
+</div>
+
+<div class="card">
+<h3>📚 मराठी कविता</h3>
+<button class="action" onclick="openLibrary('poetry')">कविता वाचा</button>
+</div>
+
+<div class="card">
+<h3>📘 बोधकथा</h3>
+<button class="action" onclick="openLibrary('stories')">बोधकथा पाहा</button>
+</div>
+
+<div class="card">
+<h3>🎓 शैक्षणिक साहित्य</h3>
+<button class="action" onclick="openLibrary('drive')">साहित्य उघडा</button>
+</div>
+
+<div class="card">
+<h3>🎬 इतर व्हिडिओ</h3>
+<button class="action" onclick="openLibrary('other')">व्हिडिओ पाहा</button>
+</div>
+</section>
+
+</main>
+
+<footer>
+© AI टिचकी Digital Studio
+<br>
+कवी काव्यकुंज (मधुकर नाना माळी), सोलापूर
+</footer>
+
+<script>
+
+/* TAB SWITCHING */
+document.querySelectorAll("#mainNav .tab-card")
+.forEach(button => {
+button.addEventListener("click", function(){
+document.querySelectorAll("#mainNav .tab-card")
+.forEach(b => b.classList.remove("active"));
+document.querySelectorAll("main > section.panel")
+.forEach(p => p.classList.remove("active"));
+this.classList.add("active");
+const target = document.getElementById(this.dataset.tab);
+if(target) target.classList.add("active");
+window.scrollTo({top:0,behavior:"smooth"});
+});
+});
+
+/* API LINKS */
+const VOICE_API =
+"https://ai-tichaki-voice-api.madukarmali.workers.dev";
+const CHAT_API = "/api/chat";
+
+/* COMMON AI FUNCTION */
+async function askAI(prompt){
+const response = await fetch(CHAT_API,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message:prompt,prompt:prompt})
+});
+if(!response.ok) throw new Error("AI सेवा उपलब्ध नाही.");
+const data = await response.json();
+const answer = data.reply || data.response || data.message || data.output;
+if(!answer) throw new Error("AI कडून उत्तर मिळाले नाही.");
+return answer;
+}
+
+/* IMAGE STUDIO */
+async function generateImage(){
+const prompt = document.getElementById("imagePrompt").value.trim();
+const output = document.getElementById("imageOutput");
+if(!prompt){alert("कृपया चित्रासाठी सूचना लिहा.");return;}
+output.textContent = "चित्र तयार होत आहे...";
+try{
+const response = await fetch("/api/generate-image",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+prompt:prompt,
+size:document.getElementById("imageSize").value,
+style:document.getElementById("imageStyle").value
+})
+});
+if(!response.ok) throw new Error("चित्र तयार झाले नाही.");
+const data = await response.json();
+const imageUrl = data.image_url || data.url ||
+(data.image && data.image.url);
+if(!imageUrl) throw new Error("चित्राची लिंक मिळाली नाही.");
+output.innerHTML = "";
+const img = document.createElement("img");
+img.src = imageUrl;
+img.style.width = "100%";
+img.style.borderRadius = "12px";
+output.appendChild(img);
+}catch(error){output.textContent = "त्रुटी: " + error.message;}
+}
+function clearImage(){
+document.getElementById("imagePrompt").value = "";
+document.getElementById("imageOutput").textContent = "चित्र येथे दिसेल.";
+}
+
+/* CHAT STUDIO */
+async function sendChat(){
+const prompt = document.getElementById("chatPrompt").value.trim();
+const output = document.getElementById("chatOutput");
+if(!prompt){alert("कृपया प्रश्न लिहा.");return;}
+output.textContent = "AI उत्तर तयार करत आहे...";
+try{output.textContent = await askAI(prompt);}
+catch(error){output.textContent = "त्रुटी: " + error.message;}
+}
+
+/* AUDIO */
+let chatAudio = null, chatAudioUrl = null;
+let voiceAudio = null, voiceAudioUrl = null;
+
+function stopChatVoice(){
+if(chatAudio){chatAudio.pause();chatAudio.currentTime=0;chatAudio=null;}
+if(chatAudioUrl){URL.revokeObjectURL(chatAudioUrl);chatAudioUrl=null;}
+}
+function speechStop(){
+if(voiceAudio){voiceAudio.pause();voiceAudio.currentTime=0;voiceAudio=null;}
+if(voiceAudioUrl){URL.revokeObjectURL(voiceAudioUrl);voiceAudioUrl=null;}
+document.getElementById("voiceStatus").textContent = "आवाज बंद केला आहे.";
+}
+
+async function playSarvamVoice(text,language,type){
+if(type==="voice") speechStop(); else stopChatVoice();
+const status = type==="voice" ?
+document.getElementById("voiceStatus") :
+document.getElementById("chatOutput");
+status.textContent = "आवाज तयार होत आहे...";
+try{
+const response = await fetch(VOICE_API,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({text:text,language_code:language})
+});
+if(!response.ok) throw new Error("Voice API त्रुटी: "+response.status);
+const data = await response.json();
+if(!data.audios || !data.audios[0]) throw new Error("ऑडिओ उपलब्ध नाही.");
+const binary = atob(data.audios[0]);
+const bytes = new Uint8Array(binary.length);
+for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+const blob = new Blob([bytes],{type:"audio/mpeg"});
+const url = URL.createObjectURL(blob);
+const audio = new Audio(url);
+if(type==="voice"){voiceAudio=audio;voiceAudioUrl=url;}
+else{chatAudio=audio;chatAudioUrl=url;}
+audio.onended = function(){
+URL.revokeObjectURL(url);
+if(type==="voice"){voiceAudio=null;voiceAudioUrl=null;status.textContent="आवाज पूर्ण झाला.";}
+else{chatAudio=null;chatAudioUrl=null;}
+};
+audio.onerror = function(){URL.revokeObjectURL(url);status.textContent="ऑडिओ चालवता आला नाही.";};
+await audio.play();
+if(type==="voice") status.textContent="आवाज सुरू आहे...";
+}catch(error){status.textContent="आवाज त्रुटी: "+error.message;}
+}
+
+async function speakChatText(){
+const text = document.getElementById("chatOutput").textContent.trim();
+if(!text || text==="AI चे उत्तर येथे दिसेल."){alert("आधी AI चे उत्तर मिळवा.");return;}
+await playSarvamVoice(text,"mr-IN","chat");
+}
+async function speakText(){
+const text = document.getElementById("voiceText").value.trim();
+const language = document.getElementById("voiceLang").value;
+if(!text){alert("कृपया मजकूर लिहा.");return;}
+await playSarvamVoice(text,language,"voice");
+}
+
+/* MIND STUDIO */
+const mindQuestions=[
+{q:"2 + 3 किती?",o:["4","5","6","7"],a:1},
+{q:"सूर्य कोणत्या दिशेला उगवतो?",o:["पश्चिम","पूर्व","उत्तर","दक्षिण"],a:1},
+{q:"आठवड्यात किती दिवस असतात?",o:["5","6","7","8"],a:2},
+{q:"एका वर्षात किती महिने असतात?",o:["10","11","12","13"],a:2},
+{q:"भारताची राजधानी कोणती?",o:["मुंबई","पुणे","दिल्ली","नागपूर"],a:2},
+{q:"5 × 2 किती?",o:["5","10","12","15"],a:1},
+{q:"आंबा हे काय आहे?",o:["फळ","भाजी","फूल","धान्य"],a:0},
+{q:"मराठी भाषेची लिपी कोणती?",o:["रोमन","देवनागरी","उर्दू","गुरुमुखी"],a:1},
+{q:"एका दिवसात किती तास असतात?",o:["12","18","24","30"],a:2},
+{q:"इंद्रधनुष्यात किती रंग असतात?",o:["5","6","7","8"],a:2}
+];
+let mindIndex=0,mindScore=0;
+
+function startMindTest(){
+mindIndex=0;mindScore=0;
+document.getElementById("mindResult").textContent="";
+document.getElementById("mindCertificate").style.display="none";
+showMindQuestion();
+}
+function showMindQuestion(){
+if(mindIndex>=mindQuestions.length){
+document.getElementById("mindQuestion").textContent="चाचणी पूर्ण झाली!";
+document.getElementById("mindOptions").innerHTML="";
+document.getElementById("mindProgress").textContent="एकूण गुण: "+mindScore+" / "+mindQuestions.length;
+document.getElementById("mindResult").textContent="अभिनंदन! तुमची चाचणी पूर्ण झाली.";
+document.getElementById("certificateName").textContent="विद्यार्थी: "+document.getElementById("mindStudentName").value;
+document.getElementById("certificateClass").textContent="इयत्ता: "+document.getElementById("mindStudentClass").value;
+document.getElementById("certificateSchool").textContent="शाळा: "+document.getElementById("mindSchool").value;
+document.getElementById("mindCertificate").style.display="block";
+return;
+}
+const q=mindQuestions[mindIndex];
+document.getElementById("mindQuestion").textContent="प्रश्न "+(mindIndex+1)+": "+q.q;
+const options=document.getElementById("mindOptions");
+options.innerHTML="";
+q.o.forEach((option,index)=>{
+const label=document.createElement("label");
+label.style.display="block";
+label.style.padding="9px";
+const radio=document.createElement("input");
+radio.type="radio";radio.name="mindAnswer";radio.value=index;
+radio.style.width="auto";
+label.appendChild(radio);
+label.appendChild(document.createTextNode(" "+option));
+options.appendChild(label);
+});
+document.getElementById("mindProgress").textContent="प्रश्न "+(mindIndex+1)+" / "+mindQuestions.length;
+}
+function nextMindQuestion(){
+if(mindIndex>=mindQuestions.length)return;
+const selected=document.querySelector('input[name="mindAnswer"]:checked');
+if(!selected){alert("कृपया उत्तर निवडा.");return;}
+if(Number(selected.value)===mindQuestions[mindIndex].a)mindScore++;
+mindIndex++;
+showMindQuestion();
+}
+
+/* QUIZ MAKER */
+async function makeQuiz(){
+const subject=document.getElementById("quizSubject").value.trim();
+const grade=document.getElementById("quizClass").value;
+const count=document.getElementById("quizCount").value;
+const output=document.getElementById("quizOutput");
+if(!subject){alert("विषय लिहा.");return;}
+output.textContent="प्रश्नपत्रिका तयार होत आहे...";
+try{output.textContent=await askAI("इयत्ता "+grade+" साठी "+subject+" विषयावर "+count+" बहुपर्यायी प्रश्न उत्तरे आणि पर्यायांसह तयार करा.");}
+catch(error){output.textContent="त्रुटी: "+error.message;}
+}
+
+/* WRITING */
+async function makeWriting(){
+const type=document.getElementById("writingType").value;
+const prompt=document.getElementById("writingPrompt").value.trim();
+const output=document.getElementById("writingOutput");
+if(!prompt){alert("विषय लिहा.");return;}
+output.textContent="लेखन तयार होत आहे...";
+try{output.textContent=await askAI("खालील विषयावर मराठीत "+type+" तयार करा: "+prompt);}
+catch(error){output.textContent="त्रुटी: "+error.message;}
+}
+
+/* STUDENT LEARNING */
+async function studentLearn(){
+const grade=document.getElementById("studentClass").value;
+const subject=document.getElementById("studentSubject").value;
+const prompt=document.getElementById("studentPrompt").value.trim();
+const output=document.getElementById("studentOutput");
+if(!prompt){alert("काय शिकायचे आहे ते लिहा.");return;}
+output.textContent="धडा तयार होत आहे...";
+try{output.textContent=await askAI("इयत्ता "+grade+" साठी "+subject+" विषय सोप्या भाषेत समजावून सांगा: "+prompt);}
+catch(error){output.textContent="त्रुटी: "+error.message;}
+}
+
+/* TEACHER MODE */
+async function teacherHelp(){
+const type=document.getElementById("teacherType").value;
+const prompt=document.getElementById("teacherPrompt").value.trim();
+const output=document.getElementById("teacherOutput");
+if(!prompt){alert("विषय आणि इयत्ता लिहा.");return;}
+output.textContent="शैक्षणिक साहित्य तयार होत आहे...";
+try{output.textContent=await askAI("शिक्षकांसाठी "+type+" तयार करा. तपशील: "+prompt);}
+catch(error){output.textContent="त्रुटी: "+error.message;}
+}
+
+/* SPECIAL EDUCATION */
+async function specialHelp(){
+const type=document.getElementById("specialType").value;
+const prompt=document.getElementById("specialPrompt").value.trim();
+const output=document.getElementById("specialOutput");
+if(!prompt){alert("विद्यार्थ्याची गरज लिहा.");return;}
+output.textContent="साहित्य तयार होत आहे...";
+try{output.textContent=await askAI(type+" यांच्यासाठी सोपे शैक्षणिक साहित्य तयार करा: "+prompt);}
+catch(error){output.textContent="त्रुटी: "+error.message;}
+}
+
+/* DIGITAL LIBRARY */
+const libraryLinks={
+education:"https://youtube.com/playlist?list=PLZBseMQLwbXU&si=hD5aZgTIG0K3kvdS",
+songs:"https://youtube.com/playlist?list=PLvWF1txwj9v74ayb_c1IdXsuyuQaB43KO&si=4Uifqgs_zFx28nER",
+hindi:"https://youtube.com/playlist?list=PLa3Ogeb7Diss&si=rRaWEXzoXGfXY68F",
+poetry:"https://youtube.com/playlist?list=PLNwvlpDXdblE&si=RSv8HkzDG7jAC3bU",
+stories:"https://youtube.com/playlist?list=PLU6Jug1Lojkw&si=JtWJWSjID9H0IaRn",
+drive:"https://drive.google.com/drive/folders/1GQpILGCuwKRTSNSBpMxZwThEA-OOKQTl",
+other:"https://youtube.com/playlist?list=PLYTFDNlsMNko&si=MhxivRQdI40xdj-K"
+};
+
+function openLibrary(type){
+const url=libraryLinks[type];
+if(!url){alert("लिंक उपलब्ध नाही.");return;}
+window.open(url,"_blank");
+}
+
+</script>
+
+</body>
+</html>
