@@ -49,7 +49,7 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px}@media(min-wi
 <section class="panel" id="panel-chat"><h2>💬 AI Chat Studio</h2><p class="desc">कोणत्याही विषयावर प्रश्न विचारा.</p>
 <label>इयत्ता</label><select id="chatClass"><option>इयत्ता निवडा</option><option>पहिली</option><option>दुसरी</option><option>तिसरी</option><option>चौथी</option><option>पाचवी</option><option>सहावी</option><option>सातवी</option><option>आठवी</option></select>
 <label>विषय</label><select id="chatSubject"><option>सर्व विषय</option><option>गणित</option><option>विज्ञान</option><option>मराठी</option><option>हिंदी</option><option>इंग्रजी</option><option>इतिहास</option><option>भूगोल</option></select>
-<div class="chat-messages" id="chatMessages"><div class="chat-msg ai-msg">नमस्कार! मी तुमचा AI शिक्षक आहे. प्रश्न विचारा.</div></div><textarea id="chatQuestion" placeholder="तुमचा प्रश्न लिहा..."></textarea><button class="action" id="chatSendBtn" onclick="sendChatMessage()">प्रश्न पाठवा</button><button class="secondary" onclick="newChat()">नवीन Chat</button><div style="margin-top:12px"><button class="action" onclick="playChatAnswer()">🔊 उत्तर ऐका / Play</button><button class="secondary" onclick="stopChatAnswer()">⏹️ Stop</button></div><p class="note" id="chatStatus">उत्तर येथे मिळेल. उत्तर ऐकण्यासाठी Play आणि थांबवण्यासाठी Stop दाबा.</p></section>
+<div class="chat-messages" id="chatMessages"><div class="chat-msg ai-msg">नमस्कार! मी तुमचा AI शिक्षक आहे. प्रश्न विचारा.</div></div><textarea id="chatQuestion" placeholder="तुमचा प्रश्न लिहा..."></textarea><button class="action" id="chatSendBtn" onclick="sendChatMessage()">प्रश्न पाठवा</button><button class="secondary" onclick="newChat()">नवीन Chat</button><label>उत्तराचा आवाज / भाषा</label><select id="chatVoiceLang"><option value="mr-IN">मराठी</option><option value="hi-IN">हिंदी</option><option value="en-IN">English</option></select><div style="margin-top:12px"><button class="action" onclick="playChatAnswer()">🔊 उत्तर ऐका / Play</button><button class="secondary" onclick="stopChatAnswer()">⏹️ Stop</button></div><p class="note" id="chatStatus">उत्तर येथे मिळेल. उत्तर ऐकण्यासाठी Play आणि थांबवण्यासाठी Stop दाबा.</p></section>
 <section class="panel" id="panel-mind"><div class="hero"><h2>🧠 AI MIND STUDIO</h2><p>बुद्धिमत्ता क्षमता सराव चाचणी</p></div>
 <div class="card" id="mindIntro"><h3>विद्यार्थ्याची माहिती</h3><label>विद्यार्थ्याचे नाव</label><input id="mindStudentName"><label>शाळेचे नाव</label><input id="mindSchoolName"><label>इयत्ता निवडा</label><select id="mindStudentClass"><option>पाचवी</option><option>सहावी</option><option>सातवी</option><option>आठवी</option><option>नववी</option><option>दहावी</option></select><button class="action" onclick="startMindTest()">चाचणी सुरू करा</button><p class="note">ही शैक्षणिक सराव चाचणी आहे; प्रमाणित IQ चाचणी नाही.</p></div>
 <div class="card" id="mindTestArea" hidden><div id="mindQuestionCount"></div><div id="mindQuestionHost"></div><button class="secondary" onclick="mindMove(-1)">मागील</button><button class="action" onclick="mindMove(1)">पुढील</button><button class="action" onclick="submitMindTest()">चाचणी पूर्ण करा</button></div>
@@ -88,30 +88,42 @@ let voiceAudio=null,voiceUrl=null;
 async function speakText(){const t=V("voiceText");if(!t)return alert("मजकूर लिहा.");const l=V("voiceLang")==="मराठी"?"mr-IN":V("voiceLang")==="हिंदी"?"hi-IN":"en-IN";speechStop();E("voiceStatus").textContent="AI आवाज तयार होत आहे...";try{const r=await fetch("https://ai-tichaki-voice-api.madukarmali.workers.dev/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t,language_code:l})});const d=await r.json();if(!r.ok||!d.audios?.[0])throw Error(d.error||"Voice API कडून आवाज मिळाला नाही.");const raw=atob(d.audios[0]),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);voiceUrl=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));voiceAudio=new Audio(voiceUrl);voiceAudio.onended=()=>{if(voiceUrl)URL.revokeObjectURL(voiceUrl);voiceUrl=null;voiceAudio=null;E("voiceStatus").textContent="आवाज पूर्ण झाला."};await voiceAudio.play();E("voiceStatus").textContent="आवाज सुरू आहे."}catch(e){E("voiceStatus").textContent="त्रुटी: "+e.message;alert("आवाज तयार झाला नाही: "+e.message)}}
 function speechStop(){if(voiceAudio){voiceAudio.pause();voiceAudio.currentTime=0;voiceAudio=null}if(voiceUrl){URL.revokeObjectURL(voiceUrl);voiceUrl=null}if("speechSynthesis"in window)speechSynthesis.cancel()}
 
-let chatSpeechUtterance=null;
+let chatVoiceAudio=null,chatVoiceUrl=null;
 function getLatestChatAnswer(){
   const msgs=Array.from(document.querySelectorAll("#chatMessages .chat-msg"));
   for(let i=msgs.length-1;i>=0;i--){
-    if(msgs[i].classList.contains("ai-msg")) return msgs[i].textContent.trim();
+    if(msgs[i].classList.contains("ai-msg") && !msgs[i].textContent.trim().startsWith("त्रुटी:")) return msgs[i].textContent.trim();
   }
   return "";
 }
-function playChatAnswer(){
+async function playChatAnswer(){
   const text=getLatestChatAnswer();
   if(!text){alert("ऐकण्यासाठी AI उत्तर उपलब्ध नाही.");return;}
-  if(!("speechSynthesis" in window)){alert("या ब्राउझरमध्ये आवाजाची सुविधा उपलब्ध नाही.");return;}
-  window.speechSynthesis.cancel();
-  chatSpeechUtterance=new SpeechSynthesisUtterance(text);
-  chatSpeechUtterance.lang="mr-IN";
-  chatSpeechUtterance.rate=0.92;
-  chatSpeechUtterance.onstart=()=>{E("chatStatus").textContent="🔊 उत्तर वाचले जात आहे...";};
-  chatSpeechUtterance.onend=()=>{E("chatStatus").textContent="आवाज पूर्ण झाला.";};
-  chatSpeechUtterance.onerror=()=>{E("chatStatus").textContent="आवाज सुरू झाला नाही. मोबाईलचा आवाज व ब्राउझर तपासा.";};
-  window.speechSynthesis.speak(chatSpeechUtterance);
+  stopChatAnswer();
+  const language=E("chatVoiceLang").value;
+  E("chatStatus").textContent="Sarvam AI आवाज तयार होत आहे...";
+  try{
+    const r=await fetch("https://ai-tichaki-voice-api.madukarmali.workers.dev/",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({text,language_code:language})
+    });
+    const d=await r.json();
+    if(!r.ok||!d.audios?.[0])throw Error(d.error||"Voice API कडून आवाज मिळाला नाही.");
+    const raw=atob(d.audios[0]),bytes=new Uint8Array(raw.length);
+    for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+    chatVoiceUrl=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+    chatVoiceAudio=new Audio(chatVoiceUrl);
+    chatVoiceAudio.onended=()=>{if(chatVoiceUrl)URL.revokeObjectURL(chatVoiceUrl);chatVoiceUrl=null;chatVoiceAudio=null;E("chatStatus").textContent="आवाज पूर्ण झाला.";};
+    await chatVoiceAudio.play();
+    E("chatStatus").textContent="🔊 उत्तर ऐकू येत आहे...";
+  }catch(e){
+    E("chatStatus").textContent="आवाजाची त्रुटी: "+e.message;
+    alert("आवाज सुरू झाला नाही: "+e.message);
+  }
 }
 function stopChatAnswer(){
-  if("speechSynthesis" in window) window.speechSynthesis.cancel();
-  chatSpeechUtterance=null;
+  if(chatVoiceAudio){chatVoiceAudio.pause();chatVoiceAudio.currentTime=0;chatVoiceAudio=null;}
+  if(chatVoiceUrl){URL.revokeObjectURL(chatVoiceUrl);chatVoiceUrl=null;}
   E("chatStatus").textContent="⏹️ आवाज थांबवला.";
 }
 
