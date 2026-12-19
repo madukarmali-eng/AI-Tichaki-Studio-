@@ -180,4 +180,24 @@ function twGenerateAI(){runAI(E("twPromptOutput").textContent||`${V("twType")} �
 function studentGenerateAI(){runAI(`इयत्ता ${V("studentClass")}. सुविधा ${V("studentType")}. विषय ${V("studentSubject")}. प्रश्न ${V("studentText")}. सोप्या भाषेत समजावून सांगा.`,"studentGenerateBtn","studentOutput")}
 function teacherGenerateAI(){runAI(`शिक्षकांसाठी ${V("teacherModeType")} तयार करा. शाळा ${V("teacherSchool")}. इयत्ता ${V("teacherModeClass")}. दिनांक ${V("teacherDate")}. सूचना ${V("teacherModeText")}`,"teacherGenerateBtn","teacherModeOutput")}
 function specialGenerateAI(){runAI(`विशेष सुविधा ${V("specialType")}. इयत्ता ${V("specialClass")}. मजकूर ${V("specialText")}. समावेशक व सोपी माहिती तयार करा.`,"specialGenerateBtn","specialOutput")}
-</script></body></html>
+  function downloadMindCertificate() {
+    const cert = document.getElementById("mindCertificate");
+
+    if (!cert || !cert.innerHTML.trim()) {
+        alert("प्रथम चाचणी पूर्ण करून निकाल तयार करा.");
+        return;
+    }
+
+    cert.style.display = "block";
+
+    const oldTitle = document.title;
+    document.title = "AI Mind Studio Certificate";
+
+    window.print();
+
+    document.title = oldTitle;
+
+    setTimeout(() => {
+        cert.style.display = "none";
+    }, 1000);
+    </script></body></html>
