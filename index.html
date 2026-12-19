@@ -62,7 +62,22 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px 20px 86px}
 <section class="panel" id="panel-mind"><div class="hero"><h2>🧠 AI MIND STUDIO</h2><p>बुद्धिमत्ता क्षमता सराव चाचणी</p></div>
 <div class="card" id="mindIntro"><h3>विद्यार्थ्याची माहिती</h3><label>विद्यार्थ्याचे नाव</label><input id="mindStudentName"><label>शाळेचे नाव</label><input id="mindSchoolName"><label>इयत्ता निवडा</label><select id="mindStudentClass"><option>पाचवी</option><option>सहावी</option><option>सातवी</option><option>आठवी</option><option>नववी</option><option>दहावी</option></select><button class="action" onclick="startMindTest()">चाचणी सुरू करा</button><p class="note">ही शैक्षणिक सराव चाचणी आहे; प्रमाणित IQ चाचणी नाही.</p></div>
 <div class="card" id="mindTestArea" hidden><div id="mindQuestionCount"></div><div id="mindQuestionHost"></div><button class="secondary" onclick="mindMove(-1)">मागील</button><button class="action" onclick="mindMove(1)">पुढील</button><button class="action" onclick="submitMindTest()">चाचणी पूर्ण करा</button></div>
-<div class="card" id="mindResultArea" hidden><h3>चाचणी निकाल</h3><div id="mindScore" class="quiz-score"></div><div id="mindReview"></div><button class="action" onclick="resetMindTest()">पुन्हा चाचणी द्या</button></div></section>
+  <div class="card" id="mindResultArea" hidden>
+<h3>चाचणी निकाल</h3>
+
+<div id="mindScore" class="quiz-score"></div>
+<div id="mindReview"></div>
+
+<button class="action" onclick="downloadMindCertificate()">
+🏅 प्रमाणपत्र PDF डाउनलोड करा
+</button>
+
+<button class="secondary" onclick="resetMindTest()">
+पुन्हा चाचणी द्या
+</button>
+
+<div id="mindCertificate" class="certificate"></div>
+</div>                                        <div class="card" id="mindResultArea" hidden><h3>चाचणी निकाल</h3><div id="mindScore" class="quiz-score"></div><div id="mindReview"></div><button class="action" onclick="resetMindTest()">पुन्हा चाचणी द्या</button></div></section>
 <section class="panel" id="panel-voice"><h2>AI Voice Studio</h2><p class="desc">मराठी मजकूर, कविता किंवा शैक्षणिक माहिती आवाजात ऐका.</p><label>आवाजासाठी मराठी मजकूर</label><textarea id="voiceText" placeholder="मराठी मजकूर येथे लिहा..."></textarea><div style="margin-top:12px"><button class="action" onclick="speakText()">🔊 Play / ऐका</button><button class="secondary" onclick="speechStop()">⏹️ Stop / थांबवा</button></div><p class="note" id="voiceStatus">फक्त मराठी आवाज • मजकूर लिहून Play दाबा.</p></section>
 <section class="panel" id="panel-quiz"><div class="hero"><h2>AI QUIZ MAKER</h2><p>प्रश्न तयार करा • सराव परीक्षा द्या • निकाल मिळवा</p></div><div class="card">
 <label>इयत्ता</label><select id="quizClass"><option>इयत्ता चौथी</option><option>इयत्ता पाचवी</option><option>इयत्ता सहावी</option><option>इयत्ता सातवी</option><option>इयत्ता आठवी</option><option>इयत्ता नववी</option><option>इयत्ता दहावी</option></select>
@@ -165,7 +180,41 @@ function stopChatAnswer(){
   if(chatVoiceUrl){URL.revokeObjectURL(chatVoiceUrl);chatVoiceUrl=null;}
   E("chatStatus").textContent="⏹️ आवाज थांबवला.";
 }
+function downloadMindCertificate() {
+    const cert = document.getElementById("mindCertificate");
 
+    if (!cert) {
+        alert("प्रमाणपत्राचा विभाग सापडला नाही.");
+        return;
+    }
+
+    const name = document.getElementById("mindStudentName").value;
+    const school = document.getElementById("mindSchoolName").value;
+    const grade = document.getElementById("mindStudentClass").value;
+    const score = document.getElementById("mindScore").textContent;
+
+    if (!name || !school) {
+        alert("विद्यार्थ्याचे नाव आणि शाळेचे नाव आवश्यक आहे.");
+        return;
+    }
+
+    cert.innerHTML = `
+      <h2>🏅 प्रशंसापत्र 🏅</h2>
+      <h3>AI MIND STUDIO</h3>
+      <p>बुद्धिमत्ता क्षमता सराव चाचणी</p>
+      <p>याद्वारे प्रमाणित करण्यात येते की</p>
+      <h2>${esc(name)}</h2>
+      <p>शाळा : ${esc(school)}</p>
+      <p>इयत्ता : ${esc(grade)}</p>
+      <h3>प्राप्त गुण : ${esc(score)}</h3>
+      <p>चाचणी पूर्ण केल्याबद्दल हार्दिक अभिनंदन!</p>
+      <p>दिनांक : ${new Date().toLocaleDateString("mr-IN")}</p>
+    `;
+
+    cert.style.display = "block";
+    document.title = "AI Mind Studio Certificate";
+    window.print();
+}
 let quizData=[],quizDone=false;
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function generateAIQuiz(){if(!V("quizSubject")||!V("quizTopic"))return alert("विषय आणि घटक लिहा.");const b=E("quizGenerateBtn");b.disabled=true;E("quizStatus").textContent="प्रश्न तयार होत आहेत...";const n=Number(V("quizCount"));const p=`${V("quizClass")} साठी ${V("quizSubject")} विषयातील ${V("quizTopic")} यावर ${n} बहुपर्यायी प्रश्न तयार करा. स्तर ${V("quizLevel")}. फक्त JSON द्या: {"title":"शीर्षक","questions":[{"question":"प्रश्न","options":["अ","ब","क","ड"],"answer":0,"explanation":"स्पष्टीकरण"}]}`;try{const raw=await callAI(p,V("quizClass"),V("quizSubject"));const d=JSON.parse(raw.replace(/^```json|```$/g,"").trim());quizData=d.questions||[];if(!quizData.length)throw Error("प्रश्न मिळाले नाहीत.");E("quizExamTitle").textContent=d.title||"सराव परीक्षा";E("quizQuestions").innerHTML=quizData.map((q,i)=>`<div class="quiz-question"><b>${i+1}. ${esc(q.question)}</b>${q.options.map((o,j)=>`<label class="quiz-option"><input type="radio" name="quiz${i}" value="${j}"> ${esc(o)}</label>`).join("")}</div>`).join("");E("quizExamArea").hidden=false;E("quizResultArea").hidden=true;quizDone=false;E("quizStatus").textContent=quizData.length+" प्रश्न तयार झाले."}catch(e){E("quizStatus").textContent="त्रुटी: "+e.message}finally{b.disabled=false}}
