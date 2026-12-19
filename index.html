@@ -35,7 +35,6 @@ body{padding-top:66px}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none;transform:none}}@media(min-width:650px){.tabbar{grid-template-columns:repeat(5,minmax(0,1fr))}.wrap{padding:20px}}
 </style></head><body>
 <header><h1>AI टिचकी STUDIO</h1><div class="sub">एक टिचकी, ज्ञानाची नवी दिशा!</div></header>
-<div style="background:white;color:#b91c1c;padding:9px;text-align:center;font-weight:bold">प्रगती. लिहा. वाचा. | © AI Digital Studio | AI Tichaki Digital Studio | Created by Madhukar Mali (Kavi = Kavyakunj)</div>
 <main class="wrap">
 <nav class="tabbar">
 <button class="tab active" data-tab="image"><span class="tab-icon">🖼️</span>1. AI Image Studio</button>
@@ -71,7 +70,7 @@ body{padding-top:66px}
 <section class="panel" id="panel-teachermode"><h2>AI Teacher Mode</h2><label>शिक्षक सुविधा</label><select id="teacherModeType"><option>दैनिक अध्यापन नियोजन</option><option>पाठ नियोजन</option><option>वार्षिक नियोजन</option><option>मासिक नियोजन</option><option>अध्ययन निष्पत्ती</option><option>विद्यार्थी मूल्यमापन</option><option>प्रश्नपत्रिका निर्मिती</option><option>निकालपत्रक</option><option>शैक्षणिक अहवाल</option><option>पालक सभा नियोजन</option><option>शाळा व्यवस्थापन समिती इतिवृत्त</option></select><label>शाळेचे नाव</label><input id="teacherSchool"><label>इयत्ता / विषय</label><input id="teacherModeClass"><label>शैक्षणिक वर्ष / दिनांक</label><input id="teacherDate"><label>आवश्यक माहिती</label><textarea id="teacherModeText"></textarea><button class="action" id="teacherGenerateBtn" onclick="teacherGenerateAI()">AI कडून काम तयार करा</button><div class="output" id="teacherModeOutput">परिणाम येथे दिसेल.</div><button class="secondary" onclick="copyOut('teacherModeOutput')">Copy</button></section>
 <section class="panel" id="panel-special"><h2>विशेष शैक्षणिक सुविधा</h2><label>विशेष सुविधा</label><select id="specialType"><option>दिव्यांग विद्यार्थ्यांसाठी अध्ययन साहित्य</option><option>मजकूर आवाजात ऐकणे</option><option>चित्रांद्वारे समजावणे</option><option>बहुभाषिक भाषांतर</option><option>सोप्या भाषेत स्पष्टीकरण</option><option>समावेशित शिक्षण उपक्रम</option></select><label>इयत्ता / विषय</label><input id="specialClass"><label>मजकूर / सूचना</label><textarea id="specialText"></textarea><button class="action" id="specialGenerateBtn" onclick="specialGenerateAI()">AI कडून साहित्य तयार करा</button><div class="output" id="specialOutput">परिणाम येथे दिसेल.</div><button class="secondary" onclick="copyOut('specialOutput')">Copy</button></section>
 <section class="panel" id="panel-library"><h2>📚 AI Digital Library</h2><p class="desc">विद्यार्थी आणि शिक्षकांसाठी डिजिटल शैक्षणिक संग्रह.</p><div class="library-card"><div class="library-icon">📚</div><h3>बालभारती पाठ्यपुस्तक ग्रंथालय</h3><p>इयत्ता पहिली ते आठवीची अधिकृत बालभारती पाठ्यपुस्तके येथे वाचा.</p><a class="library-btn" href="https://ebooks.ebalbharati.in/" target="_blank" rel="noopener noreferrer">📖 बालभारती पुस्तके उघडा</a></div></section>
-</main><footer>प्रगती. लिहा. वाचा.<br>© AI Digital Studio<br>Created by Madhukar Mali (Kavi = Kavyakunj)</footer>
+</main>
 <div class="ticker-bar" aria-label="AI Digital Studio श्रेय संदेश">
   <div class="ticker-track">
     <span>प्रगती. लिहा. वाचा. | © AI Digital Studio | AI Tichaki Digital Studio | Created by Madhukar Mali (Kavi = Kavyakunj)</span>
