@@ -99,11 +99,7 @@ function renderMind(){const q=mindQs[mi];E("mindQuestionCount").textContent=`इ
 function mindMove(n){mi=Math.max(0,Math.min(mindQs.length-1,mi+n));renderMind()}
 function submitMindTest(){let s=0;mindQs.forEach((q,i)=>{if(ma[i]===q[2])s++});E("mindTestArea").hidden=true;E("mindResultArea").hidden=false;E("mindScore").textContent=`${s}/${mindQs.length} गुण`;E("mindReview").textContent=`विद्यार्थी: ${V("mindStudentName")} | शाळा: ${V("mindSchoolName")} | इयत्ता: ${V("mindStudentClass")}`}
 function resetMindTest(){E("mindResultArea").hidden=true;E("mindIntro").hidden=false}
-  <button class="action" onclick="downloadMindCertificate()">
-🏅 प्रमाणपत्र PDF डाउनलोड करा
-</button>
 
-<div id="mindCertificate" class="certificate"></div>
 let voiceAudio=null,voiceUrl=null;
 async function speakText(){
  const t=V("voiceText").trim();
