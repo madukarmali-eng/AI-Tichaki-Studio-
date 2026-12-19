@@ -123,24 +123,34 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{doc
 const E=id=>document.getElementById(id),V=id=>E(id).value.trim();
 function copyOut(id){const t=E(id).textContent;if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>alert("कॉपी झाले")).catch(()=>copyFallback(t));else copyFallback(t)}
 function copyFallback(t){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();alert("कॉपी झाले")}
-async function callAI(question,grade="सर्व",subject="सर्व विषय"){
-const r=await fetch("/api/chat",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({
-question:question,
-grade:grade,
-subject:subject,
-language:"प्रश्नाच्या भाषेनुसार",
-history:[]
-})
-});
-const raw=await r.text();
-let d;
-try{
-d=JSON.parse(raw);
-}catch(e){
-throw Error("AI सर्व्हरकडून JSON उत्तर मिळाले नाही. API सेवा तपासा.");
+async function callAI(question,grade="सर्व",subject="सर्व विषय",mode="chat"){
+  const r=await fetch("/api/chat",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      question,
+      grade,
+      subject,
+      language:"प्रश्नाच्या भाषेनुसार",
+      history:[],
+      mode
+    })
+  });
+
+  const raw=await r.text();
+  let d;
+
+  try{
+    d=JSON.parse(raw);
+  }catch(e){
+    throw Error("सर्व्हरकडून JSON उत्तर मिळाले नाही: "+raw.slice(0,150));
+  }
+
+  if(!r.ok||!d.answer){
+    throw Error(d.error||"AI उत्तर मिळाले नाही.");
+  }
+
+  return String(d.answer).trim();
 }
 if(!r.ok || !d.answer){
 throw Error(d.error || "AI उत्तर मिळाले नाही. /api/chat सेवा तपासा.");
