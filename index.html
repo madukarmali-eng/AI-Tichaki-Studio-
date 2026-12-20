@@ -595,10 +595,123 @@ function downloadMindCertificate() {
     document.title = "AI Mind Studio Certificate";
     window.print();
 }
+
 let quizData=[],quizDone=false;
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function generateAIQuiz(){if(!V("quizSubject")||!V("quizTopic"))return alert("विषय आणि घटक लिहा.");const b=E("quizGenerateBtn");b.disabled=true;E("quizStatus").textContent="प्रश्न तयार होत आहेत...";const n=Number(V("quizCount"));const p=`${V("quizClass")} साठी ${V("quizSubject")} विषयातील ${V("quizTopic")} यावर ${n} बहुपर्यायी प्रश्न तयार करा. स्तर ${V("quizLevel")}. फक्त JSON द्या: {"title":"शीर्षक","questions":[{"question":"प्रश्न","options":["अ","ब","क","ड"],"answer":0,"explanation":"स्पष्टीकरण"}]}`;try{const raw=await callAI(p,V("quizClass"),V("quizSubject"));const d=JSON.parse(raw.replace(/^```json|```$/g,"").trim());quizData=d.questions||[];if(!quizData.length)throw Error("प्रश्न मिळाले नाहीत.");E("quizExamTitle").textContent=d.title||"सराव परीक्षा";E("quizQuestions").innerHTML=quizData.map((q,i)=>`<div class="quiz-question"><b>${i+1}. ${esc(q.question)}</b>${q.options.map((o,j)=>`<label class="quiz-option"><input type="radio" name="quiz${i}" value="${j}"> ${esc(o)}</label>`).join("")}</div>`).join("");E("quizExamArea").hidden=false;E("quizResultArea").hidden=true;quizDone=false;E("quizStatus").textContent=quizData.length+" प्रश्न तयार झाले."}catch(e){E("quizStatus").textContent="त्रुटी: "+e.message}finally{b.disabled=false}}
-function submitAIQuiz(){if(quizDone||!quizData.length)return;quizDone=true;let s=0,html="";quizData.forEach((q,i)=>{const a=document.querySelector(`input[name="quiz${i}"]:checked`),v=a?Number(a.value):-1;if(v===Number(q.answer))s++;html+=`<div class="quiz-question"><b>${i+1}. ${esc(q.question)}</b><br>योग्य उत्तर: ${esc(q.options[q.answer])}<br>${esc(q.explanation||"")}</div>`});E("quizResultArea").innerHTML=`<h3>निकाल</h3><div class="quiz-score">${s}/${quizData.length}</div>${html}`;E("quizResultArea").hidden=false}
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function parseQuizJSON(raw){
+ let text=String(raw||"").trim();
+ text=text.replace(/```(?:json)?/gi,"").trim();
+ const first=text.indexOf("{");
+ const last=text.lastIndexOf("}");
+ if(first<0||last<first){
+  throw Error("योग्य JSON मिळाले नाही.");
+ }
+ return JSON.parse(text.slice(first,last+1));
+}
+
+async function generateAIQuiz(){
+
+ if(!V("quizSubject")||!V("quizTopic"))
+  return alert("विषय आणि घटक लिहा.");
+
+ const b=E("quizGenerateBtn");
+ b.disabled=true;
+ E("quizStatus").textContent="प्रश्न तयार होत आहेत...";
+
+ const n=Number(V("quizCount"));
+
+ const p=`${V("quizClass")} साठी ${V("quizSubject")} विषयातील ${V("quizTopic")} यावर ${n} बहुपर्यायी प्रश्न तयार करा.
+ स्तर: ${V("quizLevel")}.
+ प्रत्येक प्रश्नाला चार पर्याय आणि एक योग्य उत्तर द्या.
+ answer मध्ये 0 ते 3 क्रमांक वापरा.
+ फक्त वैध JSON द्या. अतिरिक्त मजकूर नको.
+ {"title":"शीर्षक","questions":[{"question":"प्रश्न","options":["अ","ब","क","ड"],"answer":0,"explanation":"स्पष्टीकरण"}]}`;
+
+ try{
+  const raw=await callAI(p,V("quizClass"),V("quizSubject"));
+  const d=parseQuizJSON(raw);
+
+  if(!Array.isArray(d.questions)||!d.questions.length)
+   throw Error("प्रश्न मिळाले नाहीत.");
+
+  quizData=d.questions.slice(0,n);
+
+  quizData.forEach(q=>{
+   if(!q.question||!Array.isArray(q.options)||q.options.length!==4||
+      !Number.isInteger(Number(q.answer))||
+      Number(q.answer)<0||Number(q.answer)>3){
+    throw Error("प्रश्नांचा फॉरमॅट चुकीचा आहे.");
+   }
+  });
+
+  E("quizExamTitle").textContent=d.title||"सराव परीक्षा";
+
+  E("quizQuestions").innerHTML=quizData.map((q,i)=>`
+   <div class="quiz-question">
+    <b>${i+1}. ${esc(q.question)}</b>
+    ${q.options.map((o,j)=>`
+     <label class="quiz-option">
+      <input type="radio" name="quiz${i}" value="${j}">
+      ${esc(o)}
+     </label>
+    `).join("")}
+   </div>
+  `).join("");
+
+  E("quizExamArea").hidden=false;
+  E("quizExamArea").style.display="block";
+  E("quizResultArea").hidden=true;
+  E("quizResultArea").style.display="none";
+
+  quizDone=false;
+  E("quizStatus").textContent=quizData.length+" प्रश्न तयार झाले.";
+
+  E("quizExamArea").scrollIntoView({behavior:"smooth"});
+
+ }catch(e){
+  E("quizStatus").textContent="त्रुटी: "+e.message;
+ }finally{
+  b.disabled=false;
+ }
+}
+
+function submitAIQuiz(){
+ if(quizDone||!quizData.length)return;
+
+ quizDone=true;
+ let s=0,html="";
+
+ quizData.forEach((q,i)=>{
+  const a=document.querySelector(`input[name="quiz${i}"]:checked`);
+  const v=a?Number(a.value):-1;
+  if(v===Number(q.answer))s++;
+
+  html+=`
+   <div class="quiz-question">
+    <b>${i+1}. ${esc(q.question)}</b>
+    <br>योग्य उत्तर: ${esc(q.options[q.answer])}
+    <br>${esc(q.explanation||"")}
+   </div>`;
+ });
+
+ E("quizResultArea").innerHTML=`
+  <h3>🏆 प्रश्नपत्रिका निकाल</h3>
+  <div class="quiz-score">${s}/${quizData.length}</div>
+  <p>एकूण प्रश्न: ${quizData.length}</p>
+  <p>मिळालेले गुण: ${s}</p>
+  ${html}`;
+
+ E("quizResultArea").hidden=false;
+ E("quizResultArea").style.display="block";
+ E("quizResultArea").scrollIntoView({behavior:"smooth"});
+}
+
 async function runAI(prompt,bid,oid){const b=E(bid),o=E(oid);b.disabled=true;o.textContent="AI तयार करत आहे...";try{o.textContent=await callAI(prompt)}catch(e){o.textContent="त्रुटी: "+e.message}finally{b.disabled=false}}
 function twMakePrompt(){E("twPromptOutput").textContent=`${V("twType")} तयार करा. इयत्ता/विषय: ${V("twClass")}. सूचना: ${V("twText")}`}
 function twGenerateAI(){runAI(E("twPromptOutput").textContent||`${V("twType")} तयार करा. ${V("twClass")}. ${V("twText")}`,"twGenerateBtn","twOutput")}
