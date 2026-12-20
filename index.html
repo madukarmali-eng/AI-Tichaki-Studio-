@@ -392,10 +392,44 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px 20px 86px}
       निर्मिती व संकल्पना - मधुकर माळी, सोलापूर
     </p>
 
-  
-    <span>प्रगती. लिहा. वाचा. | © AI Tichaki Digital Studio | AI Tichaki Digital Studio | Created by Madhukar Mali (Kavi = Kavyakunj)</span>
-    <span>प्रगती. लिहा. वाचा. | © AI Tichaki Digital Studio | AI Tichaki Digital Studio | Created by Madhukar Mali (Kavi = Kavyakunj)</span>
+<!-- Green Running Marquee -->
+<div class="marquee-box">
+  <div class="marquee-text">
+    प्रगती. लिहा. वाचा. | © AI Tichaki Digital Studio | AI Tichaki Digital Studio | Created by Madhukar Mali (Kavi - Kavyakunj) &nbsp;&nbsp;&nbsp;
+    प्रगती. लिहा. वाचा. | © AI Tichaki Digital Studio | AI Tichaki Digital Studio | Created by Madhukar Mali (Kavi - Kavyakunj)
   </div>
+</div>
+
+<style>
+.marquee-box {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  background: transparent;
+  padding: 8px 0;
+}
+
+.marquee-text {
+  display: inline-block;
+  color: #00c853;
+  font-size: 15px;
+  font-weight: bold;
+  animation: greenMarquee 50s linear infinite;
+}
+
+@keyframes greenMarquee {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+</style>
+
+  
+    
+  
 </div>
 <script>
 "use strict";
