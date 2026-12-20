@@ -244,7 +244,158 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px 20px 86px}
 <option>सर्व विषय</option>
 </select>
  <label>मजकूर / सूचना</label><textarea id="specialText"></textarea><button class="action" id="specialGenerateBtn" onclick="specialGenerateAI()">AI कडून साहित्य तयार करा</button><div class="output" id="specialOutput">परिणाम येथे दिसेल.</div><button class="secondary" onclick="copyOut('specialOutput')">Copy</button></section>
-<section class="panel" id="panel-library"><h2>📚 AI Digital Library</h2><p class="desc">विद्यार्थी आणि शिक्षकांसाठी डिजिटल शैक्षणिक संग्रह.</p><div class="library-card"><div class="library-icon">📚</div><h3>बालभारती पाठ्यपुस्तक ग्रंथालय</h3><p>इयत्ता पहिली ते आठवीची अधिकृत बालभारती पाठ्यपुस्तके येथे वाचा.</p><a class="library-btn" href="https://ebooks.ebalbharati.in/" target="_blank" rel="noopener noreferrer">📖 बालभारती पुस्तके उघडा</a></div></section>
+     <style>
+.library-container {
+  padding: 18px;
+  background: linear-gradient(135deg,#eef7ff,#ffffff);
+  border-radius: 20px;
+}
+.library-heading {
+  text-align: center;
+  color: #183b80;
+  font-size: 27px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.library-subtitle {
+  text-align: center;
+  color: #607080;
+  font-size: 15px;
+  margin-bottom: 22px;
+}
+.library-card {
+  background: white;
+  border: 2px solid #b8dcff;
+  border-radius: 18px;
+  padding: 20px 14px;
+  margin: 18px auto;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,90,180,.12);
+}
+.library-icon {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+.library-card h3 {
+  color: #183b80;
+  font-size: 21px;
+  margin: 8px 0;
+}
+.library-card p {
+  color: #45566b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.library-btn {
+  display: inline-block;
+  background: linear-gradient(100deg,#078cf2,#1747b9);
+  color: white !important;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 10px;
+  box-shadow: 0 4px 10px #b5d9ff;
+}
+.library-credit {
+  text-align: center;
+  color: #8b2451;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 10px;
+}
+</style>
+
+<section class="panel" id="panel-library">
+  <div class="library-container">
+
+    <h2 class="library-heading">📚 AI Digital Library</h2>
+    <p class="library-subtitle">
+      विद्यार्थी आणि शिक्षकांसाठी सुरक्षित डिजिटल शैक्षणिक संग्रह.
+    </p>
+
+    <div class="library-card">
+      <div class="library-icon">📚</div>
+      <h3>पाठ्यपुस्तक ग्रंथालय</h3>
+      <p>विद्यार्थ्यांसाठी इयत्ता पहिली ते आठवीची पाठ्यपुस्तके.</p>
+      <a class="library-btn"
+      href="https://drive.google.com/drive/folders/1GQpILGCuwKRTSNSBpMxZwThEA-OOKQTl"
+      target="_blank">📖 पुस्तके उघडा →</a>
+    </div>
+
+    <div class="library-card">
+      <div class="library-icon">🎓</div>
+      <h3>शैक्षणिक व्हिडिओज</h3>
+      <p>विद्यार्थी व शिक्षकांसाठी उपयुक्त शैक्षणिक व्हिडिओज.</p>
+      <a class="library-btn"
+      href="  https://youtube.com/playlist?list=PLZBseMQLwbXU&si=hD5aZgTIG0K3kvdS "
+      target="_blank">▶️ व्हिडिओज पहा →</a>
+    </div>
+
+    <div class="library-card">
+      <div class="library-icon">🎵</div>
+      <h3>My Mix Songs</h3>
+      <p>विविध प्रकारची गाणी, संगीत आणि मनोरंजन.</p>
+      <a class="library-btn"
+      href="  https://youtube.com/playlist?list=PLvWF1txwj9v74ayb_c1IdXsuyuQaB43KO&si=4Uifqgs_zFx28nER "
+      target="_blank">🎧 गाणी ऐका / पहा →</a>
+    </div>
+
+    <div class="library-card">
+      <div class="library-icon">🎼</div>
+      <h3>मराठी गीतमाला</h3>
+      <p>स्वरचित गीते, भावगीते, प्रेरणागीते, शाळा गीते आणि लोकगीते.</p>
+      <div class="library-credit">
+        कवी - काव्यकुंज (मधुकर माळी)
+      </div>
+      <a class="library-btn"
+      href=" https://youtube.com/playlist?list=PLNwvlpDXdblE&si=RSv8HkzDG7jAC3bU  "
+      target="_blank">🎵 गाणी ऐका / पहा →</a>
+    </div>
+
+    <div class="library-card">
+      <div class="library-icon">🎶</div>
+      <h3>हिंदी गीतमाला</h3>
+      <p>प्रेमगीत, प्रेरणादायी गीत, देशभक्ती गीत आणि भावगीते.</p>
+      <div class="library-credit">
+        कवी - काव्यकुंज (मधुकर माळी)
+      </div>
+      <a class="library-btn"
+      href="  https://youtube.com/playlist?list=PLa3Ogeb7Diss&si=rRaWEXzoXGfXY68F "
+      target="_blank">🎶 गीत सुनें / देखें →</a>
+    </div>
+
+    <div class="library-card">
+      <div class="library-icon">📖</div>
+      <h3>बोधकथा</h3>
+      <p>नैतिक मूल्ये, जीवनमूल्ये, संस्कार आणि प्रेरणादायी कथा.</p>
+      <div class="library-credit">
+        निर्मिती व संकल्पना - मधुकर माळी, सोलापूर
+      </div>
+      <a class="library-btn"
+      href=" https://youtube.com/playlist?list=PLU6Jug1Lojkw&si=JtWJWSjID9H0IaRn "
+      target="_blank">📖 बोधकथा वाचा / ऐका →</a>
+    </div>
+
+    <div class="library-card">
+      <div class="library-icon">🌄</div>
+      <h3>एका पायाचा संसार</h3>
+      <p>संघर्ष, स्वाभिमान आणि जिद्दीचा प्रेरणादायी जीवनप्रवास.</p>
+      <div class="library-credit">
+        कवी - काव्यकुंज (मधुकर माळी)
+      </div>
+      <a class="library-btn"
+      href="  https://youtube.com/playlist?list=PLYTFDNlsMNko&si=MhxivRQdI40xdj-K "
+      target="_blank">📘 पुस्तक वाचा / जाणून घ्या →</a>
+    </div>
+
+    <p class="library-credit">
+      निर्मिती व संकल्पना - मधुकर माळी, सोलापूर
+    </p>
+
+  </div>
+</section><h2>📚 AI Digital Library</h2><p class="desc">विद्यार्थी आणि शिक्षकांसाठी डिजिटल शैक्षणिक संग्रह.</p><div class="library-card"><div class="library-icon">📚</div><h3>बालभारती पाठ्यपुस्तक ग्रंथालय</h3><p>इयत्ता पहिली ते आठवीची अधिकृत बालभारती पाठ्यपुस्तके येथे वाचा.</p><a class="library-btn" href="https://ebooks.ebalbharati.in/" target="_blank" rel="noopener noreferrer">📖 बालभारती पुस्तके उघडा</a></div></section>
 </main>
 <div class="ticker-bar" aria-label="AI Digital Studio श्रेय संदेश">
   <div class="ticker-track">
