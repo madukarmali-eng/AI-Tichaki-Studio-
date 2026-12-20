@@ -134,7 +134,24 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px 20px 86px}
 <option>नागरिकशास्त्र</option>
 <option>सर्व विषय</option>
 </select>  <label>विषय / कल्पना</label><textarea id="twText"></textarea><button class="action" onclick="twMakePrompt()">Prompt तयार करा</button><button class="action" id="twGenerateBtn" onclick="twGenerateAI()">AI कडून लेखन तयार करा</button><div class="output" id="twPromptOutput"></div><h3>AI लेखन परिणाम</h3><div class="output" id="twOutput">तुमचे लेखन येथे दिसेल.</div><button class="secondary" onclick="copyOut('twOutput')">Copy</button></section>
-<section class="panel" id="panel-student"><h2>Student Learning Mode</h2><label>इयत्ता</label><select id="studentClass"><option>पहिली</option><option>दुसरी</option><option>तिसरी</option><option>चौथी</option><option>पाचवी</option><option>सहावी</option><option>सातवी</option><option>आठवी</option></select><label>अभ्यास सुविधा</label><select id="studentType"><option>माझा अभ्यास</option><option>शंका निरसन</option><option>गणित सराव</option><option>वाचन सराव</option><option>उजळणी व सराव</option></select><label>विषय</label><input id="studentSubject"><label>धडा / प्रश्न</label><textarea id="studentText"></textarea><button class="action" id="studentGenerateBtn" onclick="studentGenerateAI()">AI शिक्षकाकडून शिकूया</button><div class="output" id="studentOutput">AI शिक्षकाचे उत्तर येथे दिसेल.</div><button class="secondary" onclick="copyOut('studentOutput')">Copy</button></section>
+<section class="panel" id="panel-student"><h2>Student Learning Mode</h2><label>इयत्ता</label><select id="studentClass"><option>पहिली</option><option>दुसरी</option><option>तिसरी</option><option>चौथी</option><option>पाचवी</option><option>सहावी</option><option>सातवी</option><option>आठवी</option></select><label>अभ्यास सुविधा</label><select id="studentType"><option>माझा अभ्यास</option><option>शंका निरसन</option><option>गणित सराव</option><option>वाचन सराव</option><option>उजळणी व सराव</option></select>    
+<label>विषय निवडा</label>
+<select id="studentSubject">
+<option value="">विषय निवडा</option>
+<option>मराठी</option>
+<option>हिंदी</option>
+<option>इंग्रजी</option>
+<option>गणित</option>
+<option>परिसर अभ्यास</option>
+<option>विज्ञान</option>
+<option>इतिहास</option>
+<option>भूगोल</option>
+<option>नागरिकशास्त्र</option>
+<option>पर्यावरण अभ्यास</option>
+<option>संगणक</option>
+<option>सर्व विषय</option>
+</select>
+  <label>धडा / प्रश्न</label><textarea id="studentText"></textarea><button class="action" id="studentGenerateBtn" onclick="studentGenerateAI()">AI शिक्षकाकडून शिकूया</button><div class="output" id="studentOutput">AI शिक्षकाचे उत्तर येथे दिसेल.</div><button class="secondary" onclick="copyOut('studentOutput')">Copy</button></section>
 <section class="panel" id="panel-teachermode"><h2>AI Teacher Mode</h2><label>शिक्षक सुविधा</label><select id="teacherModeType"><option>दैनिक अध्यापन नियोजन</option><option>पाठ नियोजन</option><option>वार्षिक नियोजन</option><option>मासिक नियोजन</option><option>अध्ययन निष्पत्ती</option><option>विद्यार्थी मूल्यमापन</option><option>प्रश्नपत्रिका निर्मिती</option><option>निकालपत्रक</option><option>शैक्षणिक अहवाल</option><option>पालक सभा नियोजन</option><option>शाळा व्यवस्थापन समिती इतिवृत्त</option></select><label>शाळेचे नाव</label><input id="teacherSchool"><label>इयत्ता / विषय</label><input id="teacherModeClass"><label>शैक्षणिक वर्ष / दिनांक</label><input id="teacherDate"><label>आवश्यक माहिती</label><textarea id="teacherModeText"></textarea><button class="action" id="teacherGenerateBtn" onclick="teacherGenerateAI()">AI कडून काम तयार करा</button><div class="output" id="teacherModeOutput">परिणाम येथे दिसेल.</div><button class="secondary" onclick="copyOut('teacherModeOutput')">Copy</button></section>
 <section class="panel" id="panel-special"><h2>विशेष शैक्षणिक सुविधा</h2><label>विशेष सुविधा</label><select id="specialType"><option>दिव्यांग विद्यार्थ्यांसाठी अध्ययन साहित्य</option><option>मजकूर आवाजात ऐकणे</option><option>चित्रांद्वारे समजावणे</option><option>बहुभाषिक भाषांतर</option><option>सोप्या भाषेत स्पष्टीकरण</option><option>समावेशित शिक्षण उपक्रम</option></select><label>इयत्ता / विषय</label><input id="specialClass"><label>मजकूर / सूचना</label><textarea id="specialText"></textarea><button class="action" id="specialGenerateBtn" onclick="specialGenerateAI()">AI कडून साहित्य तयार करा</button><div class="output" id="specialOutput">परिणाम येथे दिसेल.</div><button class="secondary" onclick="copyOut('specialOutput')">Copy</button></section>
 <section class="panel" id="panel-library"><h2>📚 AI Digital Library</h2><p class="desc">विद्यार्थी आणि शिक्षकांसाठी डिजिटल शैक्षणिक संग्रह.</p><div class="library-card"><div class="library-icon">📚</div><h3>बालभारती पाठ्यपुस्तक ग्रंथालय</h3><p>इयत्ता पहिली ते आठवीची अधिकृत बालभारती पाठ्यपुस्तके येथे वाचा.</p><a class="library-btn" href="https://ebooks.ebalbharati.in/" target="_blank" rel="noopener noreferrer">📖 बालभारती पुस्तके उघडा</a></div></section>
