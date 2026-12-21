@@ -800,7 +800,19 @@ function submitAIQuiz(){
  E("quizResultArea").scrollIntoView({behavior:"smooth"});
 }
 
-  
+  function resetAIQuiz(){
+  quizDone=false;
+  document.querySelectorAll('#quizQuestions input[type="radio"]').forEach(function(input){
+    input.checked=false;
+  });
+  E("quizResultArea").innerHTML="";
+  E("quizResultArea").hidden=true;
+  E("quizResultArea").style.display="none";
+  E("quizExamArea").hidden=false;
+  E("quizExamArea").style.display="block";
+  E("quizStatus").textContent="परीक्षा पुन्हा सुरू झाली आहे.";
+  E("quizExamArea").scrollIntoView({behavior:"smooth",block:"start"});
+}
 
 async function runAI(prompt,bid,oid){const b=E(bid),o=E(oid);b.disabled=true;o.textContent="AI तयार करत आहे...";try{o.textContent=await callAI(prompt)}catch(e){o.textContent="त्रुटी: "+e.message}finally{b.disabled=false}}
 function twMakePrompt(){E("twPromptOutput").textContent=`${V("twType")} तयार करा. इयत्ता/विषय: ${V("twClass")}. सूचना: ${V("twText")}`}
