@@ -33,6 +33,97 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px 20px 86px}
 .ticker-bar:active .ticker-track{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none;transform:none}}@media(min-width:650px){.tabbar{grid-template-columns:repeat(5,minmax(0,1fr))}.wrap{padding:20px}}
 </style></head><body>
+  
+<!-- AI Tichaki Digital Studio Welcome Page -->
+
+<style>
+#welcomeScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 25px;
+  color: white;
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #254cff, #080044 75%);
+}
+
+#welcomeScreen h1 {
+  font-size: 30px;
+  color: #fff;
+  text-shadow: 0 0 15px #00eaff;
+  margin-bottom: 12px;
+}
+
+#welcomeScreen h2 {
+  color: #ffe600;
+  font-size: 25px;
+}
+
+#welcomeScreen p {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+#welcomeScreen .welcome-icon {
+  font-size: 75px;
+  margin: 15px;
+}
+
+#welcomeScreen button {
+  margin-top: 25px;
+  padding: 16px 40px;
+  border: 3px solid #fff;
+  border-radius: 40px;
+  color: white;
+  font-size: 23px;
+  font-weight: bold;
+  background: linear-gradient(90deg,#a000ff,#ed00a8);
+  box-shadow: 0 0 20px #00eaff;
+  cursor: pointer;
+}
+
+#welcomeScreen .credit {
+  margin-top: 35px;
+  font-size: 14px;
+  color: #ffe600;
+}
+</style>
+
+<div id="welcomeScreen">
+  <div class="welcome-icon">🤖 📚 💡</div>
+
+  <h1>सुस्वागतम!</h1>
+
+  <h2>AI Tichaki Digital Studio</h2>
+
+  <p>
+    शिक्षण, सर्जनशीलता आणि कृत्रिम बुद्धिमत्तेचा संगम!<br>
+    चला, AI च्या नव्या डिजिटल विश्वात प्रवेश करूया.
+  </p>
+
+  <p>✨ तुमच्यासाठी 10 AI सुविधा ✨</p>
+
+  <button onclick="startDigitalStudio()">
+    ▶ सुरुवात करा
+  </button>
+
+  <div class="credit">
+    Created by<br>
+    कवी काव्यकुंज (मधुकर माळी), सोलापूर
+  </div>
+</div>
+
+<script>
+function startDigitalStudio() {
+  document.getElementById("welcomeScreen").style.display = "none";
+}
+</script>
+
 <header><h1>AI टिचकी STUDIO</h1><div class="sub">एक टिचकी, ज्ञानाची नवी दिशा!</div></header>
 <div style="background:#fff;text-align:center;padding:16px 8px;border-bottom:3px solid #2696c8">
   <div style="font-size:clamp(23px,5vw,34px);font-weight:700;color:#a51e28">एक पाऊल प्रगतीकडे.... 🌱</div>
