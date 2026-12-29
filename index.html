@@ -47,7 +47,7 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px 20px 86px}
 
     <div class="studio-grid">
       <div class="studio-card c1"><b>1</b><span>AI Image<br>Studio</span></div>
-      <div class="studio-card c2"><b>2</b><span>Chat<br>Tichki</span></div>
+      <div class="studio-card c2"><b>2</b><span>AI Chat<br>Studio</span></div>
       <div class="studio-card c3"><b>3</b><span>AI Mind<br>Studio</span></div>
       <div class="studio-card c4"><b>4</b><span>AI Voice<br>Studio</span></div>
       <div class="studio-card c5"><b>5</b><span>AI Quiz<br>Maker</span></div>
@@ -713,26 +713,7 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px 20px 86px}
     transform: translateX(-100%);
   }
 }
-/* PREMIUM TAB LOCK STYLE */
-.tab.premium-locked {
-  opacity: 0.65;
-  border: 2px solid #d97706;
-  position: relative;
-}
 
-.tab.premium-locked::after {
-  content: " 🔒";
-  font-size: 13px;
-}
-
-#premiumBox {
-  text-align: center;
-  padding: 18px;
-  margin: 20px auto;
-  background: #fff;
-  border: 2px solid #6945d8;
-  border-radius: 15px;
-}
 </style>
 
   
@@ -741,60 +722,7 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px 20px 86px}
 </div>
 <script>
 "use strict";
-// FREE AND PREMIUM TAB SETTINGS
-const freeTabs = ["mind", "student", "special", "library"];
-let premiumActive = false;
-
-async function checkPremiumStatus() {
-  try {
-    const response = await fetch("/api/premium-status", {
-      cache: "no-store"
-    });
-    if (!response.ok) throw new Error("Status unavailable");
-    const data = await response.json();
-    premiumActive = data.active === true;
-  } catch (error) {
-    premiumActive = false;
-  }
-  updatePremiumTabs();
-}
-
-function updatePremiumTabs() {
-  document.querySelectorAll(".tab").forEach(tab => {
-    const isPremium = !freeTabs.includes(tab.dataset.tab);
-    tab.classList.toggle("premium-locked", isPremium && !premiumActive);
-  });
-}
-
-function openPremiumBox() {
-  const box = document.getElementById("premiumBox");
-}
-}
-
-document.querySelectorAll(".tab").forEach(button => {
-  button.addEventListener("click", () => {
-    const tabName = button.dataset.tab;
-    const isPremium = !freeTabs.includes(tabName);
-
-    if (isPremium && !premiumActive) {
-      alert("हा Premium टॅब आहे. सर्व 6 Premium टॅब सुरू करण्यासाठी ₹99 भरा.");
-      openPremiumBox();
-      return;
-    }
-
-    document.querySelectorAll(".tab").forEach(t =>
-      t.classList.toggle("active", t === button)
-    );
-
-    document.querySelectorAll("main .panel").forEach(panel =>
-      panel.classList.toggle("active", panel.id === "panel-" + tabName)
-    );
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-});
-
-checkPremiumStatus();
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===b));document.querySelectorAll("main .panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+b.dataset.tab));window.scrollTo({top:0,behavior:"smooth"})}));
 const E=id=>document.getElementById(id),V=id=>E(id).value.trim();
 function copyOut(id){const t=E(id).textContent;if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(()=>alert("कॉपी झाले")).catch(()=>copyFallback(t));else copyFallback(t)}
 function copyFallback(t){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();alert("कॉपी झाले")}
@@ -1081,6 +1009,32 @@ function teacherGenerateAI(){runAI(`शिक्षकांसाठी ${V("te
 function specialGenerateAI(){runAI(`विशेष सुविधा ${V("specialType")}. इयत्ता ${V("specialClass")}. मजकूर ${V("specialText")}. समावेशक व सोपी माहिती तयार करा.`,"specialGenerateBtn","specialOutput")}
 
 </script>
-    
+    <!-- PREMIUM PAYMENT BUTTON -->
+<div style="text-align:center;padding:18px;margin:15px 0;
+background:#fff;border:2px solid #6945d8;border-radius:16px;">
+
+  <h2 style="color:#6945d8;">🌟 AI Tichaki Premium</h2>
+
+  <p>Premium सदस्यत्व मिळवा.</p>
+
+  <h2 style="color:#b91c1c;">₹99 / महिना</h2>
+
+  <a href="https://rzp.io/rzp/ToAMXV1o"
+     target="_blank"
+     rel="noopener"
+     style="display:inline-block;
+     background:linear-gradient(100deg,#354bc0,#6945d8);
+     color:white;padding:14px 25px;
+     border-radius:30px;text-decoration:none;
+     font-weight:bold;font-size:17px;">
+
+     💳 Pay ₹99 Now
+  </a>
+
+  <p style="font-size:12px;color:#64748b;">
+    Secure payment powered by Razorpay
+  </p>
+
+</div>
 </body>
 </html>
