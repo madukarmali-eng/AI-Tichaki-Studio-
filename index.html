@@ -722,6 +722,11 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:20px 20px 86px}
 </div>
 <script>
 "use strict";
+  document.querySelectorAll(".tab").forEach(b=>{
+if(["image","chat","voice","quiz","teacherwriting","teachermode"].includes(b.dataset.tab)){
+b.innerHTML+=" 🔒";
+}
+});
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
 const freeTabs=["mind","student","special","library"];
 const premiumTabs=["image","chat","voice","quiz","teacherwriting","teachermode"];
