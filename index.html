@@ -768,7 +768,11 @@ function updatePremiumTabs() {
 
 function openPremiumBox() {
   const box = document.getElementById("premiumBox");
-  if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (box) {
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+} else {
+  alert("Payment Box सापडला नाही!");
+}
 }
 
 document.querySelectorAll(".tab").forEach(button => {
